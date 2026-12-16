@@ -38,6 +38,8 @@ public sealed class MainViewModel : INotifyPropertyChanged
     private double? _dispGpuTemperature;
     private double? _dispVramUsedGb;
     private double? _dispRamUsedGb;
+    private double? _dispDownloadMbps;
+    private double? _dispUploadMbps;
 
     private bool _isExpanded = true;
     private bool _isMonitorTab = true;
@@ -102,6 +104,12 @@ public sealed class MainViewModel : INotifyPropertyChanged
     public string VramText { get; private set; } = MetricFormatter.Unavailable;
     public string RamPercentText { get; private set; } = MetricFormatter.Unavailable;
     public string RamGbText { get; private set; } = MetricFormatter.Unavailable;
+    public string NetworkBarText { get; private set; } = MetricFormatter.Unavailable;
+    public string DownloadText { get; private set; } = MetricFormatter.Unavailable;
+    public string UploadText { get; private set; } = MetricFormatter.Unavailable;
+    public string PingText { get; private set; } = MetricFormatter.Unavailable;
+    public string NetworkSessionText { get; private set; } = string.Empty;
+    public string NetworkAdapterText { get; private set; } = string.Empty;
 
     public Brush CpuTemperatureBrush { get; private set; } = UnavailableBrush;
     public Brush GpuTemperatureBrush { get; private set; } = UnavailableBrush;
@@ -156,6 +164,8 @@ public sealed class MainViewModel : INotifyPropertyChanged
         _dispGpuTemperature = Smooth(_dispGpuTemperature, _target.GpuTemperatureCelsius);
         _dispVramUsedGb = Smooth(_dispVramUsedGb, _target.VramUsedGb);
         _dispRamUsedGb = Smooth(_dispRamUsedGb, _target.RamUsedGb);
+        _dispDownloadMbps = Smooth(_dispDownloadMbps, _target.DownloadMbps);
+        _dispUploadMbps = Smooth(_dispUploadMbps, _target.UploadMbps);
 
         FormatDisplayed();
         OnPropertyChanged(string.Empty);
@@ -195,6 +205,17 @@ public sealed class MainViewModel : INotifyPropertyChanged
             : (double?)null;
         RamPercentText = MetricFormatter.Percent(ramPercent);
         RamGbText = MetricFormatter.UsedOfTotalGb(_dispRamUsedGb, _target.RamTotalGb);
+
+        DownloadText = MetricFormatter.MegabitsPerSecond(_dispDownloadMbps);
+        UploadText = MetricFormatter.MegabitsPerSecond(_dispUploadMbps);
+        NetworkBarText = _dispDownloadMbps is null && _dispUploadMbps is null
+            ? MetricFormatter.Unavailable
+            : $"↓ {MetricFormatter.MegabitsPerSecond(_dispDownloadMbps)}  ↑ {MetricFormatter.MegabitsPerSecond(_dispUploadMbps)}";
+        PingText = MetricFormatter.Ping(_target.PingMs);
+        NetworkSessionText =
+            $"Sessão: ↓ {MetricFormatter.Gigabytes(_target.SessionDownloadedGb, decimals: 2)} · " +
+            $"↑ {MetricFormatter.Gigabytes(_target.SessionUploadedGb, decimals: 2)}";
+        NetworkAdapterText = _target.NetworkAdapterName ?? "Nenhum adaptador ativo";
 
         var cpuLevel = AlertEvaluator.TemperatureLevel(_dispCpuTemperature);
         var gpuLevel = AlertEvaluator.TemperatureLevel(_dispGpuTemperature);
@@ -244,6 +265,8 @@ public sealed class MainViewModel : INotifyPropertyChanged
             _dispGpuTemperature = snapshot.GpuTemperatureCelsius;
             _dispVramUsedGb = snapshot.VramUsedGb;
             _dispRamUsedGb = snapshot.RamUsedGb;
+            _dispDownloadMbps = snapshot.DownloadMbps;
+            _dispUploadMbps = snapshot.UploadMbps;
         }
 
         FormatDisplayed();

@@ -29,6 +29,9 @@ dotnet run --project src\DYHardwareMonitor.App
 - [ ] A barra continua fluida, sem travar, com os efeitos da Sprint 0.
 - [ ] Os valores se movem de forma suave (coleta a cada 750 ms com
       interpolação visual), sem pular de segundo em segundo.
+- [ ] A métrica **REDE** da barra mostra download e upload atuais; ao
+      baixar algo ou assistir a um vídeo, o download sobe. No painel, o
+      cartão de rede mostra ping, total da sessão e o adaptador.
 - [ ] Deixe rodando por pelo menos 10 minutos: valores continuam
       atualizando e nada congela.
 

@@ -1,7 +1,7 @@
 # DY Hardware Monitor
 
 Monitor de hardware para Windows com uma barra fina sempre no topo da tela:
-uso e temperatura de CPU e GPU, VRAM, RAM, processos que mais consomem,
+uso e temperatura de CPU e GPU, VRAM, RAM, velocidade de download/upload e ping, processos que mais consomem,
 armazenamento atual por unidade e as peças do computador, com design
 próprio e leitura em menos de 2 segundos.
 

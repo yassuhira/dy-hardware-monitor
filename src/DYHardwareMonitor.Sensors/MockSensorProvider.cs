@@ -47,7 +47,13 @@ public sealed class MockSensorProvider : ISensorProvider
             VramTotalGb: 8,
             RamUsedGb: _ramUsedGb,
             RamTotalGb: 16,
-            IsSimulated: true);
+            IsSimulated: true,
+            DownloadMbps: 82 + _random.NextDouble() * 18,
+            UploadMbps: 11 + _random.NextDouble() * 4,
+            PingMs: 11 + _random.NextDouble() * 5,
+            SessionDownloadedGb: 1.24,
+            SessionUploadedGb: 0.18,
+            NetworkAdapterName: "Ethernet (simulado)");
     }
 
     public IReadOnlyList<ProcessUsage> ReadTopProcesses(int count = 5)

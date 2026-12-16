@@ -24,7 +24,13 @@ public sealed record HardwareSnapshot(
     double? VramTotalGb,
     double? RamUsedGb,
     double? RamTotalGb,
-    bool IsSimulated)
+    bool IsSimulated,
+    double? DownloadMbps = null,
+    double? UploadMbps = null,
+    double? PingMs = null,
+    double SessionDownloadedGb = 0,
+    double SessionUploadedGb = 0,
+    string? NetworkAdapterName = null)
 {
     public double? RamUsagePercent =>
         RamUsedGb is { } used && RamTotalGb is { } total && total > 0

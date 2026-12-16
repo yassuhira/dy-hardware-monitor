@@ -1,5 +1,11 @@
 # Changelog
 
+## Não lançado — monitoramento de rede (pedido após a Sprint 1)
+- Velocidade atual de download e upload em Mbps na barra (métrica REDE) e
+  no painel, medida pelos contadores da interface de rede ativa.
+- Ping de latência atualizado a cada 5 segundos, total baixado/enviado na
+  sessão e nome do adaptador no painel.
+
 ## Não lançado — calibragem da fluidez
 - Feedback da demo: 500 ms ficou rápido demais. Coleta ajustada para
   750 ms e interpolação visual mais lenta, buscando o meio-termo entre

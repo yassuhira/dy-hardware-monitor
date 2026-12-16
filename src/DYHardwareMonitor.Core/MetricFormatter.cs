@@ -29,6 +29,12 @@ public static class MetricFormatter
         return $"{used.ToString(format, PtBr)}/{total.ToString("0", PtBr)} GB";
     }
 
+    public static string MegabitsPerSecond(double? value) =>
+        value is { } v ? $"{v.ToString(v >= 100 ? "0" : "0.0", PtBr)} Mbps" : Unavailable;
+
+    public static string Ping(double? milliseconds) =>
+        milliseconds is { } v ? $"{v.ToString("0", PtBr)} ms" : Unavailable;
+
     public static string StorageSummary(StorageVolume volume) =>
         $"{volume.Letter} {volume.UsedGb.ToString("0", PtBr)} de {volume.TotalGb.ToString("0", PtBr)} GB " +
         $"· {volume.UsedPercent.ToString("0", PtBr)}% · {volume.FreeGb.ToString("0", PtBr)} GB livres";

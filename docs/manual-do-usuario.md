@@ -23,8 +23,10 @@ Clique em **Expandir** para abrir o painel e **Recolher** para voltar só à
 barra.
 
 - **Monitoramento:** cartões de CPU, GPU, RAM e temperatura com gráfico dos
-  últimos 60 segundos, armazenamento atual por unidade (usado, livre e %)
-  e os processos que mais consomem.
+  últimos 60 segundos, cartão de rede com download, upload, ping e total
+  da sessão, armazenamento atual por unidade (usado, livre e %) e os
+  processos que mais consomem. A barra também mostra a velocidade atual de
+  download e upload na métrica REDE.
 - **Meu PC:** processador, placa de vídeo, memória RAM, placa-mãe e
   armazenamento detectados, com botão para copiar as especificações em
   texto. Nenhum número de série é exibido ou copiado.

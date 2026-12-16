@@ -180,7 +180,7 @@
                                FontWeight="Bold" Margin="8,0,0,0" VerticalAlignment="Center"/>
                 </StackPanel>
 
-                <UniformGrid Grid.Column="1" Columns="4" Margin="18,0">
+                <UniformGrid Grid.Column="1" Columns="5" Margin="18,0">
                     <StackPanel>
                         <TextBlock Text="CPU" Style="{StaticResource MetricLabel}"/>
                         <TextBlock Style="{StaticResource MetricValue}">
@@ -208,6 +208,10 @@
                             <Run Text=" · " Foreground="{StaticResource MutedBrush}"/>
                             <Run Text="{Binding RamGbText, Mode=OneWay}" Foreground="{StaticResource MutedBrush}" FontSize="12"/>
                         </TextBlock>
+                    </StackPanel>
+                    <StackPanel>
+                        <TextBlock Text="REDE" Style="{StaticResource MetricLabel}"/>
+                        <TextBlock Text="{Binding NetworkBarText}" Style="{StaticResource MetricValue}" FontSize="13"/>
                     </StackPanel>
                 </UniformGrid>
 
@@ -315,6 +319,29 @@
                             </StackPanel>
                         </Border>
                     </UniformGrid>
+
+                    <Border Style="{StaticResource Card}">
+                        <StackPanel>
+                            <TextBlock Text="REDE · VELOCIDADE ATUAL" Style="{StaticResource CardTitle}"/>
+                            <UniformGrid Columns="3" Margin="0,6,0,0">
+                                <StackPanel>
+                                    <TextBlock Text="↓ DOWNLOAD" Style="{StaticResource CardTitle}"/>
+                                    <TextBlock Text="{Binding DownloadText}" Style="{StaticResource CardBig}"/>
+                                </StackPanel>
+                                <StackPanel>
+                                    <TextBlock Text="↑ UPLOAD" Style="{StaticResource CardTitle}"/>
+                                    <TextBlock Text="{Binding UploadText}" Style="{StaticResource CardBig}"/>
+                                </StackPanel>
+                                <StackPanel>
+                                    <TextBlock Text="PING" Style="{StaticResource CardTitle}"/>
+                                    <TextBlock Text="{Binding PingText}" Style="{StaticResource CardBig}"/>
+                                </StackPanel>
+                            </UniformGrid>
+                            <TextBlock Text="{Binding NetworkSessionText}" Style="{StaticResource CardSub}" Margin="0,6,0,0"/>
+                            <TextBlock Text="{Binding NetworkAdapterText, StringFormat='Adaptador: {0}'}"
+                                       Style="{StaticResource CardSub}"/>
+                        </StackPanel>
+                    </Border>
 
                     <Border Style="{StaticResource Card}">
                         <StackPanel>

@@ -1,3 +1,4 @@
+using System.Net.NetworkInformation;
 using System.Runtime.InteropServices;
 using System.Security.Principal;
 using DYHardwareMonitor.Core;
@@ -19,6 +20,10 @@ public sealed class RealSensorProvider : ISensorProvider, IDisposable
 {
     private readonly MockSensorProvider _examples = new();
     private readonly object _gate = new();
+    private readonly NetworkSpeedCalculator _networkSpeed = new();
+    private double? _pingMs;
+    private DateTimeOffset _lastPingAt = DateTimeOffset.MinValue;
+    private int _pingInFlight;
     private HardwareSnapshot? _cachedSnapshot;
     private DateTimeOffset _cachedAt = DateTimeOffset.MinValue;
     // object de propósito: o tipo Computer só é tocado no Windows, para a
@@ -45,6 +50,8 @@ public sealed class RealSensorProvider : ISensorProvider, IDisposable
 
         var readings = ReadAllSensors();
         var (ramUsedGb, ramTotalGb) = ReadRam();
+        var network = ReadNetwork();
+        EnsurePingUpdated();
 
         _cachedSnapshot = new HardwareSnapshot(
             Timestamp: DateTimeOffset.Now,
@@ -56,7 +63,13 @@ public sealed class RealSensorProvider : ISensorProvider, IDisposable
             VramTotalGb: SensorSelection.VramTotalGb(readings),
             RamUsedGb: ramUsedGb,
             RamTotalGb: ramTotalGb,
-            IsSimulated: false);
+            IsSimulated: false,
+            DownloadMbps: network.DownloadMbps,
+            UploadMbps: network.UploadMbps,
+            PingMs: _pingMs,
+            SessionDownloadedGb: _networkSpeed.SessionDownloadedGb,
+            SessionUploadedGb: _networkSpeed.SessionUploadedGb,
+            NetworkAdapterName: network.AdapterName);
         _cachedAt = DateTimeOffset.Now;
         return _cachedSnapshot;
     }
@@ -113,6 +126,74 @@ public sealed class RealSensorProvider : ISensorProvider, IDisposable
                 return [];
             }
         }
+    }
+
+    private (double? DownloadMbps, double? UploadMbps, string? AdapterName) ReadNetwork()
+    {
+        try
+        {
+            var adapter = NetworkInterface.GetAllNetworkInterfaces()
+                .Where(n => n.OperationalStatus == OperationalStatus.Up
+                            && n.NetworkInterfaceType != NetworkInterfaceType.Loopback
+                            && n.NetworkInterfaceType != NetworkInterfaceType.Tunnel
+                            && n.Supports(NetworkInterfaceComponent.IPv4)
+                            && n.GetIPProperties().GatewayAddresses.Count > 0)
+                .OrderByDescending(n => n.Speed)
+                .FirstOrDefault();
+
+            if (adapter is null)
+            {
+                return (null, null, null);
+            }
+
+            var statistics = adapter.GetIPStatistics();
+            var (download, upload) = _networkSpeed.Sample(
+                adapter.Id,
+                statistics.BytesReceived,
+                statistics.BytesSent,
+                DateTimeOffset.Now);
+
+            return (download, upload, adapter.Name);
+        }
+        catch
+        {
+            return (null, null, null);
+        }
+    }
+
+    /// <summary>
+    /// Ping de latência a cada 5 segundos, em segundo plano, para um
+    /// resolvedor público. É a única medição que gera tráfego externo;
+    /// a opção de desligar entra nas configurações (Sprint 4).
+    /// </summary>
+    private void EnsurePingUpdated()
+    {
+        if (DateTimeOffset.Now - _lastPingAt < TimeSpan.FromSeconds(5)
+            || Interlocked.Exchange(ref _pingInFlight, 1) == 1)
+        {
+            return;
+        }
+
+        _lastPingAt = DateTimeOffset.Now;
+        _ = Task.Run(() =>
+        {
+            try
+            {
+                using var ping = new Ping();
+                var reply = ping.Send("1.1.1.1", timeout: 1000);
+                _pingMs = reply.Status == IPStatus.Success
+                    ? reply.RoundtripTime
+                    : null;
+            }
+            catch
+            {
+                _pingMs = null;
+            }
+            finally
+            {
+                Interlocked.Exchange(ref _pingInFlight, 0);
+            }
+        });
     }
 
     private static (double? UsedGb, double? TotalGb) ReadRam()
