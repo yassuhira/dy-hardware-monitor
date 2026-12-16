@@ -143,6 +143,9 @@ public partial class MainWindow : Window
 
         _monitorTabActive = monitorTab;
 
+        MonitorTabButton.Style = (Style)FindResource(monitorTab ? "TabButtonSelected" : "TabButton");
+        PcTabButton.Style = (Style)FindResource(monitorTab ? "TabButton" : "TabButtonSelected");
+
         if (monitorTab)
         {
             _viewModel.ShowMonitorTab();

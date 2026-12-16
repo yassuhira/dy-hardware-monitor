@@ -1,6 +1,9 @@
 # Changelog
 
 ## Não lançado — polimento visual da Sprint 0
+- Abas redesenhadas como controle segmentado (feedback do dono do produto:
+  botões em pílula com contorno não agradaram); botões de ação com cantos
+  arredondados moderados.
 - Efeitos e animações: entrada suave da barra, expandir/recolher e troca de
   abas animados, ponto de status pulsante, brilho do logo, gradientes de
   vidro, mini-gráficos com glow e microinterações de hover/clique.

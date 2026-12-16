@@ -76,6 +76,39 @@
             <Setter Property="FontSize" Value="12"/>
             <Setter Property="TextWrapping" Value="Wrap"/>
         </Style>
+        <!-- Controle segmentado das abas: substitui os botoes em pilula -->
+        <Style x:Key="TabButton" TargetType="Button">
+            <Setter Property="Foreground" Value="{StaticResource MutedBrush}"/>
+            <Setter Property="Background" Value="Transparent"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Padding" Value="16,6"/>
+            <Setter Property="FontSize" Value="13"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="TabBorder"
+                                Background="{TemplateBinding Background}"
+                                CornerRadius="8"
+                                Padding="{TemplateBinding Padding}">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter Property="Foreground" Value="{StaticResource InkBrush}"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+        <Style x:Key="TabButtonSelected" TargetType="Button" BasedOn="{StaticResource TabButton}">
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="Background" Value="{StaticResource AccentGradient}"/>
+            <Setter Property="FontWeight" Value="Bold"/>
+        </Style>
+
         <Style x:Key="PillButton" TargetType="Button">
             <Setter Property="Foreground" Value="{StaticResource InkBrush}"/>
             <Setter Property="Background" Value="Transparent"/>
@@ -91,7 +124,7 @@
                                 Background="{TemplateBinding Background}"
                                 BorderBrush="{TemplateBinding BorderBrush}"
                                 BorderThickness="{TemplateBinding BorderThickness}"
-                                CornerRadius="999"
+                                CornerRadius="10"
                                 Padding="{TemplateBinding Padding}">
                             <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
                         </Border>
@@ -217,12 +250,18 @@
                 <TranslateTransform Y="0"/>
             </Border.RenderTransform>
             <StackPanel>
-                <StackPanel Orientation="Horizontal" Margin="0,0,0,8">
-                    <Button Content="Monitoramento" Style="{StaticResource PillButton}"
-                            Background="{StaticResource AccentGradient}" BorderThickness="0"
-                            Click="MonitorTabButton_Click"/>
-                    <Button Content="Meu PC" Style="{StaticResource PillButton}" Margin="8,0,0,0"
-                            Click="PcTabButton_Click"/>
+                <StackPanel Orientation="Horizontal" Margin="0,0,0,10">
+                    <Border Background="#14FFFFFF" BorderBrush="{StaticResource LineBrush}"
+                            BorderThickness="1" CornerRadius="11" Padding="4">
+                        <StackPanel Orientation="Horizontal">
+                            <Button x:Name="MonitorTabButton" Content="Monitoramento"
+                                    Style="{StaticResource TabButtonSelected}"
+                                    Click="MonitorTabButton_Click"/>
+                            <Button x:Name="PcTabButton" Content="Meu PC"
+                                    Style="{StaticResource TabButton}" Margin="4,0,0,0"
+                                    Click="PcTabButton_Click"/>
+                        </StackPanel>
+                    </Border>
                     <TextBlock Text="Sprint 0 · dados simulados" Foreground="{StaticResource MutedBrush}"
                                FontSize="11" VerticalAlignment="Center" Margin="14,0,0,0"/>
                 </StackPanel>

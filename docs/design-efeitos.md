@@ -32,6 +32,14 @@ com efeitos, sem comprometer desempenho nem leitura rápida.
    configurações, respeitando também a preferência do Windows quando
    possível.
 
+## Ajuste de botões (feedback do dono do produto)
+Os botões de aba em formato de pílula com contorno foram substituídos por um
+**controle segmentado**: um trilho único de vidro com dois segmentos, o
+selecionado preenchido pelo gradiente da marca e o outro apenas com texto
+discreto. Os botões de ação também perderam o formato de pílula e usam
+cantos arredondados moderados (10 px), mais próximos de um aplicativo
+desktop moderno.
+
 ## Ideias futuras de design (backlog)
 - Transição suave dos números da barra ao mudar de valor.
 - Barra de armazenamento animando até o percentual ao abrir o painel.
