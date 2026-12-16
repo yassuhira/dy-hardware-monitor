@@ -1,0 +1,62 @@
+# DY Hardware Monitor
+
+Monitor de hardware para Windows com uma barra fina sempre no topo da tela:
+uso e temperatura de CPU e GPU, VRAM, RAM, processos que mais consomem,
+armazenamento atual por unidade e as peças do computador, com design
+próprio e leitura em menos de 2 segundos.
+
+> **Status: Sprint 0 (fundação).** A barra e o painel já funcionam com o
+> visual aprovado, mas os valores são **simulados** e identificados pelo
+> selo "SIMULADO". Os sensores reais entram na Sprint 1.
+
+## Requisitos
+
+- Windows 10 ou 11, 64-bit (para executar o aplicativo).
+- .NET 8 SDK (para compilar a partir do código-fonte).
+
+## Como compilar e executar
+
+Na pasta do projeto, no PowerShell ou terminal:
+
+```powershell
+dotnet build DYHardwareMonitor.sln -c Release
+dotnet run --project src/DYHardwareMonitor.App
+```
+
+A barra abre no topo e centro da tela. Arraste para reposicionar, use
+**Expandir/Recolher** para o painel, alterne entre as abas
+**Monitoramento** e **Meu PC** e feche pelo botão ✕.
+
+## Estrutura
+
+```text
+src/
+├─ DYHardwareMonitor.App/        WPF: barra, painel expandido, configurações
+├─ DYHardwareMonitor.Core/       modelos, snapshots, regras de alerta, formatação
+├─ DYHardwareMonitor.Sensors/    provedores de métricas (mock; reais na Sprint 1)
+└─ DYHardwareMonitor.Tests/      testes automatizados (xUnit)
+docs/                            decisões, limitações, manual e roteiros de teste
+```
+
+## Princípios
+
+- **100% local:** sem telemetria, sem conta e sem envio de dados.
+- **Privacidade:** nenhum número de série ou identificador único de hardware
+  é lido, exibido, copiado ou exportado.
+- **Sem injeção em jogos** e sem overclock: o overlay é uma janela
+  always-on-top com click-through (Sprint 2), pensada para área de trabalho
+  e jogos em janela sem bordas. Em fullscreen exclusivo a barra pode não
+  aparecer; veja `docs/limitations.md`.
+- **Honestidade de dados:** sensor indisponível aparece como `N/D`, nunca
+  como zero ou valor inventado.
+
+## Roteiro de sprints
+
+0. Fundação e visual com dados simulados identificados.
+1. Sensores reais de CPU, GPU, RAM e VRAM.
+2. Overlay de verdade: click-through, atalho global, bandeja, monitores/DPI.
+3. Painel completo: gráficos, processos, Meu PC, armazenamento e alertas.
+4. Configurações, desempenho, estabilidade e release do MVP (v0.1.0).
+
+Depois do MVP: FPS/frametime via PresentMon (v1.0) e detector de gargalo,
+benchmark e modo streamer (v2.0).

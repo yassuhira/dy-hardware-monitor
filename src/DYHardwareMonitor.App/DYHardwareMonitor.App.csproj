@@ -1,0 +1,21 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <UseWPF>true</UseWPF>
+    <!-- Permite compilar o projeto WPF fora do Windows (CI/Linux).
+         A execução continua exigindo Windows 10/11. -->
+    <EnableWindowsTargeting>true</EnableWindowsTargeting>
+    <AssemblyName>DYHardwareMonitor</AssemblyName>
+    <RootNamespace>DYHardwareMonitor.App</RootNamespace>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\DYHardwareMonitor.Core\DYHardwareMonitor.Core.csproj" />
+    <ProjectReference Include="..\DYHardwareMonitor.Sensors\DYHardwareMonitor.Sensors.csproj" />
+  </ItemGroup>
+
+</Project>

@@ -1,0 +1,270 @@
+<style>
+.dy{--ink:#f4f7fb;--mut:#9fb0c3;--glass:rgba(13,20,32,.82);--glass2:rgba(17,27,43,.94);--line:rgba(255,255,255,.13);--acc:#37d5c4;--acc2:#7c6cff;--ok:#3ddc97;--warn:#ffb648;--crit:#ff5d6c;font-family:inherit;color:var(--ink);max-width:760px;margin:0 auto}
+.dy *{box-sizing:border-box}
+.dy.light{--ink:#14202f;--mut:#5c6f84;--glass:rgba(248,251,255,.86);--glass2:rgba(255,255,255,.96);--line:rgba(20,40,70,.14)}
+.dy-stage{position:relative;border-radius:18px;overflow:hidden;min-height:540px;padding:14px;background:radial-gradient(600px 300px at 80% -10%,rgba(124,108,255,.55),transparent 60%),radial-gradient(500px 320px at 10% 110%,rgba(55,213,196,.35),transparent 60%),linear-gradient(160deg,#0b1526 0%,#12263f 55%,#0a2e35 100%);box-shadow:var(--hatch-widget-shadow,0 12px 32px rgba(0,0,0,.25))}
+.dy-stage:before{content:"";position:absolute;inset:auto -10% -18% -10%;height:55%;background:linear-gradient(175deg,transparent 40%,rgba(6,14,24,.55) 41%),linear-gradient(185deg,transparent 55%,rgba(4,10,18,.8) 56%);pointer-events:none}
+.dy-fake{position:absolute;left:22px;bottom:64px;color:rgba(255,255,255,.75);font-size:12px;letter-spacing:.14em;text-transform:uppercase}
+.dy-fake b{display:block;font-size:26px;letter-spacing:.02em;text-transform:none;color:#fff;margin-top:4px}
+.dy-bar{position:relative;z-index:3;display:flex;align-items:center;gap:14px;background:var(--glass);border:1px solid var(--line);border-radius:999px;padding:8px 14px;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);transition:opacity .25s,transform .25s}
+.dy-bar.hiddenbar{opacity:0;transform:translateY(-14px);pointer-events:none}
+.dy-logo{display:flex;align-items:center;gap:7px;font-weight:800;letter-spacing:.06em;font-size:13px;white-space:nowrap}
+.dy-logo i{width:22px;height:22px;border-radius:7px;background:linear-gradient(135deg,var(--acc),var(--acc2));display:grid;place-items:center;color:#fff;font-style:normal;font-size:10px}
+.dy-metrics{display:flex;gap:16px;flex:1;justify-content:space-evenly;min-width:0}
+.dy-m{text-align:center;min-width:64px}
+.dy-m small{display:block;color:var(--mut);font-size:9px;letter-spacing:.16em;font-weight:700}
+.dy-m b{font-size:15px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.dy-m b em{font-style:normal;color:var(--mut);font-size:11px;font-weight:600}
+.dy-m .t-ok{color:var(--ok)} .dy-m .t-warn{color:var(--warn)} .dy-m .t-crit{color:var(--crit)}
+.dy-dot{width:9px;height:9px;border-radius:50%;background:var(--ok);box-shadow:0 0 10px var(--ok);flex:none}
+.dy-dot.crit{background:var(--crit);box-shadow:0 0 12px var(--crit)}
+.dy-expand{flex:none;border:1px solid var(--line);background:transparent;color:var(--ink);border-radius:999px;padding:5px 11px;font:inherit;font-size:12px;font-weight:700;cursor:pointer}
+.dy-panel{position:relative;z-index:2;margin:10px auto 0;max-width:640px;background:var(--glass2);border:1px solid var(--line);border-radius:18px;padding:14px;backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);transition:opacity .25s,transform .25s}
+.dy-panel.off{display:none}
+.dy-tabs{display:flex;gap:8px;margin-bottom:12px}
+.dy-tabs button{border:1px solid var(--line);background:transparent;color:var(--mut);border-radius:999px;padding:6px 14px;font:inherit;font-size:13px;font-weight:700;cursor:pointer}
+.dy-tabs button.on{background:linear-gradient(135deg,var(--acc),var(--acc2));color:#fff;border-color:transparent}
+.dy-badge{margin-left:auto;align-self:center;color:var(--mut);font-size:11px;border:1px dashed var(--line);border-radius:999px;padding:4px 9px}
+.dy-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.dy-card{border:1px solid var(--line);border-radius:14px;padding:11px 12px;background:rgba(127,150,180,.07)}
+.dy-card h4{margin:0 0 2px;font-size:11px;letter-spacing:.14em;color:var(--mut);text-transform:uppercase}
+.dy-card .big{font-size:19px;font-weight:800;font-variant-numeric:tabular-nums}
+.dy-card .sub{color:var(--mut);font-size:12px;margin-top:2px}
+.dy-card svg{width:100%;height:34px;display:block;margin-top:6px}
+.dy-proc{margin-top:10px;border:1px solid var(--line);border-radius:14px;padding:11px 12px;background:rgba(127,150,180,.07)}
+.dy-proc h4{margin:0 0 8px;font-size:11px;letter-spacing:.14em;color:var(--mut);text-transform:uppercase}
+.dy-row{display:flex;align-items:center;gap:10px;font-size:13px;padding:4px 0}
+.dy-row span{flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dy-row .bar{width:90px;height:6px;border-radius:99px;background:rgba(127,150,180,.25);overflow:hidden;flex:none}
+.dy-row .bar i{display:block;height:100%;background:linear-gradient(90deg,var(--acc),var(--acc2));border-radius:99px;transition:width .6s}
+.dy-row b{font-variant-numeric:tabular-nums;min-width:74px;text-align:right}
+.dy-specs{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.dy-spec{border:1px solid var(--line);border-radius:14px;padding:13px;background:rgba(127,150,180,.07)}
+.dy-spec .ic{width:34px;height:34px;border-radius:10px;background:linear-gradient(135deg,rgba(55,213,196,.25),rgba(124,108,255,.25));display:grid;place-items:center;color:var(--acc);margin-bottom:9px}
+.dy-spec h4{margin:0;font-size:11px;letter-spacing:.14em;color:var(--mut);text-transform:uppercase}
+.dy-spec .name{font-size:15px;font-weight:800;margin:3px 0 2px;line-height:1.25}
+.dy-spec .det{color:var(--mut);font-size:12px;line-height:1.5}
+.dy-actions{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
+.dy-actions button{border:1px solid var(--line);background:transparent;color:var(--ink);border-radius:999px;padding:7px 14px;font:inherit;font-size:13px;font-weight:700;cursor:pointer}
+.dy-actions button.primary{background:linear-gradient(135deg,var(--acc),var(--acc2));color:#fff;border-color:transparent}
+.dy-note{color:var(--mut);font-size:12px;margin-top:10px;line-height:1.5}
+.dy-wide{grid-column:1/-1}
+.dy-drive{margin-top:9px}
+.dy-drive .top{display:flex;justify-content:space-between;gap:10px;font-size:12.5px}
+.dy-drive .top b{font-variant-numeric:tabular-nums;white-space:nowrap}
+.dy-drive .track{height:8px;border-radius:99px;background:rgba(127,150,180,.25);overflow:hidden;margin-top:5px}
+.dy-drive .track i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,var(--acc),var(--acc2))}
+.dy-drive .track i.full{background:linear-gradient(90deg,var(--warn),var(--crit))}
+.dy-drive .free{color:var(--mut);font-size:11.5px;margin-top:3px}
+.dy-controls{display:flex;gap:7px;flex-wrap:wrap;margin-top:12px;align-items:center}
+.dy-controls .lbl{font-size:12px;color:var(--hatch-widget-muted,#667);font-weight:700;letter-spacing:.08em;text-transform:uppercase;margin-right:2px}
+.dy-controls button{border:1px solid var(--hatch-widget-border,#ccc);background:var(--hatch-widget-surface,#fff);color:var(--hatch-widget-text,#222);border-radius:999px;padding:7px 13px;font:inherit;font-size:13px;font-weight:600;cursor:pointer}
+.dy-controls button.on{background:var(--hatch-widget-accent,#0a7);color:var(--hatch-widget-on-accent,#fff);border-color:transparent}
+.dy-hint{font-size:12px;color:var(--hatch-widget-muted,#667);margin-top:9px;line-height:1.55}
+@media(max-width:560px){.dy-m.vram{display:none}.dy-grid,.dy-specs{grid-template-columns:1fr}.dy-stage{min-height:600px}.dy-m{min-width:54px}.dy-m b{font-size:13px}.dy-logo span{display:none}}
+</style>
+
+<div class="dy" id="dy">
+  <div class="dy-stage">
+    <div class="dy-bar" id="dyBar">
+      <div class="dy-logo"><i>DY</i><span>Hardware Monitor</span></div>
+      <div class="dy-metrics">
+        <div class="dy-m"><small>CPU</small><b><span id="cpuUse">42%</span> <em id="cpuTemp" class="t-ok">61°C</em></b></div>
+        <div class="dy-m"><small>GPU</small><b><span id="gpuUse">87%</span> <em id="gpuTemp" class="t-ok">72°C</em></b></div>
+        <div class="dy-m vram"><small>VRAM</small><b><span id="vram">6,2</span><em>/8 GB</em></b></div>
+        <div class="dy-m"><small>RAM</small><b><span id="ramUse">71%</span> <em id="ramGb">11,4/16 GB</em></b></div>
+      </div>
+      <div class="dy-dot" id="dyDot" title="Estado do sistema"></div>
+      <button class="dy-expand" id="dyExpand" type="button">Expandir</button>
+    </div>
+
+    <div class="dy-panel" id="dyPanel">
+      <div class="dy-tabs">
+        <button type="button" id="tabMonitor">Monitoramento</button>
+        <button type="button" id="tabPc">Meu PC</button>
+        <span class="dy-badge">dados de exemplo</span>
+      </div>
+
+      <div id="viewMonitor">
+        <div class="dy-grid">
+          <div class="dy-card"><h4>CPU · uso</h4><div class="big" id="cCpu">42%</div><div class="sub" id="cCpuSub">61°C · 4,35 GHz</div><svg viewBox="0 0 200 40" preserveAspectRatio="none"><polyline id="sparkCpu" fill="none" stroke="#37d5c4" stroke-width="2.5" points=""/></svg></div>
+          <div class="dy-card"><h4>GPU · uso</h4><div class="big" id="cGpu">87%</div><div class="sub" id="cGpuSub">72°C · 145 W</div><svg viewBox="0 0 200 40" preserveAspectRatio="none"><polyline id="sparkGpu" fill="none" stroke="#7c6cff" stroke-width="2.5" points=""/></svg></div>
+          <div class="dy-card"><h4>RAM</h4><div class="big" id="cRam">71%</div><div class="sub" id="cRamSub">11,4 de 16 GB</div><svg viewBox="0 0 200 40" preserveAspectRatio="none"><polyline id="sparkRam" fill="none" stroke="#ffb648" stroke-width="2.5" points=""/></svg></div>
+          <div class="dy-card"><h4>Temperatura GPU</h4><div class="big" id="cTemp">72°C</div><div class="sub" id="cTempSub">dentro do normal</div><svg viewBox="0 0 200 40" preserveAspectRatio="none"><polyline id="sparkTemp" fill="none" stroke="#3ddc97" stroke-width="2.5" points=""/></svg></div>
+        </div>
+        <div class="dy-grid" style="margin-top:10px">
+          <div class="dy-card dy-wide">
+            <h4>Armazenamento · uso atual</h4>
+            <div class="sub" id="diskActivity">Atividade do disco: leitura 42 MB/s · escrita 18 MB/s</div>
+            <div class="dy-drive">
+              <div class="top"><span><b>C:</b> SSD NVMe 1 TB</span><b>612 de 931 GB · 66%</b></div>
+              <div class="track"><i style="width:66%"></i></div>
+              <div class="free">319 GB livres</div>
+            </div>
+            <div class="dy-drive">
+              <div class="top"><span><b>D:</b> HDD 2 TB</span><b>1,58 de 1,82 TB · 87%</b></div>
+              <div class="track"><i class="full" style="width:87%"></i></div>
+              <div class="free">240 GB livres · atenção: pouco espaço</div>
+            </div>
+          </div>
+        </div>
+        <div class="dy-proc">
+          <h4>Processos que mais consomem</h4>
+          <div id="procList"></div>
+        </div>
+      </div>
+
+      <div id="viewPc" style="display:none">
+        <div class="dy-specs">
+          <div class="dy-spec">
+            <div class="ic"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/></svg></div>
+            <h4>Processador</h4><div class="name">AMD Ryzen 5 5600</div>
+            <div class="det">6 núcleos / 12 threads<br>Clock base 3,5 GHz · cache 32 MB</div>
+          </div>
+          <div class="dy-spec">
+            <div class="ic"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="6" width="20" height="11" rx="2"/><circle cx="8" cy="11.5" r="2.6"/><path d="M15 10h4M15 13.5h4"/></svg></div>
+            <h4>Placa de vídeo</h4><div class="name">NVIDIA GeForce RTX 4060</div>
+            <div class="det">8 GB VRAM GDDR6 · principal<br>Driver 566.36</div>
+          </div>
+          <div class="dy-spec">
+            <div class="ic"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="8" width="20" height="8" rx="1.5"/><path d="M6 8v8M10 8v8M14 8v8M18 8v8M5 20v-4M12 20v-4M19 20v-4"/></svg></div>
+            <h4>Memória RAM</h4><div class="name">16 GB DDR4 3200 MT/s</div>
+            <div class="det">2×8 GB · dual channel<br>2 de 4 slots ocupados</div>
+          </div>
+          <div class="dy-spec">
+            <div class="ic"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><rect x="7" y="7" width="6" height="6" rx="1"/><path d="M16 8h2M16 12h2M8 17h8"/></svg></div>
+            <h4>Placa-mãe</h4><div class="name">ASUS TUF Gaming B550M-Plus</div>
+            <div class="det">Chipset AMD B550<br>BIOS 3607</div>
+          </div>
+        </div>
+          <div class="dy-spec dy-wide">
+            <div class="ic"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><ellipse cx="12" cy="5.5" rx="8" ry="3"/><path d="M4 5.5v13c0 1.7 3.6 3 8 3s8-1.3 8-3v-13"/><path d="M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></svg></div>
+            <h4>Armazenamento</h4><div class="name">SSD NVMe 1 TB + HDD 2 TB</div>
+            <div class="dy-drive">
+              <div class="top"><span><b>C:</b> Windows e programas</span><b>612 de 931 GB · 66%</b></div>
+              <div class="track"><i style="width:66%"></i></div>
+              <div class="free">319 GB livres</div>
+            </div>
+            <div class="dy-drive">
+              <div class="top"><span><b>D:</b> Jogos e arquivos</span><b>1,58 de 1,82 TB · 87%</b></div>
+              <div class="track"><i class="full" style="width:87%"></i></div>
+              <div class="free">240 GB livres · atenção: pouco espaço</div>
+            </div>
+          </div>
+        </div>
+        <div class="dy-actions">
+          <button type="button" class="primary" id="btnCopy">Copiar especificações</button>
+          <button type="button" id="btnRefresh">Atualizar detecção</button>
+        </div>
+        <div class="dy-note">Detecção automática das peças. Nenhum número de série é exibido, copiado ou exportado.</div>
+      </div>
+    </div>
+
+    <div class="dy-fake">Simulação de fundo · jogo ou área de trabalho<b>Sua tela aqui</b></div>
+  </div>
+
+  <div class="dy-controls">
+    <span class="lbl">Protótipo</span>
+    <button type="button" data-mode="mini">Mini</button>
+    <button type="button" data-mode="bar">Só a barra</button>
+    <button type="button" data-mode="expanded">Expandido</button>
+    <button type="button" id="btnAlert">Simular superaquecimento</button>
+    <button type="button" id="btnTheme">Tema claro</button>
+    <button type="button" id="btnHide">Ocultar barra</button>
+  </div>
+  <div class="dy-hint">Protótipo visual interativo com dados simulados. No aplicativo real, a barra fica sempre no topo, os cliques atravessam ela e <b>Ctrl + Shift + H</b> mostra ou oculta. Experimente as abas Monitoramento e Meu PC.</div>
+</div>
+
+<script>
+(function(){
+  var bridge = window.hatchWidget || {getState:function(d){return d;}, setState:function(){}};
+  var state = bridge.getState({mode:"expanded", tab:"monitor", alert:false, light:false, hidden:false});
+  var $ = function(id){return document.getElementById(id);};
+  var root=$("dy"), bar=$("dyBar"), panel=$("dyPanel");
+  var vals={cpu:42,cpuT:61,gpu:87,gpuT:72,vram:6.2,ram:71};
+  var hist={cpu:[],gpu:[],ram:[],temp:[]};
+  for(var i=0;i<40;i++){hist.cpu.push(38+Math.random()*14);hist.gpu.push(80+Math.random()*14);hist.ram.push(68+Math.random()*6);hist.temp.push(68+Math.random()*7);}
+  var procs=[["Jogo em execução",34,3.8],["Navegador",12,2.1],["Discord",5,0.6],["DY Hardware Monitor",1,0.1]];
+  function save(){bridge.setState(state);}
+  function fmt(n){return n.toFixed(1).replace(".",",");}
+  function tempClass(t){return t>=90?"t-crit":(t>=82?"t-warn":"t-ok");}
+  function spark(el,data,min,max){
+    var pts=data.map(function(v,i){var x=(i/(data.length-1))*200;var y=37-((v-min)/(max-min))*34;return x.toFixed(1)+","+Math.max(2,Math.min(38,y)).toFixed(1);}).join(" ");
+    el.setAttribute("points",pts);
+  }
+  function renderProcs(){
+    $("procList").innerHTML=procs.map(function(p){
+      return '<div class="dy-row"><span>'+p[0]+'</span><div class="bar"><i style="width:'+Math.min(100,p[1]*2.4)+'%"></i></div><b>'+p[1]+'% CPU · '+fmt(p[2])+' GB</b></div>';
+    }).join("");
+  }
+  function render(){
+    root.classList.toggle("light",!!state.light);
+    bar.classList.toggle("hiddenbar",!!state.hidden);
+    panel.classList.toggle("off",state.mode!=="expanded"||!!state.hidden);
+    document.querySelector(".dy-m.vram").style.display=(state.mode==="mini")?"none":"";
+    $("dyExpand").textContent=(state.mode==="expanded")?"Recolher":"Expandir";
+    $("tabMonitor").classList.toggle("on",state.tab==="monitor");
+    $("tabPc").classList.toggle("on",state.tab==="pc");
+    $("viewMonitor").style.display=state.tab==="monitor"?"":"none";
+    $("viewPc").style.display=state.tab==="pc"?"":"none";
+    document.querySelectorAll("[data-mode]").forEach(function(b){b.classList.toggle("on",b.dataset.mode===state.mode);});
+    $("btnAlert").classList.toggle("on",!!state.alert);
+    $("btnAlert").textContent=state.alert?"Voltar ao normal":"Simular superaquecimento";
+    $("btnTheme").textContent=state.light?"Tema escuro":"Tema claro";
+    $("btnHide").textContent=state.hidden?"Mostrar barra":"Ocultar barra";
+  }
+  function tick(){
+    function walk(v,base,amp,min,max){v+=(base-v)*0.18+(Math.random()-0.5)*amp;return Math.max(min,Math.min(max,v));}
+    vals.cpu=walk(vals.cpu,state.alert?58:42,7,4,99);
+    vals.cpuT=walk(vals.cpuT,state.alert?84:61,2.4,35,105);
+    vals.gpu=walk(vals.gpu,state.alert?99:87,5,2,100);
+    vals.gpuT=walk(vals.gpuT,state.alert?93:72,2.2,35,110);
+    vals.vram=walk(vals.vram,6.2,0.25,0.5,8);
+    vals.ram=walk(vals.ram,71,2.4,10,99);
+    hist.cpu.push(vals.cpu);hist.gpu.push(vals.gpu);hist.ram.push(vals.ram);hist.temp.push(vals.gpuT);
+    Object.keys(hist).forEach(function(k){if(hist[k].length>40)hist[k].shift();});
+    $("cpuUse").textContent=Math.round(vals.cpu)+"%";
+    $("cpuTemp").textContent=Math.round(vals.cpuT)+"°C";$("cpuTemp").className=tempClass(vals.cpuT);
+    $("gpuUse").textContent=Math.round(vals.gpu)+"%";
+    $("gpuTemp").textContent=Math.round(vals.gpuT)+"°C";$("gpuTemp").className=tempClass(vals.gpuT);
+    $("vram").textContent=fmt(vals.vram);
+    $("ramUse").textContent=Math.round(vals.ram)+"%";
+    $("ramGb").textContent=fmt(vals.ram/100*16)+"/16 GB";
+    $("dyDot").className="dy-dot"+(vals.gpuT>=90||vals.cpuT>=90?" crit":"");
+    $("cCpu").textContent=Math.round(vals.cpu)+"%";
+    $("cCpuSub").textContent=Math.round(vals.cpuT)+"°C · "+fmt(4.1+vals.cpu/220)+" GHz";
+    $("cGpu").textContent=Math.round(vals.gpu)+"%";
+    $("cGpuSub").textContent=Math.round(vals.gpuT)+"°C · "+Math.round(60+vals.gpu*1.05)+" W";
+    $("cRam").textContent=Math.round(vals.ram)+"%";
+    $("cRamSub").textContent=fmt(vals.ram/100*16)+" de 16 GB";
+    $("cTemp").textContent=Math.round(vals.gpuT)+"°C";
+    $("cTempSub").textContent=vals.gpuT>=90?"crítico: acima do limite de 90°C":(vals.gpuT>=82?"atenção: temperatura alta":"dentro do normal");
+    spark($("sparkCpu"),hist.cpu,0,100);spark($("sparkGpu"),hist.gpu,0,100);
+    spark($("sparkRam"),hist.ram,0,100);spark($("sparkTemp"),hist.temp,40,105);
+    $("diskActivity").textContent="Atividade do disco: leitura "+Math.round(18+Math.random()*90)+" MB/s · escrita "+Math.round(4+Math.random()*45)+" MB/s";
+    procs[0][1]=Math.max(8,Math.round(vals.gpu*0.38+(Math.random()-0.5)*4));
+    procs[1][1]=Math.max(2,Math.round(12+(Math.random()-0.5)*5));
+    renderProcs();
+  }
+  document.querySelectorAll("[data-mode]").forEach(function(b){
+    b.addEventListener("click",function(){state.mode=b.dataset.mode;state.hidden=false;save();render();});
+  });
+  $("dyExpand").addEventListener("click",function(){state.mode=(state.mode==="expanded")?"bar":"expanded";save();render();});
+  $("tabMonitor").addEventListener("click",function(){state.tab="monitor";save();render();});
+  $("tabPc").addEventListener("click",function(){state.tab="pc";save();render();});
+  $("btnAlert").addEventListener("click",function(){state.alert=!state.alert;save();render();tick();});
+  $("btnTheme").addEventListener("click",function(){state.light=!state.light;save();render();});
+  $("btnHide").addEventListener("click",function(){state.hidden=!state.hidden;save();render();});
+  $("btnCopy").addEventListener("click",function(){
+    var txt="Meu PC\nProcessador: AMD Ryzen 5 5600 (6 núcleos / 12 threads)\nPlaca de vídeo: NVIDIA GeForce RTX 4060 8 GB\nMemória RAM: 16 GB (2x8 GB) DDR4 3200 MT/s\nPlaca-mãe: ASUS TUF Gaming B550M-Plus (BIOS 3607)\nArmazenamento: SSD NVMe 1 TB (C: 612 de 931 GB usados, 319 GB livres) + HDD 2 TB (D: 1,58 de 1,82 TB usados, 240 GB livres)";
+    var done=function(){$("btnCopy").textContent="Especificações copiadas";setTimeout(function(){$("btnCopy").textContent="Copiar especificações";},2200);};
+    if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(txt).then(done).catch(done);}else{done();}
+  });
+  $("btnRefresh").addEventListener("click",function(){
+    $("btnRefresh").textContent="Detectando peças...";
+    setTimeout(function(){$("btnRefresh").textContent="Peças atualizadas";setTimeout(function(){$("btnRefresh").textContent="Atualizar detecção";},2200);},900);
+  });
+  document.addEventListener("hatch-widget-state",function(e){if(e.detail&&e.detail.state){state=e.detail.state;render();}});
+  render();tick();setInterval(tick,1000);
+})();
+</script>

@@ -1,0 +1,12 @@
+# .NET
+bin/
+obj/
+out/
+*.user
+.vs/
+TestResults/
+*.trx
+
+# Sistema
+Thumbs.db
+Desktop.ini

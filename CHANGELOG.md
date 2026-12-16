@@ -1,0 +1,13 @@
+# Changelog
+
+## Não lançado — Sprint 0 (fundação)
+- Estrutura da solução: App (WPF), Core, Sensors e Tests (xUnit).
+- Modelos de snapshot, processos, armazenamento e peças do PC, sem nenhum
+  campo de número de série.
+- Regras de alerta, histórico de 60 segundos e formatação pt-BR com `N/D`
+  para sensor indisponível.
+- Provedor de dados simulados identificado (`MockSensorProvider`).
+- Barra superior e painel expandido com abas Monitoramento e Meu PC,
+  armazenamento atual por unidade e copiar especificações.
+- Documentação inicial: README, decisões, limitações, manual e roteiro de
+  teste manual da Sprint 0.
