@@ -4,8 +4,10 @@
 > "SIMULADO". Este manual cresce a cada sprint.
 
 ## Abrir e fechar
-Execute o aplicativo e a barra aparece no topo da tela. Feche pelo botão
-✕ na barra. Arraste a barra para reposicioná-la.
+Execute o aplicativo e a barra aparece no topo da tela com uma entrada
+suave. Feche pelo botão ✕ na barra. Arraste a barra para reposicioná-la.
+Expandir, recolher e trocar de aba têm transições animadas; o ponto
+colorido de estado pulsa discretamente.
 
 ## Ler a barra
 Da esquerda para a direita: uso e temperatura da **CPU**, uso e temperatura

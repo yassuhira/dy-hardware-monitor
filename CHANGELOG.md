@@ -1,5 +1,12 @@
 # Changelog
 
+## Não lançado — polimento visual da Sprint 0
+- Efeitos e animações: entrada suave da barra, expandir/recolher e troca de
+  abas animados, ponto de status pulsante, brilho do logo, gradientes de
+  vidro, mini-gráficos com glow e microinterações de hover/clique.
+- Documento de design e efeitos (`docs/design-efeitos.md`) com regras de
+  movimento e orçamento de desempenho.
+
 ## Não lançado — Sprint 0 (fundação)
 - Estrutura da solução: App (WPF), Core, Sensors e Tests (xUnit).
 - Modelos de snapshot, processos, armazenamento e peças do PC, sem nenhum

@@ -27,6 +27,13 @@ O modelo de peças (`PcSpecs`) não possui campo de número de série ou UUID.
 Não há telemetria nem rede no MVP. Logs e exportações não contêm dados
 pessoais.
 
+## D7 — Movimento e efeitos com orçamento de desempenho
+Animações curtas (180–420 ms) com easing, usando opacidade e transformações
+aceleradas por GPU: entrada da barra, expandir/recolher, transição de abas,
+pulso do status e brilho do logo. Efeito bonito não pode custar FPS: o
+consumo continua medido contra as metas do PRD e a Sprint 4 adiciona a
+opção de reduzir animações. Detalhes em `docs/design-efeitos.md`.
+
 ## D6 — EnableWindowsTargeting no projeto WPF
 Permite compilar o aplicativo WPF em CI/Linux para validação de build.
 A execução continua exigindo Windows 10/11; sensores e overlay só são

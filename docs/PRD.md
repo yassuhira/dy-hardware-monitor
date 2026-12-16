@@ -67,6 +67,7 @@ Regras de leitura:
 - Temperatura e uso nunca dependem só de cor: o número continua legível (acessibilidade).
 - Sensor indisponível mostra `—` ou `N/D`, nunca `0°C` falso.
 - Atualização suave, sem piscar: valores com transição curta e média móvel leve para não oscilar a cada leitura.
+- **Efeitos e movimento (pedido do dono do produto na demo da Sprint 0):** entrada suave da barra, expandir/recolher e troca de abas animados, ponto de status pulsante, brilho do logo, gradientes de vidro, mini-gráficos com glow e microinterações de hover/clique. Transições curtas (180–420 ms) com easing, sem elevar o consumo do aplicativo; opção de reduzir animações nas configurações. Detalhes em `docs/design-efeitos.md` no repositório.
 
 ### 2.2 Modos de exibição
 1. **Mini:** só CPU, GPU e RAM em formato ultracompacto.

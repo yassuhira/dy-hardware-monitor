@@ -34,6 +34,10 @@ Na primeira vez, a compilação pode demorar alguns minutos.
 - [ ] **Recolher** deixa só a barra; **Expandir** traz o painel de volta.
 - [ ] Arrastar a barra move a janela sem travar.
 - [ ] O botão ✕ fecha o aplicativo.
+- [ ] Efeitos: a barra entra deslizando com fade ao abrir; expandir e
+      recolher são animados, sem corte seco; trocar de aba tem transição
+      suave; o ponto de status pulsa discretamente; passar o mouse nos
+      cartões e botões dá destaque visual.
 
 ## Se algo der errado
 Anote o passo, tire uma foto/print da tela e copie a mensagem de erro do

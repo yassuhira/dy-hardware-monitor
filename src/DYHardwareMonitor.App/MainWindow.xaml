@@ -19,6 +19,21 @@
             <GradientStop Color="#37D5C4" Offset="0"/>
             <GradientStop Color="#7C6CFF" Offset="1"/>
         </LinearGradientBrush>
+        <LinearGradientBrush x:Key="GlassGradient" StartPoint="0,0" EndPoint="1,1">
+            <GradientStop Color="#E6162438" Offset="0"/>
+            <GradientStop Color="#D90D1420" Offset="0.55"/>
+            <GradientStop Color="#E61A1B33" Offset="1"/>
+        </LinearGradientBrush>
+        <LinearGradientBrush x:Key="PanelGradient" StartPoint="0,0" EndPoint="1,1">
+            <GradientStop Color="#F2182A42" Offset="0"/>
+            <GradientStop Color="#F0111B2B" Offset="0.6"/>
+            <GradientStop Color="#F21B1E38" Offset="1"/>
+        </LinearGradientBrush>
+
+        <DropShadowEffect x:Key="Glow37D5C4" Color="#37D5C4" BlurRadius="8" ShadowDepth="0" Opacity="0.55"/>
+        <DropShadowEffect x:Key="Glow7C6CFF" Color="#7C6CFF" BlurRadius="8" ShadowDepth="0" Opacity="0.55"/>
+        <DropShadowEffect x:Key="GlowFFB648" Color="#FFB648" BlurRadius="8" ShadowDepth="0" Opacity="0.5"/>
+        <DropShadowEffect x:Key="Glow3DDC97" Color="#3DDC97" BlurRadius="8" ShadowDepth="0" Opacity="0.5"/>
 
         <Style x:Key="MetricLabel" TargetType="TextBlock">
             <Setter Property="Foreground" Value="{StaticResource MutedBrush}"/>
@@ -39,6 +54,12 @@
             <Setter Property="CornerRadius" Value="14"/>
             <Setter Property="Padding" Value="12"/>
             <Setter Property="Margin" Value="5"/>
+            <Style.Triggers>
+                <Trigger Property="IsMouseOver" Value="True">
+                    <Setter Property="Background" Value="#22FFFFFF"/>
+                    <Setter Property="BorderBrush" Value="#6637D5C4"/>
+                </Trigger>
+            </Style.Triggers>
         </Style>
         <Style x:Key="CardTitle" TargetType="TextBlock">
             <Setter Property="Foreground" Value="{StaticResource MutedBrush}"/>
@@ -66,23 +87,36 @@
             <Setter Property="Template">
                 <Setter.Value>
                     <ControlTemplate TargetType="Button">
-                        <Border Background="{TemplateBinding Background}"
+                        <Border x:Name="ButtonBorder"
+                                Background="{TemplateBinding Background}"
                                 BorderBrush="{TemplateBinding BorderBrush}"
                                 BorderThickness="{TemplateBinding BorderThickness}"
                                 CornerRadius="999"
                                 Padding="{TemplateBinding Padding}">
                             <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
                         </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="ButtonBorder" Property="BorderBrush" Value="#AA37D5C4"/>
+                                <Setter TargetName="ButtonBorder" Property="Opacity" Value="0.92"/>
+                            </Trigger>
+                            <Trigger Property="IsPressed" Value="True">
+                                <Setter TargetName="ButtonBorder" Property="Opacity" Value="0.75"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
                     </ControlTemplate>
                 </Setter.Value>
             </Setter>
         </Style>
     </Window.Resources>
 
-    <StackPanel Margin="12">
+    <StackPanel x:Name="RootPanel" Margin="12" Opacity="0">
+        <StackPanel.RenderTransform>
+            <TranslateTransform Y="-14"/>
+        </StackPanel.RenderTransform>
         <!-- Barra principal -->
         <Border x:Name="BarBorder"
-                Background="#D90D1420"
+                Background="{StaticResource GlassGradient}"
                 BorderBrush="{StaticResource LineBrush}"
                 BorderThickness="1"
                 CornerRadius="28"
@@ -102,7 +136,10 @@
                 </Grid.ColumnDefinitions>
 
                 <StackPanel Grid.Column="0" Orientation="Horizontal" VerticalAlignment="Center">
-                    <Border Width="24" Height="24" CornerRadius="7" Background="{StaticResource AccentGradient}">
+                    <Border x:Name="LogoBadge" Width="24" Height="24" CornerRadius="7" Background="{StaticResource AccentGradient}">
+                        <Border.Effect>
+                            <DropShadowEffect x:Name="LogoGlow" Color="#37D5C4" BlurRadius="14" ShadowDepth="0" Opacity="0.45"/>
+                        </Border.Effect>
                         <TextBlock Text="DY" Foreground="White" FontSize="10" FontWeight="Bold"
                                    HorizontalAlignment="Center" VerticalAlignment="Center"/>
                     </Border>
@@ -146,8 +183,15 @@
                     <TextBlock Text="SIMULADO" Foreground="#FFB648" FontSize="10" FontWeight="Bold"/>
                 </Border>
 
-                <Ellipse Grid.Column="3" Width="10" Height="10" Fill="{Binding StatusBrush}"
-                         VerticalAlignment="Center" Margin="0,0,10,0"/>
+                <Ellipse x:Name="StatusDot" Grid.Column="3" Width="10" Height="10" Fill="{Binding StatusBrush}"
+                         VerticalAlignment="Center" Margin="0,0,10,0" RenderTransformOrigin="0.5,0.5">
+                    <Ellipse.RenderTransform>
+                        <ScaleTransform ScaleX="1" ScaleY="1"/>
+                    </Ellipse.RenderTransform>
+                    <Ellipse.Effect>
+                        <DropShadowEffect Color="#3DDC97" BlurRadius="10" ShadowDepth="0" Opacity="0.7"/>
+                    </Ellipse.Effect>
+                </Ellipse>
 
                 <Button Grid.Column="4" Content="{Binding ExpandButtonText}" Style="{StaticResource PillButton}"
                         Click="ExpandButton_Click" VerticalAlignment="Center"/>
@@ -159,8 +203,8 @@
         </Border>
 
         <!-- Painel expandido -->
-        <Border Visibility="{Binding PanelVisibility}"
-                Background="#F0111B2B"
+        <Border x:Name="PanelBorder" Visibility="{Binding PanelVisibility}"
+                Background="{StaticResource PanelGradient}"
                 BorderBrush="{StaticResource LineBrush}"
                 BorderThickness="1"
                 CornerRadius="18"
@@ -169,6 +213,9 @@
             <Border.Effect>
                 <DropShadowEffect BlurRadius="24" ShadowDepth="4" Opacity="0.45"/>
             </Border.Effect>
+            <Border.RenderTransform>
+                <TranslateTransform Y="0"/>
+            </Border.RenderTransform>
             <StackPanel>
                 <StackPanel Orientation="Horizontal" Margin="0,0,0,8">
                     <Button Content="Monitoramento" Style="{StaticResource PillButton}"
@@ -181,7 +228,10 @@
                 </StackPanel>
 
                 <!-- Aba Monitoramento -->
-                <StackPanel Visibility="{Binding MonitorVisibility}">
+                <StackPanel x:Name="MonitorView" Visibility="{Binding MonitorVisibility}">
+                    <StackPanel.RenderTransform>
+                        <TranslateTransform Y="0"/>
+                    </StackPanel.RenderTransform>
                     <UniformGrid Columns="2">
                         <Border Style="{StaticResource Card}">
                             <StackPanel>
@@ -190,6 +240,7 @@
                                 <TextBlock Text="{Binding CpuTemperatureText, StringFormat='Temperatura: {0}'}"
                                            Style="{StaticResource CardSub}"/>
                                 <Polyline Points="{Binding SparkCpu}" Stroke="#37D5C4" StrokeThickness="2.5"
+                                          Effect="{StaticResource Glow37D5C4}"
                                           Height="40" Stretch="Fill" Margin="0,6,0,0"/>
                             </StackPanel>
                         </Border>
@@ -200,6 +251,7 @@
                                 <TextBlock Text="{Binding GpuTemperatureText, StringFormat='Temperatura: {0}'}"
                                            Style="{StaticResource CardSub}"/>
                                 <Polyline Points="{Binding SparkGpu}" Stroke="#7C6CFF" StrokeThickness="2.5"
+                                          Effect="{StaticResource Glow7C6CFF}"
                                           Height="40" Stretch="Fill" Margin="0,6,0,0"/>
                             </StackPanel>
                         </Border>
@@ -209,6 +261,7 @@
                                 <TextBlock Text="{Binding RamPercentText}" Style="{StaticResource CardBig}"/>
                                 <TextBlock Text="{Binding RamGbText}" Style="{StaticResource CardSub}"/>
                                 <Polyline Points="{Binding SparkRam}" Stroke="#FFB648" StrokeThickness="2.5"
+                                          Effect="{StaticResource GlowFFB648}"
                                           Height="40" Stretch="Fill" Margin="0,6,0,0"/>
                             </StackPanel>
                         </Border>
@@ -218,6 +271,7 @@
                                 <TextBlock Text="{Binding GpuTemperatureText}" Style="{StaticResource CardBig}"/>
                                 <TextBlock Text="Histórico dos últimos 60 segundos" Style="{StaticResource CardSub}"/>
                                 <Polyline Points="{Binding SparkGpuTemperature}" Stroke="#3DDC97" StrokeThickness="2.5"
+                                          Effect="{StaticResource Glow3DDC97}"
                                           Height="40" Stretch="Fill" Margin="0,6,0,0"/>
                             </StackPanel>
                         </Border>
@@ -270,7 +324,10 @@
                 </StackPanel>
 
                 <!-- Aba Meu PC -->
-                <StackPanel Visibility="{Binding PcVisibility}">
+                <StackPanel x:Name="PcView" Visibility="{Binding PcVisibility}">
+                    <StackPanel.RenderTransform>
+                        <TranslateTransform Y="0"/>
+                    </StackPanel.RenderTransform>
                     <UniformGrid Columns="2">
                         <Border Style="{StaticResource Card}">
                             <StackPanel>
