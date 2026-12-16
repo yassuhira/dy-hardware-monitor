@@ -85,7 +85,7 @@ public sealed class MainViewModel : INotifyPropertyChanged
 
     public Visibility PanelVisibility => IsExpanded ? Visibility.Visible : Visibility.Collapsed;
 
-    public string ExpandButtonText => IsExpanded ? "Recolher" : "Expandir";
+    public string ExpandButtonText => IsExpanded ? "⌃" : "⌄";
 
     public Visibility MonitorVisibility => _isMonitorTab ? Visibility.Visible : Visibility.Collapsed;
 
@@ -171,6 +171,11 @@ public sealed class MainViewModel : INotifyPropertyChanged
         OnPropertyChanged(string.Empty);
     }
 
+    private static string FormatMbpsNumber(double? value) =>
+        value is { } v
+            ? v.ToString(v >= 100 ? "0" : "0.0", System.Globalization.CultureInfo.GetCultureInfo("pt-BR"))
+            : MetricFormatter.Unavailable;
+
     private static double? Smooth(double? displayed, double? target)
     {
         if (target is null)
@@ -210,7 +215,7 @@ public sealed class MainViewModel : INotifyPropertyChanged
         UploadText = MetricFormatter.MegabitsPerSecond(_dispUploadMbps);
         NetworkBarText = _dispDownloadMbps is null && _dispUploadMbps is null
             ? MetricFormatter.Unavailable
-            : $"↓ {MetricFormatter.MegabitsPerSecond(_dispDownloadMbps)}  ↑ {MetricFormatter.MegabitsPerSecond(_dispUploadMbps)}";
+            : $"↓ {FormatMbpsNumber(_dispDownloadMbps)}  ↑ {FormatMbpsNumber(_dispUploadMbps)} Mbps";
         PingText = MetricFormatter.Ping(_target.PingMs);
         NetworkSessionText =
             $"Sessão: ↓ {MetricFormatter.Gigabytes(_target.SessionDownloadedGb, decimals: 2)} · " +

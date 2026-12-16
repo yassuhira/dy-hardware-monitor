@@ -46,6 +46,12 @@ Coleta de sensores a cada 750 ms e interpolação visual dos valores a cada
 a leitura real: ele apenas caminha suavemente até ela, eliminando o efeito
 de pulo de segundo em segundo sem inventar dado.
 
+## Organização da barra
+Com cinco métricas (CPU, GPU, VRAM, RAM e rede), a barra usa cápsulas
+separadas por respiro, logo compacto sem nome do aplicativo, sem selo de
+origem dos dados (o aviso fica no painel) e ações como ícones. Cada
+métrica mostra só o essencial na barra; o detalhe vive no painel.
+
 ## Ideias futuras de design (backlog)
 - Transição suave dos números da barra ao mudar de valor.
 - Barra de armazenamento animando até o percentual ao abrir o painel.

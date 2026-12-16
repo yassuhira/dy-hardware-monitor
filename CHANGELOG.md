@@ -1,5 +1,11 @@
 # Changelog
 
+## Não lançado — organização da barra (feedback do dono do produto)
+- Barra reorganizada em cápsulas de métricas com respiro entre elas, sem
+  nome do aplicativo nem selo competindo com os números; RAM resumida ao
+  percentual na barra (detalhe em GB fica no painel), rede em formato
+  compacto e botão de expandir como seta.
+
 ## Não lançado — monitoramento de rede (pedido após a Sprint 1)
 - Velocidade atual de download e upload em Mbps na barra (métrica REDE) e
   no painel, medida pelos contadores da interface de rede ativa.

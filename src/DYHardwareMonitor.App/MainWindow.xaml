@@ -2,7 +2,7 @@
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         Title="DY Hardware Monitor"
-        Width="1020"
+        Width="1100"
         SizeToContent="Height"
         WindowStyle="None"
         AllowsTransparency="True"
@@ -46,6 +46,15 @@
             <Setter Property="FontSize" Value="16"/>
             <Setter Property="FontWeight" Value="Bold"/>
             <Setter Property="HorizontalAlignment" Value="Center"/>
+        </Style>
+        <Style x:Key="MetricCapsule" TargetType="Border">
+            <Setter Property="Background" Value="#12FFFFFF"/>
+            <Setter Property="BorderBrush" Value="#1FFFFFFF"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="CornerRadius" Value="12"/>
+            <Setter Property="Padding" Value="10,5"/>
+            <Setter Property="Margin" Value="3,0"/>
+            <Setter Property="VerticalAlignment" Value="Center"/>
         </Style>
         <Style x:Key="Card" TargetType="Border">
             <Setter Property="Background" Value="#14FFFFFF"/>
@@ -147,13 +156,15 @@
         <StackPanel.RenderTransform>
             <TranslateTransform Y="-14"/>
         </StackPanel.RenderTransform>
-        <!-- Barra principal -->
+        <!-- Barra principal: logo, capsulas de metricas, status e acoes.
+             Sem nome do app nem selo na barra, para nao competir com os
+             numeros; o aviso de origem dos dados fica no painel. -->
         <Border x:Name="BarBorder"
                 Background="{StaticResource GlassGradient}"
                 BorderBrush="{StaticResource LineBrush}"
                 BorderThickness="1"
-                CornerRadius="28"
-                Padding="16,9"
+                CornerRadius="24"
+                Padding="12,8"
                 MouseLeftButtonDown="BarBorder_MouseLeftButtonDown">
             <Border.Effect>
                 <DropShadowEffect BlurRadius="24" ShadowDepth="4" Opacity="0.45"/>
@@ -165,63 +176,74 @@
                     <ColumnDefinition Width="Auto"/>
                     <ColumnDefinition Width="Auto"/>
                     <ColumnDefinition Width="Auto"/>
-                    <ColumnDefinition Width="Auto"/>
                 </Grid.ColumnDefinitions>
 
-                <StackPanel Grid.Column="0" Orientation="Horizontal" VerticalAlignment="Center">
-                    <Border x:Name="LogoBadge" Width="24" Height="24" CornerRadius="7" Background="{StaticResource AccentGradient}">
-                        <Border.Effect>
-                            <DropShadowEffect x:Name="LogoGlow" Color="#37D5C4" BlurRadius="14" ShadowDepth="0" Opacity="0.45"/>
-                        </Border.Effect>
-                        <TextBlock Text="DY" Foreground="White" FontSize="10" FontWeight="Bold"
-                                   HorizontalAlignment="Center" VerticalAlignment="Center"/>
-                    </Border>
-                    <TextBlock Text="Hardware Monitor" Foreground="{StaticResource InkBrush}"
-                               FontWeight="Bold" Margin="8,0,0,0" VerticalAlignment="Center"/>
-                </StackPanel>
-
-                <UniformGrid Grid.Column="1" Columns="5" Margin="18,0">
-                    <StackPanel>
-                        <TextBlock Text="CPU" Style="{StaticResource MetricLabel}"/>
-                        <TextBlock Style="{StaticResource MetricValue}">
-                            <Run Text="{Binding CpuUsageText, Mode=OneWay}"/>
-                            <Run Text=" · " Foreground="{StaticResource MutedBrush}"/>
-                            <Run Text="{Binding CpuTemperatureText, Mode=OneWay}" Foreground="{Binding CpuTemperatureBrush}"/>
-                        </TextBlock>
-                    </StackPanel>
-                    <StackPanel>
-                        <TextBlock Text="GPU" Style="{StaticResource MetricLabel}"/>
-                        <TextBlock Style="{StaticResource MetricValue}">
-                            <Run Text="{Binding GpuUsageText, Mode=OneWay}"/>
-                            <Run Text=" · " Foreground="{StaticResource MutedBrush}"/>
-                            <Run Text="{Binding GpuTemperatureText, Mode=OneWay}" Foreground="{Binding GpuTemperatureBrush}"/>
-                        </TextBlock>
-                    </StackPanel>
-                    <StackPanel>
-                        <TextBlock Text="VRAM" Style="{StaticResource MetricLabel}"/>
-                        <TextBlock Text="{Binding VramText}" Style="{StaticResource MetricValue}"/>
-                    </StackPanel>
-                    <StackPanel>
-                        <TextBlock Text="RAM" Style="{StaticResource MetricLabel}"/>
-                        <TextBlock Style="{StaticResource MetricValue}">
-                            <Run Text="{Binding RamPercentText, Mode=OneWay}"/>
-                            <Run Text=" · " Foreground="{StaticResource MutedBrush}"/>
-                            <Run Text="{Binding RamGbText, Mode=OneWay}" Foreground="{StaticResource MutedBrush}" FontSize="12"/>
-                        </TextBlock>
-                    </StackPanel>
-                    <StackPanel>
-                        <TextBlock Text="REDE" Style="{StaticResource MetricLabel}"/>
-                        <TextBlock Text="{Binding NetworkBarText}" Style="{StaticResource MetricValue}" FontSize="13"/>
-                    </StackPanel>
-                </UniformGrid>
-
-                <Border Grid.Column="2" BorderBrush="#37D5C4" BorderThickness="1" CornerRadius="999"
-                        Padding="8,2" VerticalAlignment="Center" Margin="0,0,10,0">
-                    <TextBlock Text="{Binding BadgeText}" Foreground="#37D5C4" FontSize="10" FontWeight="Bold"/>
+                <Border Grid.Column="0" x:Name="LogoBadge" Width="30" Height="30" CornerRadius="9"
+                        Background="{StaticResource AccentGradient}" VerticalAlignment="Center"
+                        ToolTip="DY Hardware Monitor">
+                    <Border.Effect>
+                        <DropShadowEffect x:Name="LogoGlow" Color="#37D5C4" BlurRadius="14" ShadowDepth="0" Opacity="0.45"/>
+                    </Border.Effect>
+                    <TextBlock Text="DY" Foreground="White" FontSize="11" FontWeight="Bold"
+                               HorizontalAlignment="Center" VerticalAlignment="Center"/>
                 </Border>
 
-                <Ellipse x:Name="StatusDot" Grid.Column="3" Width="10" Height="10" Fill="{Binding StatusBrush}"
-                         VerticalAlignment="Center" Margin="0,0,10,0" RenderTransformOrigin="0.5,0.5">
+                <Grid Grid.Column="1" Margin="10,0">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="1.15*"/>
+                        <ColumnDefinition Width="1.15*"/>
+                        <ColumnDefinition Width="1*"/>
+                        <ColumnDefinition Width="0.85*"/>
+                        <ColumnDefinition Width="1.45*"/>
+                    </Grid.ColumnDefinitions>
+
+                    <Border Grid.Column="0" Style="{StaticResource MetricCapsule}">
+                        <StackPanel>
+                            <TextBlock Text="CPU" Style="{StaticResource MetricLabel}"/>
+                            <TextBlock Style="{StaticResource MetricValue}" FontSize="15">
+                                <Run Text="{Binding CpuUsageText, Mode=OneWay}"/>
+                                <Run Text=" · " Foreground="{StaticResource MutedBrush}"/>
+                                <Run Text="{Binding CpuTemperatureText, Mode=OneWay}" Foreground="{Binding CpuTemperatureBrush}"/>
+                            </TextBlock>
+                        </StackPanel>
+                    </Border>
+
+                    <Border Grid.Column="1" Style="{StaticResource MetricCapsule}">
+                        <StackPanel>
+                            <TextBlock Text="GPU" Style="{StaticResource MetricLabel}"/>
+                            <TextBlock Style="{StaticResource MetricValue}" FontSize="15">
+                                <Run Text="{Binding GpuUsageText, Mode=OneWay}"/>
+                                <Run Text=" · " Foreground="{StaticResource MutedBrush}"/>
+                                <Run Text="{Binding GpuTemperatureText, Mode=OneWay}" Foreground="{Binding GpuTemperatureBrush}"/>
+                            </TextBlock>
+                        </StackPanel>
+                    </Border>
+
+                    <Border Grid.Column="2" Style="{StaticResource MetricCapsule}">
+                        <StackPanel>
+                            <TextBlock Text="VRAM" Style="{StaticResource MetricLabel}"/>
+                            <TextBlock Text="{Binding VramText}" Style="{StaticResource MetricValue}" FontSize="15"/>
+                        </StackPanel>
+                    </Border>
+
+                    <Border Grid.Column="3" Style="{StaticResource MetricCapsule}">
+                        <StackPanel>
+                            <TextBlock Text="RAM" Style="{StaticResource MetricLabel}"/>
+                            <TextBlock Text="{Binding RamPercentText}" Style="{StaticResource MetricValue}" FontSize="15"/>
+                        </StackPanel>
+                    </Border>
+
+                    <Border Grid.Column="4" Style="{StaticResource MetricCapsule}">
+                        <StackPanel>
+                            <TextBlock Text="REDE" Style="{StaticResource MetricLabel}"/>
+                            <TextBlock Text="{Binding NetworkBarText}" Style="{StaticResource MetricValue}" FontSize="14"/>
+                        </StackPanel>
+                    </Border>
+                </Grid>
+
+                <Ellipse x:Name="StatusDot" Grid.Column="2" Width="10" Height="10" Fill="{Binding StatusBrush}"
+                         VerticalAlignment="Center" Margin="4,0,10,0" RenderTransformOrigin="0.5,0.5"
+                         ToolTip="Estado do sistema">
                     <Ellipse.RenderTransform>
                         <ScaleTransform ScaleX="1" ScaleY="1"/>
                     </Ellipse.RenderTransform>
@@ -230,11 +252,14 @@
                     </Ellipse.Effect>
                 </Ellipse>
 
-                <Button Grid.Column="4" Content="{Binding ExpandButtonText}" Style="{StaticResource PillButton}"
-                        Click="ExpandButton_Click" VerticalAlignment="Center"/>
+                <Button Grid.Column="3" Content="{Binding ExpandButtonText}" Style="{StaticResource PillButton}"
+                        Click="ExpandButton_Click" VerticalAlignment="Center"
+                        Width="38" Padding="0,5" FontSize="15"
+                        ToolTip="Expandir ou recolher o painel"/>
 
-                <Button Grid.Column="5" Content="✕" Style="{StaticResource PillButton}"
-                        Click="CloseButton_Click" VerticalAlignment="Center" Margin="8,0,0,0"
+                <Button Grid.Column="4" Content="✕" Style="{StaticResource PillButton}"
+                        Click="CloseButton_Click" VerticalAlignment="Center" Margin="7,0,0,0"
+                        Width="38" Padding="0,5"
                         ToolTip="Fechar"/>
             </Grid>
         </Border>
