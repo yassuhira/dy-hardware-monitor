@@ -1,5 +1,11 @@
 # Changelog
 
+## Não lançado — fluidez da atualização (feedback da demo da Sprint 1)
+- Coleta de sensores a cada 500 ms (antes 1 s), com cache curto no
+  provedor para não reler o hardware em excesso.
+- Valores exibidos interpolados a cada 50 ms em direção à leitura mais
+  recente: a barra se move de forma suave em vez de pular a cada segundo.
+
 ## Não lançado — Sprint 1 (sensores reais)
 - Uso e temperatura reais de CPU/GPU e VRAM via LibreHardwareMonitorLib
   0.9.6, com seleção de sensores por fabricante e `N/D` para sensor

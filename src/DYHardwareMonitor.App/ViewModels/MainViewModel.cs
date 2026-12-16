@@ -10,8 +10,10 @@ namespace DYHardwareMonitor.App.ViewModels;
 
 /// <summary>
 /// ViewModel da barra e do painel expandido.
-/// Consome apenas snapshots do <see cref="ISensorProvider"/>; na Sprint 0 o
-/// provedor é o mock e a interface exibe o selo "SIMULADO".
+/// Consome apenas snapshots do <see cref="ISensorProvider"/>.
+/// Fluidez: os sensores sao coletados a cada 500 ms e os valores exibidos
+/// sao interpolados a cada 50 ms em direcao a leitura mais recente, para a
+/// barra se mover de forma suave em vez de pular de segundo em segundo.
 /// </summary>
 public sealed class MainViewModel : INotifyPropertyChanged
 {
@@ -22,10 +24,20 @@ public sealed class MainViewModel : INotifyPropertyChanged
 
     private readonly ISensorProvider _provider;
     private readonly DispatcherTimer _timer;
-    private readonly HistoryBuffer _cpuHistory = new();
-    private readonly HistoryBuffer _gpuHistory = new();
-    private readonly HistoryBuffer _ramHistory = new();
-    private readonly HistoryBuffer _gpuTemperatureHistory = new();
+    // Coleta a cada 500 ms: 120 amostras = 60 segundos de historico.
+    private readonly HistoryBuffer _cpuHistory = new(capacity: 120);
+    private readonly HistoryBuffer _gpuHistory = new(capacity: 120);
+    private readonly HistoryBuffer _ramHistory = new(capacity: 120);
+    private readonly HistoryBuffer _gpuTemperatureHistory = new(capacity: 120);
+
+    private DateTimeOffset _lastCollect = DateTimeOffset.MinValue;
+    private HardwareSnapshot? _target;
+    private double? _dispCpuUsage;
+    private double? _dispCpuTemperature;
+    private double? _dispGpuUsage;
+    private double? _dispGpuTemperature;
+    private double? _dispVramUsedGb;
+    private double? _dispRamUsedGb;
 
     private bool _isExpanded = true;
     private bool _isMonitorTab = true;
@@ -36,8 +48,8 @@ public sealed class MainViewModel : INotifyPropertyChanged
         _provider = provider;
         Specs = provider.ReadPcSpecs();
 
-        _timer = new DispatcherTimer { Interval = TimeSpan.FromSeconds(1) };
-        _timer.Tick += (_, _) => _ = UpdateAsync();
+        _timer = new DispatcherTimer { Interval = TimeSpan.FromMilliseconds(50) };
+        _timer.Tick += (_, _) => OnTick();
 
         _ = UpdateAsync();
     }
@@ -120,6 +132,77 @@ public sealed class MainViewModel : INotifyPropertyChanged
 
     private bool _updating;
 
+    private void OnTick()
+    {
+        if (DateTimeOffset.Now - _lastCollect >= TimeSpan.FromMilliseconds(500))
+        {
+            _lastCollect = DateTimeOffset.Now;
+            _ = UpdateAsync();
+        }
+
+        InterpolateAndFormat();
+    }
+
+    private void InterpolateAndFormat()
+    {
+        if (_target is null)
+        {
+            return;
+        }
+
+        _dispCpuUsage = Smooth(_dispCpuUsage, _target.CpuUsagePercent);
+        _dispCpuTemperature = Smooth(_dispCpuTemperature, _target.CpuTemperatureCelsius);
+        _dispGpuUsage = Smooth(_dispGpuUsage, _target.GpuUsagePercent);
+        _dispGpuTemperature = Smooth(_dispGpuTemperature, _target.GpuTemperatureCelsius);
+        _dispVramUsedGb = Smooth(_dispVramUsedGb, _target.VramUsedGb);
+        _dispRamUsedGb = Smooth(_dispRamUsedGb, _target.RamUsedGb);
+
+        FormatDisplayed();
+        OnPropertyChanged(string.Empty);
+    }
+
+    private static double? Smooth(double? displayed, double? target)
+    {
+        if (target is null)
+        {
+            return null;
+        }
+
+        if (displayed is null)
+        {
+            return target;
+        }
+
+        var next = displayed.Value + (target.Value - displayed.Value) * 0.22;
+        return Math.Abs(target.Value - next) < 0.05 ? target : next;
+    }
+
+    private void FormatDisplayed()
+    {
+        if (_target is null)
+        {
+            return;
+        }
+
+        CpuUsageText = MetricFormatter.Percent(_dispCpuUsage);
+        CpuTemperatureText = MetricFormatter.Temperature(_dispCpuTemperature);
+        GpuUsageText = MetricFormatter.Percent(_dispGpuUsage);
+        GpuTemperatureText = MetricFormatter.Temperature(_dispGpuTemperature);
+        VramText = MetricFormatter.UsedOfTotalGb(_dispVramUsedGb, _target.VramTotalGb);
+
+        var ramPercent = _dispRamUsedGb is { } used && _target.RamTotalGb is { } total && total > 0
+            ? used / total * 100.0
+            : (double?)null;
+        RamPercentText = MetricFormatter.Percent(ramPercent);
+        RamGbText = MetricFormatter.UsedOfTotalGb(_dispRamUsedGb, _target.RamTotalGb);
+
+        var cpuLevel = AlertEvaluator.TemperatureLevel(_dispCpuTemperature);
+        var gpuLevel = AlertEvaluator.TemperatureLevel(_dispGpuTemperature);
+        CpuTemperatureBrush = BrushFor(cpuLevel);
+        GpuTemperatureBrush = BrushFor(gpuLevel);
+        StatusBrush = BrushFor(Worst(cpuLevel, gpuLevel));
+    }
+
     private async Task UpdateAsync()
     {
         if (_updating)
@@ -150,20 +233,20 @@ public sealed class MainViewModel : INotifyPropertyChanged
         IReadOnlyList<ProcessUsage> processes,
         IReadOnlyList<StorageVolume> storage)
     {
+        var firstSnapshot = _target is null;
+        _target = snapshot;
 
-        CpuUsageText = MetricFormatter.Percent(snapshot.CpuUsagePercent);
-        CpuTemperatureText = MetricFormatter.Temperature(snapshot.CpuTemperatureCelsius);
-        GpuUsageText = MetricFormatter.Percent(snapshot.GpuUsagePercent);
-        GpuTemperatureText = MetricFormatter.Temperature(snapshot.GpuTemperatureCelsius);
-        VramText = MetricFormatter.UsedOfTotalGb(snapshot.VramUsedGb, snapshot.VramTotalGb);
-        RamPercentText = MetricFormatter.Percent(snapshot.RamUsagePercent);
-        RamGbText = MetricFormatter.UsedOfTotalGb(snapshot.RamUsedGb, snapshot.RamTotalGb);
+        if (firstSnapshot)
+        {
+            _dispCpuUsage = snapshot.CpuUsagePercent;
+            _dispCpuTemperature = snapshot.CpuTemperatureCelsius;
+            _dispGpuUsage = snapshot.GpuUsagePercent;
+            _dispGpuTemperature = snapshot.GpuTemperatureCelsius;
+            _dispVramUsedGb = snapshot.VramUsedGb;
+            _dispRamUsedGb = snapshot.RamUsedGb;
+        }
 
-        var cpuLevel = AlertEvaluator.TemperatureLevel(snapshot.CpuTemperatureCelsius);
-        var gpuLevel = AlertEvaluator.TemperatureLevel(snapshot.GpuTemperatureCelsius);
-        CpuTemperatureBrush = BrushFor(cpuLevel);
-        GpuTemperatureBrush = BrushFor(gpuLevel);
-        StatusBrush = BrushFor(Worst(cpuLevel, gpuLevel));
+        FormatDisplayed();
 
         AddIfPresent(_cpuHistory, snapshot.CpuUsagePercent);
         AddIfPresent(_gpuHistory, snapshot.GpuUsagePercent);

@@ -40,6 +40,12 @@ discreto. Os botões de ação também perderam o formato de pílula e usam
 cantos arredondados moderados (10 px), mais próximos de um aplicativo
 desktop moderno.
 
+## Fluidez dos números
+Coleta de sensores a cada 500 ms e interpolação visual dos valores a cada
+50 ms em direção à leitura mais recente. O número exibido nunca ultrapassa
+a leitura real: ele apenas caminha suavemente até ela, eliminando o efeito
+de pulo de segundo em segundo sem inventar dado.
+
 ## Ideias futuras de design (backlog)
 - Transição suave dos números da barra ao mudar de valor.
 - Barra de armazenamento animando até o percentual ao abrir o painel.

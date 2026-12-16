@@ -19,6 +19,8 @@ public sealed class RealSensorProvider : ISensorProvider, IDisposable
 {
     private readonly MockSensorProvider _examples = new();
     private readonly object _gate = new();
+    private HardwareSnapshot? _cachedSnapshot;
+    private DateTimeOffset _cachedAt = DateTimeOffset.MinValue;
     // object de propósito: o tipo Computer só é tocado no Windows, para a
     // biblioteca de hardware nem ser carregada em outros sistemas.
     private object? _computer;
@@ -33,10 +35,18 @@ public sealed class RealSensorProvider : ISensorProvider, IDisposable
 
     public HardwareSnapshot ReadSnapshot()
     {
+        // Cache curto: a interface pode pedir com frequencia para manter a
+        // fluidez, sem reler o hardware a cada pedido.
+        if (_cachedSnapshot is not null
+            && DateTimeOffset.Now - _cachedAt < TimeSpan.FromMilliseconds(300))
+        {
+            return _cachedSnapshot;
+        }
+
         var readings = ReadAllSensors();
         var (ramUsedGb, ramTotalGb) = ReadRam();
 
-        return new HardwareSnapshot(
+        _cachedSnapshot = new HardwareSnapshot(
             Timestamp: DateTimeOffset.Now,
             CpuUsagePercent: SensorSelection.CpuUsagePercent(readings),
             CpuTemperatureCelsius: SensorSelection.CpuTemperatureCelsius(readings),
@@ -47,6 +57,8 @@ public sealed class RealSensorProvider : ISensorProvider, IDisposable
             RamUsedGb: ramUsedGb,
             RamTotalGb: ramTotalGb,
             IsSimulated: false);
+        _cachedAt = DateTimeOffset.Now;
+        return _cachedSnapshot;
     }
 
     // Sprint 3 substitui estes três métodos por dados reais.
