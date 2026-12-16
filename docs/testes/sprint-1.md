@@ -27,7 +27,7 @@ dotnet run --project src\DYHardwareMonitor.App
       abra o CMD como administrador e rode de novo. Anote se o valor
       apareceu: isso indica sensor que exige permissão.
 - [ ] A barra continua fluida, sem travar, com os efeitos da Sprint 0.
-- [ ] Os valores se movem de forma suave (coleta a cada 500 ms com
+- [ ] Os valores se movem de forma suave (coleta a cada 750 ms com
       interpolação visual), sem pular de segundo em segundo.
 - [ ] Deixe rodando por pelo menos 10 minutos: valores continuam
       atualizando e nada congela.

@@ -11,9 +11,9 @@ namespace DYHardwareMonitor.App.ViewModels;
 /// <summary>
 /// ViewModel da barra e do painel expandido.
 /// Consome apenas snapshots do <see cref="ISensorProvider"/>.
-/// Fluidez: os sensores sao coletados a cada 500 ms e os valores exibidos
+/// Fluidez: os sensores sao coletados a cada 750 ms e os valores exibidos
 /// sao interpolados a cada 50 ms em direcao a leitura mais recente, para a
-/// barra se mover de forma suave em vez de pular de segundo em segundo.
+/// barra se mover de forma suave sem ficar frenetica.
 /// </summary>
 public sealed class MainViewModel : INotifyPropertyChanged
 {
@@ -24,11 +24,11 @@ public sealed class MainViewModel : INotifyPropertyChanged
 
     private readonly ISensorProvider _provider;
     private readonly DispatcherTimer _timer;
-    // Coleta a cada 500 ms: 120 amostras = 60 segundos de historico.
-    private readonly HistoryBuffer _cpuHistory = new(capacity: 120);
-    private readonly HistoryBuffer _gpuHistory = new(capacity: 120);
-    private readonly HistoryBuffer _ramHistory = new(capacity: 120);
-    private readonly HistoryBuffer _gpuTemperatureHistory = new(capacity: 120);
+    // Coleta a cada 750 ms: 80 amostras = 60 segundos de historico.
+    private readonly HistoryBuffer _cpuHistory = new(capacity: 80);
+    private readonly HistoryBuffer _gpuHistory = new(capacity: 80);
+    private readonly HistoryBuffer _ramHistory = new(capacity: 80);
+    private readonly HistoryBuffer _gpuTemperatureHistory = new(capacity: 80);
 
     private DateTimeOffset _lastCollect = DateTimeOffset.MinValue;
     private HardwareSnapshot? _target;
@@ -134,7 +134,7 @@ public sealed class MainViewModel : INotifyPropertyChanged
 
     private void OnTick()
     {
-        if (DateTimeOffset.Now - _lastCollect >= TimeSpan.FromMilliseconds(500))
+        if (DateTimeOffset.Now - _lastCollect >= TimeSpan.FromMilliseconds(750))
         {
             _lastCollect = DateTimeOffset.Now;
             _ = UpdateAsync();
@@ -173,7 +173,7 @@ public sealed class MainViewModel : INotifyPropertyChanged
             return target;
         }
 
-        var next = displayed.Value + (target.Value - displayed.Value) * 0.22;
+        var next = displayed.Value + (target.Value - displayed.Value) * 0.12;
         return Math.Abs(target.Value - next) < 0.05 ? target : next;
     }
 

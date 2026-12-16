@@ -1,5 +1,10 @@
 # Changelog
 
+## Não lançado — calibragem da fluidez
+- Feedback da demo: 500 ms ficou rápido demais. Coleta ajustada para
+  750 ms e interpolação visual mais lenta, buscando o meio-termo entre
+  resposta e leitura confortável.
+
 ## Não lançado — fluidez da atualização (feedback da demo da Sprint 1)
 - Coleta de sensores a cada 500 ms (antes 1 s), com cache curto no
   provedor para não reler o hardware em excesso.
