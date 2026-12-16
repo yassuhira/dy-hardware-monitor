@@ -1,7 +1,8 @@
 # Manual do usuário — DY Hardware Monitor
 
-> Versão da Sprint 0: valores simulados, identificados pelo selo
-> "SIMULADO". Este manual cresce a cada sprint.
+> Versão da Sprint 1: CPU, GPU, VRAM e RAM reais, com selo
+> "SENSORES REAIS". Processos, armazenamento e peças ainda são exemplo
+> identificado. Este manual cresce a cada sprint.
 
 ## Abrir e fechar
 Execute o aplicativo e a barra aparece no topo da tela com uma entrada
@@ -13,7 +14,9 @@ colorido de estado pulsa discretamente.
 Da esquerda para a direita: uso e temperatura da **CPU**, uso e temperatura
 da **GPU**, **VRAM** usada/total e **RAM** em % e GB. A cor da temperatura
 indica o estado: verde normal, âmbar atenção, vermelho crítico. O ponto
-colorido resume o estado geral.
+colorido resume o estado geral. Se uma temperatura aparecer como `N/D`,
+execute o aplicativo como administrador: alguns sensores exigem essa
+permissão.
 
 ## Painel expandido
 Clique em **Expandir** para abrir o painel e **Recolher** para voltar só à

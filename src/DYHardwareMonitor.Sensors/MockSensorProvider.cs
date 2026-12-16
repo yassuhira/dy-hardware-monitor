@@ -26,6 +26,8 @@ public sealed class MockSensorProvider : ISensorProvider
 
     public bool IsSimulated => true;
 
+    public string StatusNotice => "Dados simulados (desenvolvimento)";
+
     public HardwareSnapshot ReadSnapshot()
     {
         _cpuUsage = Walk(_cpuUsage, target: 42, amplitude: 7, min: 4, max: 99);

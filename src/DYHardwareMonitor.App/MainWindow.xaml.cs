@@ -11,6 +11,7 @@ namespace DYHardwareMonitor.App;
 public partial class MainWindow : Window
 {
     private readonly MainViewModel _viewModel;
+    private readonly RealSensorProvider _provider;
     private bool _panelAnimating;
     private bool _monitorTabActive = true;
 
@@ -18,10 +19,11 @@ public partial class MainWindow : Window
     {
         InitializeComponent();
 
-        // Sprint 0: provedor simulado, identificado na interface pelo selo
-        // "SIMULADO". A Sprint 1 troca esta linha pelo provedor de sensores
-        // reais, sem mudar a interface.
-        _viewModel = new MainViewModel(new MockSensorProvider());
+        // Sprint 1: sensores reais de CPU, GPU, VRAM e RAM. Processos,
+        // armazenamento e peças continuam de exemplo, identificados na
+        // interface, até a Sprint 3.
+        _provider = new RealSensorProvider();
+        _viewModel = new MainViewModel(_provider);
         DataContext = _viewModel;
 
         Loaded += OnLoaded;
@@ -165,6 +167,12 @@ public partial class MainWindow : Window
     }
 
     private void CloseButton_Click(object sender, RoutedEventArgs e) => Close();
+
+    protected override void OnClosed(EventArgs e)
+    {
+        _provider.Dispose();
+        base.OnClosed(e);
+    }
 
     private static void AnimateFadeSlide(
         FrameworkElement element,

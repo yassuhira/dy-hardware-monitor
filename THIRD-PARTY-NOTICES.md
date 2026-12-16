@@ -8,6 +8,9 @@ com suas licenças. Atualizar a cada nova dependência.
 - **xUnit** (testes automatizados) — licença Apache 2.0.
 - **coverlet.collector** e **Microsoft.NET.Test.Sdk** (testes) — licença MIT.
 
+## Sensores
+- **LibreHardwareMonitorLib 0.9.6** (sensores de hardware, Sprint 1) —
+  licença MPL 2.0.
+
 ## Planejado (ainda não incluído)
-- **LibreHardwareMonitorLib** (sensores, Sprint 1) — licença MPL 2.0.
 - **PresentMon** (FPS/frametime, v1.0) — licença MIT.

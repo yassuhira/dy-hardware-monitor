@@ -5,9 +5,10 @@ uso e temperatura de CPU e GPU, VRAM, RAM, processos que mais consomem,
 armazenamento atual por unidade e as peças do computador, com design
 próprio e leitura em menos de 2 segundos.
 
-> **Status: Sprint 0 (fundação).** A barra e o painel já funcionam com o
-> visual aprovado, mas os valores são **simulados** e identificados pelo
-> selo "SIMULADO". Os sensores reais entram na Sprint 1.
+> **Status: Sprint 1 (sensores reais).** Uso e temperatura de CPU/GPU,
+> VRAM e RAM são reais, com selo "SENSORES REAIS". Processos,
+> armazenamento e peças ainda são exemplo identificado, até a Sprint 3.
+> Se alguma temperatura aparecer como `N/D`, execute como administrador.
 
 ## Requisitos
 

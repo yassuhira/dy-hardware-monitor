@@ -1,11 +1,14 @@
 # Limitações conhecidas
 
-## Sprint 0
-- Todos os valores são **simulados** (selo "SIMULADO" na barra) e as peças
-  exibidas são um exemplo. Sensores reais: Sprint 1. Detecção real das
-  peças e do armazenamento: Sprint 3.
+## Sprint 1
+- CPU, GPU, VRAM e RAM são **reais** (selo "SENSORES REAIS"). Processos,
+  armazenamento e peças ainda são exemplo identificado; detecção real na
+  Sprint 3.
+- Temperaturas podem exigir administrador, dependendo do hardware/driver.
+  Sem permissão, a métrica aparece como `N/D` e a interface avisa.
 - Ainda não há click-through, atalho global nem bandeja do sistema
-  (Sprint 2). A barra pode ser arrastada e fechada pelo botão ✕.
+  (Sprint 2).
+- A barra pode ser arrastada e fechada pelo botão ✕.
 - Posição inicial fixa no topo/centro do monitor principal; posição
   configurável e múltiplos monitores: Sprint 2.
 - Sem tela de configurações nem persistência (Sprint 4).

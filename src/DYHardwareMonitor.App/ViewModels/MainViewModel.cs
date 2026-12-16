@@ -37,14 +37,18 @@ public sealed class MainViewModel : INotifyPropertyChanged
         Specs = provider.ReadPcSpecs();
 
         _timer = new DispatcherTimer { Interval = TimeSpan.FromSeconds(1) };
-        _timer.Tick += (_, _) => Update();
+        _timer.Tick += (_, _) => _ = UpdateAsync();
 
-        Update();
+        _ = UpdateAsync();
     }
 
     public event PropertyChangedEventHandler? PropertyChanged;
 
     public bool IsSimulated => _provider.IsSimulated;
+
+    public string BadgeText => IsSimulated ? "SIMULADO" : "SENSORES REAIS";
+
+    public string StatusNotice => _provider.StatusNotice;
 
     public PcSpecs Specs { get; }
 
@@ -114,9 +118,38 @@ public sealed class MainViewModel : INotifyPropertyChanged
         OnPropertyChanged(nameof(PcVisibility));
     }
 
-    private void Update()
+    private bool _updating;
+
+    private async Task UpdateAsync()
     {
-        var snapshot = _provider.ReadSnapshot();
+        if (_updating)
+        {
+            return;
+        }
+
+        _updating = true;
+        try
+        {
+            // Coleta fora da thread de UI: ler sensores nunca pode travar
+            // a barra nem o painel.
+            var (snapshot, processes, storage) = await Task.Run(() =>
+                (_provider.ReadSnapshot(),
+                 _provider.ReadTopProcesses(),
+                 _provider.ReadStorageVolumes()));
+
+            ApplySnapshot(snapshot, processes, storage);
+        }
+        finally
+        {
+            _updating = false;
+        }
+    }
+
+    private void ApplySnapshot(
+        HardwareSnapshot snapshot,
+        IReadOnlyList<ProcessUsage> processes,
+        IReadOnlyList<StorageVolume> storage)
+    {
 
         CpuUsageText = MetricFormatter.Percent(snapshot.CpuUsagePercent);
         CpuTemperatureText = MetricFormatter.Temperature(snapshot.CpuTemperatureCelsius);
@@ -142,8 +175,8 @@ public sealed class MainViewModel : INotifyPropertyChanged
         SparkRam = ToPoints(_ramHistory, min: 0, max: 100);
         SparkGpuTemperature = ToPoints(_gpuTemperatureHistory, min: 40, max: 105);
 
-        ReplaceAll(Processes, _provider.ReadTopProcesses());
-        ReplaceAll(StorageVolumes, _provider.ReadStorageVolumes());
+        ReplaceAll(Processes, processes);
+        ReplaceAll(StorageVolumes, storage);
 
         OnPropertyChanged(string.Empty);
     }

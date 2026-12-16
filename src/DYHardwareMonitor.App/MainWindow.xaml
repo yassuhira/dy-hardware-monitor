@@ -211,9 +211,9 @@
                     </StackPanel>
                 </UniformGrid>
 
-                <Border Grid.Column="2" BorderBrush="#FFB648" BorderThickness="1" CornerRadius="999"
+                <Border Grid.Column="2" BorderBrush="#37D5C4" BorderThickness="1" CornerRadius="999"
                         Padding="8,2" VerticalAlignment="Center" Margin="0,0,10,0">
-                    <TextBlock Text="SIMULADO" Foreground="#FFB648" FontSize="10" FontWeight="Bold"/>
+                    <TextBlock Text="{Binding BadgeText}" Foreground="#37D5C4" FontSize="10" FontWeight="Bold"/>
                 </Border>
 
                 <Ellipse x:Name="StatusDot" Grid.Column="3" Width="10" Height="10" Fill="{Binding StatusBrush}"
@@ -262,7 +262,7 @@
                                     Click="PcTabButton_Click"/>
                         </StackPanel>
                     </Border>
-                    <TextBlock Text="Sprint 0 · dados simulados" Foreground="{StaticResource MutedBrush}"
+                    <TextBlock Text="{Binding StatusNotice}" Foreground="{StaticResource MutedBrush}"
                                FontSize="11" VerticalAlignment="Center" Margin="14,0,0,0"/>
                 </StackPanel>
 
@@ -434,7 +434,7 @@
                         <TextBlock Text="{Binding FeedbackText}" Foreground="{StaticResource MutedBrush}"
                                    FontSize="12" VerticalAlignment="Center" Margin="12,0,0,0"/>
                     </StackPanel>
-                    <TextBlock Text="Detecção automática das peças a partir da Sprint 1/3. Nenhum número de série é exibido, copiado ou exportado."
+                    <TextBlock Text="Peças ainda de exemplo; detecção real na Sprint 3. Nenhum número de série é exibido, copiado ou exportado."
                                Style="{StaticResource CardSub}" Margin="5,8,0,0"/>
                 </StackPanel>
             </StackPanel>

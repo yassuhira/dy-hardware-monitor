@@ -11,6 +11,12 @@ public interface ISensorProvider
     /// <summary>True quando os dados são simulados (desenvolvimento/testes).</summary>
     bool IsSimulated { get; }
 
+    /// <summary>
+    /// Aviso curto para a interface, por exemplo dados simulados ou a
+    /// necessidade de administrador para ler temperaturas.
+    /// </summary>
+    string StatusNotice { get; }
+
     HardwareSnapshot ReadSnapshot();
 
     IReadOnlyList<ProcessUsage> ReadTopProcesses(int count = 5);

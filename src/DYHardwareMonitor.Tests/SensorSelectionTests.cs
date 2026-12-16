@@ -1,0 +1,105 @@
+using DYHardwareMonitor.Sensors;
+
+namespace DYHardwareMonitor.Tests;
+
+public class SensorSelectionTests
+{
+    [Fact]
+    public void CpuUsage_PrefersCpuTotal()
+    {
+        var readings = new[]
+        {
+            new SensorReading("Cpu", "CPU Core #1", "Load", 90),
+            new SensorReading("Cpu", "CPU Total", "Load", 42),
+        };
+
+        Assert.Equal(42, SensorSelection.CpuUsagePercent(readings));
+    }
+
+    [Fact]
+    public void CpuUsage_WithoutTotal_AveragesCores()
+    {
+        var readings = new[]
+        {
+            new SensorReading("Cpu", "CPU Core #1", "Load", 40),
+            new SensorReading("Cpu", "CPU Core #2", "Load", 60),
+        };
+
+        Assert.Equal(50, SensorSelection.CpuUsagePercent(readings));
+    }
+
+    [Fact]
+    public void CpuTemperature_PrefersPackageOverCores()
+    {
+        var readings = new[]
+        {
+            new SensorReading("Cpu", "CPU Core #1", "Temperature", 70),
+            new SensorReading("Cpu", "CPU Package", "Temperature", 61),
+        };
+
+        Assert.Equal(61, SensorSelection.CpuTemperatureCelsius(readings));
+    }
+
+    [Fact]
+    public void CpuTemperature_AmdTctlTdie_IsRecognized()
+    {
+        var readings = new[]
+        {
+            new SensorReading("Cpu", "Core (Tctl/Tdie)", "Temperature", 63),
+        };
+
+        Assert.Equal(63, SensorSelection.CpuTemperatureCelsius(readings));
+    }
+
+    [Fact]
+    public void GpuMetrics_UseCoreLoadAndTemperature()
+    {
+        var readings = new[]
+        {
+            new SensorReading("GpuNvidia", "GPU Memory Controller", "Load", 30),
+            new SensorReading("GpuNvidia", "GPU Core", "Load", 87),
+            new SensorReading("GpuNvidia", "GPU Hot Spot", "Temperature", 84),
+            new SensorReading("GpuNvidia", "GPU Core", "Temperature", 72),
+        };
+
+        Assert.Equal(87, SensorSelection.GpuUsagePercent(readings));
+        Assert.Equal(72, SensorSelection.GpuTemperatureCelsius(readings));
+    }
+
+    [Fact]
+    public void Vram_ConvertsMegabytesToGigabytes()
+    {
+        var readings = new[]
+        {
+            new SensorReading("GpuNvidia", "GPU Memory Used", "SmallData", 6348.8),
+            new SensorReading("GpuNvidia", "GPU Memory Total", "SmallData", 8192),
+        };
+
+        Assert.Equal(6.2, SensorSelection.VramUsedGb(readings)!.Value, precision: 1);
+        Assert.Equal(8, SensorSelection.VramTotalGb(readings)!.Value, precision: 1);
+    }
+
+    [Fact]
+    public void MissingSensor_ReturnsNullNeverZero()
+    {
+        var readings = Array.Empty<SensorReading>();
+
+        Assert.Null(SensorSelection.CpuUsagePercent(readings));
+        Assert.Null(SensorSelection.CpuTemperatureCelsius(readings));
+        Assert.Null(SensorSelection.GpuUsagePercent(readings));
+        Assert.Null(SensorSelection.GpuTemperatureCelsius(readings));
+        Assert.Null(SensorSelection.VramUsedGb(readings));
+        Assert.Null(SensorSelection.VramTotalGb(readings));
+    }
+
+    [Fact]
+    public void NullSensorValue_IsIgnored()
+    {
+        var readings = new[]
+        {
+            new SensorReading("Cpu", "CPU Package", "Temperature", null),
+        };
+
+        Assert.Null(SensorSelection.CpuTemperatureCelsius(readings));
+    }
+}

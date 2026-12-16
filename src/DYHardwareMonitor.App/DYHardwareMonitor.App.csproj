@@ -9,6 +9,11 @@
     <!-- Permite compilar o projeto WPF fora do Windows (CI/Linux).
          A execução continua exigindo Windows 10/11. -->
     <EnableWindowsTargeting>true</EnableWindowsTargeting>
+    <!-- A LibreHardwareMonitorLib é distribuída como asset de runtime
+         win-x64; sem RID ela não é copiada para a saída e o aplicativo
+         quebra ao abrir. -->
+    <RuntimeIdentifier>win-x64</RuntimeIdentifier>
+    <SelfContained>false</SelfContained>
     <AssemblyName>DYHardwareMonitor</AssemblyName>
     <RootNamespace>DYHardwareMonitor.App</RootNamespace>
   </PropertyGroup>

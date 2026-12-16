@@ -1,5 +1,15 @@
 # Changelog
 
+## Não lançado — Sprint 1 (sensores reais)
+- Uso e temperatura reais de CPU/GPU e VRAM via LibreHardwareMonitorLib
+  0.9.6, com seleção de sensores por fabricante e `N/D` para sensor
+  ausente, nunca valor inventado.
+- RAM real via API do Windows (GlobalMemoryStatusEx).
+- Coleta fora da thread de UI; selo "SENSORES REAIS" e aviso de
+  administrador quando necessário para temperaturas.
+- Testes automatizados da seleção de sensores e roteiro de teste manual
+  da Sprint 1.
+
 ## Não lançado — polimento visual da Sprint 0
 - Abas redesenhadas como controle segmentado (feedback do dono do produto:
   botões em pílula com contorno não agradaram); botões de ação com cantos
