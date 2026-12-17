@@ -1,5 +1,11 @@
 # Changelog
 
+## Não lançado — PresentMon embutido
+- O PresentMon oficial da Intel agora vai dentro do próprio executável
+  e é extraído automaticamente para a pasta de dados na primeira
+  abertura. O FPS funciona sem a pasta tools ao lado; se ela existir,
+  continua tendo prioridade.
+
 ## Não lançado — aviso de FPS sem administrador
 - Quando o FPS está sem leitura e o aplicativo não está como
   administrador, o painel agora diz isso explicitamente em vez de

@@ -6,7 +6,8 @@ namespace DYHardwareMonitor.Sensors;
 /// <summary>
 /// FPS e frametime via PresentMon (Intel, código aberto), que lê eventos
 /// ETW do Windows sem injetar nada no jogo. O executável do PresentMon fica
-/// na pasta tools ao lado do aplicativo (script baixar-presentmon.ps1);
+/// embutido no executável e extraído para a pasta de dados na primeira
+/// abertura (a pasta tools ao lado continua tendo prioridade);
 /// sem ele, o FPS aparece como N/D e nada quebra.
 /// </summary>
 public sealed class PresentMonFpsService : IDisposable
@@ -187,7 +188,42 @@ public sealed class PresentMonFpsService : IDisposable
             }
         }
 
-        return null;
+        return ExtractEmbeddedPresentMon();
+    }
+
+    /// <summary>
+    /// Extrai o PresentMon embutido no executavel para a pasta de dados
+    /// do aplicativo, para o FPS funcionar sem a pasta tools ao lado.
+    /// </summary>
+    private static string? ExtractEmbeddedPresentMon()
+    {
+        try
+        {
+            var folder = Path.Combine(
+                Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData),
+                "DYHardwareMonitor", "tools");
+            var target = Path.Combine(folder, "PresentMon.exe");
+            if (File.Exists(target) && new FileInfo(target).Length > 0)
+            {
+                return target;
+            }
+
+            using var stream = typeof(PresentMonFpsService).Assembly
+                .GetManifestResourceStream("DYHardwareMonitor.PresentMon.exe");
+            if (stream is null)
+            {
+                return null;
+            }
+
+            Directory.CreateDirectory(folder);
+            using var file = File.Create(target);
+            stream.CopyTo(file);
+            return target;
+        }
+        catch
+        {
+            return null;
+        }
     }
 
     public void Dispose()

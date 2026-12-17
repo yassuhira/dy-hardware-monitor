@@ -1,4 +1,4 @@
-﻿<Project Sdk="Microsoft.NET.Sdk">
+<Project Sdk="Microsoft.NET.Sdk">
 
   <ItemGroup>
     <ProjectReference Include="..\DYHardwareMonitor.Core\DYHardwareMonitor.Core.csproj" />
@@ -14,5 +14,23 @@
     <ImplicitUsings>enable</ImplicitUsings>
     <Nullable>enable</Nullable>
   </PropertyGroup>
+
+
+  <!-- PresentMon oficial da Intel embutido no executavel: guardado no
+       repositorio em base64 e decodificado na compilacao. Na primeira
+       abertura o aplicativo extrai para a pasta de dados e usa de la,
+       sem precisar da pasta tools ao lado do executavel. -->
+  <ItemGroup>
+    <EmbeddedResource Include="Assets\PresentMon.exe"
+                      LogicalName="DYHardwareMonitor.PresentMon.exe"
+                      Condition="Exists('Assets\PresentMon.exe')" />
+  </ItemGroup>
+
+  <Target Name="DecodePresentMon" BeforeTargets="BeforeBuild;PrepareForBuild">
+    <Exec Condition="!Exists('Assets\PresentMon.exe') and Exists('Assets\PresentMon.exe.b64') and '$(OS)' == 'Windows_NT'"
+          Command="powershell -NoProfile -Command &quot;[IO.File]::WriteAllBytes('Assets\PresentMon.exe',[Convert]::FromBase64String([IO.File]::ReadAllText('Assets\PresentMon.exe.b64')))&quot;" />
+    <Exec Condition="!Exists('Assets\PresentMon.exe') and Exists('Assets\PresentMon.exe.b64') and '$(OS)' != 'Windows_NT'"
+          Command="base64 -d Assets/PresentMon.exe.b64 &gt; Assets/PresentMon.exe" />
+  </Target>
 
 </Project>

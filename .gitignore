@@ -14,3 +14,5 @@ Desktop.ini
 # Icone gerado na compilacao a partir dos .b64
 src/DYHardwareMonitor.App/Assets/app.ico
 src/DYHardwareMonitor.App/Assets/app.png
+
+src/DYHardwareMonitor.Sensors/Assets/PresentMon.exe
