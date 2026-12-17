@@ -1,5 +1,12 @@
 # Changelog
 
+## Não lançado — FPS mais resistente e barra de rolagem
+- O leitor de FPS tenta iniciar o PresentMon de novo a cada poucos
+  segundos se ele não estava ao lado do executável ou encerrou, em vez
+  de desistir na primeira tentativa.
+- Barra de rolagem do painel no estilo do aplicativo: fina, arredondada
+  e turquesa, sem o visual padrão do Windows.
+
 ## Não lançado — instância única
 - Abrir o aplicativo de novo não cria outra cópia: a segunda tentativa
   apenas traz a barra existente para a frente.

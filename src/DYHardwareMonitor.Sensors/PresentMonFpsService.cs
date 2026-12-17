@@ -18,7 +18,7 @@ public sealed class PresentMonFpsService : IDisposable
     private readonly Dictionary<string, Queue<(DateTimeOffset At, double Ms)>> _frames =
         new(StringComparer.OrdinalIgnoreCase);
     private Process? _process;
-    private bool _startAttempted;
+    private DateTimeOffset _lastStartAttempt = DateTimeOffset.MinValue;
     private bool _disposed;
 
     public bool IsAvailable => FindPresentMon() is not null;
@@ -55,12 +55,26 @@ public sealed class PresentMonFpsService : IDisposable
 
     private void EnsureStarted()
     {
-        if (_startAttempted || _disposed || !OperatingSystem.IsWindows())
+        if (_disposed || !OperatingSystem.IsWindows())
         {
             return;
         }
 
-        _startAttempted = true;
+        if (_process is { HasExited: false })
+        {
+            return;
+        }
+
+        // Se o PresentMon nao estava ao lado na primeira tentativa, ou se
+        // ele encerrou (por exemplo, sessao ETW ocupada), tenta de novo a
+        // cada poucos segundos em vez de desistir para sempre.
+        if (DateTimeOffset.Now - _lastStartAttempt < TimeSpan.FromSeconds(5))
+        {
+            return;
+        }
+
+        _lastStartAttempt = DateTimeOffset.Now;
+        _headerSeen = false;
         var exe = FindPresentMon();
         if (exe is null)
         {
