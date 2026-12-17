@@ -148,6 +148,11 @@ public sealed class MainViewModel : INotifyPropertyChanged
     public string FpsText { get; private set; } = MetricFormatter.Unavailable;
     public string FrameTimeText { get; private set; } = MetricFormatter.Unavailable;
     public string OnePercentLowText { get; private set; } = MetricFormatter.Unavailable;
+    public string CpuClockText { get; private set; } = MetricFormatter.Unavailable;
+    public string GpuClockText { get; private set; } = MetricFormatter.Unavailable;
+    public string CpuPowerText { get; private set; } = MetricFormatter.Unavailable;
+    public string GpuPowerText { get; private set; } = MetricFormatter.Unavailable;
+    public string FanText { get; private set; } = MetricFormatter.Unavailable;
     public string FpsApplicationText { get; private set; } =
         "Sem leitura: baixe o PresentMon com scripts\baixar-presentmon.ps1 e abra um jogo.";
 
@@ -266,6 +271,22 @@ public sealed class MainViewModel : INotifyPropertyChanged
             : $"↓ {FormatMbpsNumber(_dispDownloadMbps)}  ↑ {FormatMbpsNumber(_dispUploadMbps)} Mbps";
         PingText = MetricFormatter.Ping(_target.PingMs);
         FpsText = _target.Fps is { } fps ? $"{fps:0}" : MetricFormatter.Unavailable;
+        var ptBr = System.Globalization.CultureInfo.GetCultureInfo("pt-BR");
+        CpuClockText = _target.CpuClockMhz is { } cpuMhz
+            ? $"{(cpuMhz / 1000d).ToString("0.00", ptBr)} GHz"
+            : MetricFormatter.Unavailable;
+        GpuClockText = _target.GpuClockMhz is { } gpuMhz
+            ? $"{gpuMhz.ToString("0", ptBr)} MHz"
+            : MetricFormatter.Unavailable;
+        CpuPowerText = _target.CpuPowerWatts is { } cpuW
+            ? $"{cpuW.ToString("0", ptBr)} W"
+            : MetricFormatter.Unavailable;
+        GpuPowerText = _target.GpuPowerWatts is { } gpuW
+            ? $"{gpuW.ToString("0", ptBr)} W"
+            : MetricFormatter.Unavailable;
+        FanText = _target.FanRpm is { } rpm
+            ? $"{rpm.ToString("0", ptBr)} RPM"
+            : MetricFormatter.Unavailable;
         FrameTimeText = _target.FrameTimeMs is { } frameMs
             ? $"{frameMs.ToString("0.0", System.Globalization.CultureInfo.GetCultureInfo("pt-BR"))} ms"
             : MetricFormatter.Unavailable;

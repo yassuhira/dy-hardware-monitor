@@ -1,5 +1,10 @@
 # Changelog
 
+## Não lançado — v1.0: clocks, watts e ventoinhas
+- Cartão no painel com clock médio da CPU em GHz, clock da GPU em MHz,
+  consumo de CPU e GPU em watts e maior rotação de ventoinha exposta.
+  Sem sensor correspondente, o valor é N/D, nunca inventado.
+
 ## Não lançado — painel mais compacto
 - Feedback da demo: a visualização completa estava alta demais. Cartões
   e gráficos mais compactos e altura do painel limitada à tela, com

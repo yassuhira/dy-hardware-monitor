@@ -66,6 +66,39 @@ public static class SensorSelection
             Find(readings, IsGpu, "SmallData", "GPU Memory Total")
             ?? Find(readings, IsGpu, "Data", "GPU Memory Total"));
 
+    /// <summary>Clock médio dos núcleos da CPU, em MHz.</summary>
+    public static double? CpuClockMhz(IReadOnlyList<SensorReading> readings)
+    {
+        var cores = readings
+            .Where(r => IsCpu(r) && r.SensorType == "Clock" && r.Value is > 0
+                        && r.Name.StartsWith("CPU Core", StringComparison.OrdinalIgnoreCase))
+            .Select(r => r.Value!.Value)
+            .ToList();
+        return cores.Count > 0 ? cores.Average() : First(readings, IsCpu, "Clock");
+    }
+
+    public static double? GpuClockMhz(IReadOnlyList<SensorReading> readings) =>
+        Find(readings, IsGpu, "Clock", "GPU Core", "GPU Shader", "GPU")
+        ?? First(readings, IsGpu, "Clock");
+
+    public static double? CpuPowerWatts(IReadOnlyList<SensorReading> readings) =>
+        Find(readings, IsCpu, "Power", "CPU Package", "Package", "CPU PPT", "CPU Cores")
+        ?? First(readings, IsCpu, "Power");
+
+    public static double? GpuPowerWatts(IReadOnlyList<SensorReading> readings) =>
+        Find(readings, IsGpu, "Power", "GPU Package", "GPU Total", "GPU Power", "GPU")
+        ?? First(readings, IsGpu, "Power");
+
+    /// <summary>Maior rotação de ventoinha exposta, em RPM.</summary>
+    public static double? FanRpm(IReadOnlyList<SensorReading> readings)
+    {
+        var fans = readings
+            .Where(r => r.SensorType == "Fan" && r.Value is > 0)
+            .Select(r => r.Value!.Value)
+            .ToList();
+        return fans.Count > 0 ? fans.Max() : null;
+    }
+
     private static double? MegabytesToGigabytes(double? megabytes) =>
         megabytes is { } value ? value / 1024.0 : null;
 

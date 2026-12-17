@@ -77,7 +77,12 @@ public sealed class RealSensorProvider : ISensorProvider, IDisposable
             Fps: frameStats?.Fps,
             FrameTimeMs: frameStats?.FrameTimeMs,
             OnePercentLowFps: frameStats?.OnePercentLowFps,
-            FpsApplication: fpsApp);
+            FpsApplication: fpsApp,
+            CpuClockMhz: SensorSelection.CpuClockMhz(readings),
+            GpuClockMhz: SensorSelection.GpuClockMhz(readings),
+            CpuPowerWatts: SensorSelection.CpuPowerWatts(readings),
+            GpuPowerWatts: SensorSelection.GpuPowerWatts(readings),
+            FanRpm: SensorSelection.FanRpm(readings));
         _cachedAt = DateTimeOffset.Now;
         return _cachedSnapshot;
     }

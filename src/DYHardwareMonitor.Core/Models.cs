@@ -34,7 +34,12 @@ public sealed record HardwareSnapshot(
     double? Fps = null,
     double? FrameTimeMs = null,
     double? OnePercentLowFps = null,
-    string? FpsApplication = null)
+    string? FpsApplication = null,
+    double? CpuClockMhz = null,
+    double? GpuClockMhz = null,
+    double? CpuPowerWatts = null,
+    double? GpuPowerWatts = null,
+    double? FanRpm = null)
 {
     public double? RamUsagePercent =>
         RamUsedGb is { } used && RamTotalGb is { } total && total > 0

@@ -116,4 +116,26 @@ public class SensorSelectionTests
 
         Assert.Null(SensorSelection.CpuTemperatureCelsius(readings));
     }
+
+    [Fact]
+    public void ClocksPowerAndFan_AreSelected()
+    {
+        var readings = new[]
+        {
+            new SensorReading("Cpu", "CPU Core #1", "Clock", 4200),
+            new SensorReading("Cpu", "CPU Core #2", "Clock", 4000),
+            new SensorReading("Cpu", "Bus Speed", "Clock", 100),
+            new SensorReading("Cpu", "CPU Package", "Power", 65),
+            new SensorReading("GpuNvidia", "GPU Core", "Clock", 1830),
+            new SensorReading("GpuNvidia", "GPU Package", "Power", 120),
+            new SensorReading("GpuNvidia", "GPU Fan", "Fan", 1450),
+            new SensorReading("Motherboard", "Fan #1", "Fan", 900),
+        };
+
+        Assert.Equal(4100, SensorSelection.CpuClockMhz(readings));
+        Assert.Equal(1830, SensorSelection.GpuClockMhz(readings));
+        Assert.Equal(65, SensorSelection.CpuPowerWatts(readings));
+        Assert.Equal(120, SensorSelection.GpuPowerWatts(readings));
+        Assert.Equal(1450, SensorSelection.FanRpm(readings));
+    }
 }

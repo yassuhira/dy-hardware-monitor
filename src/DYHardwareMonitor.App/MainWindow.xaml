@@ -364,7 +364,30 @@
                         </Border>
                     </UniformGrid>
 
-                                        <Border Style="{StaticResource Card}">
+                                                            <Border Style="{StaticResource Card}">
+                        <StackPanel>
+                            <TextBlock Text="CLOCKS · ENERGIA · VENTOINHA" Style="{StaticResource CardTitle}"/>
+                            <UniformGrid Columns="3" Margin="0,6,0,0">
+                                <StackPanel>
+                                    <TextBlock Text="CPU" Style="{StaticResource CardTitle}"/>
+                                    <TextBlock Text="{Binding CpuClockText}" Style="{StaticResource CardBig}" FontSize="16"/>
+                                    <TextBlock Text="{Binding CpuPowerText}" Style="{StaticResource CardSub}"/>
+                                </StackPanel>
+                                <StackPanel>
+                                    <TextBlock Text="GPU" Style="{StaticResource CardTitle}"/>
+                                    <TextBlock Text="{Binding GpuClockText}" Style="{StaticResource CardBig}" FontSize="16"/>
+                                    <TextBlock Text="{Binding GpuPowerText}" Style="{StaticResource CardSub}"/>
+                                </StackPanel>
+                                <StackPanel>
+                                    <TextBlock Text="VENTOINHA" Style="{StaticResource CardTitle}"/>
+                                    <TextBlock Text="{Binding FanText}" Style="{StaticResource CardBig}" FontSize="16"/>
+                                    <TextBlock Text="maior rotação exposta" Style="{StaticResource CardSub}"/>
+                                </StackPanel>
+                            </UniformGrid>
+                        </StackPanel>
+                    </Border>
+
+<Border Style="{StaticResource Card}">
                         <StackPanel>
                             <TextBlock Text="FPS · QUADROS POR SEGUNDO" Style="{StaticResource CardTitle}"/>
                             <UniformGrid Columns="3" Margin="0,6,0,0">
