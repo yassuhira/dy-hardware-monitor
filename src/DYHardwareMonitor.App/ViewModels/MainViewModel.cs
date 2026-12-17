@@ -1,6 +1,7 @@
 using System.Collections.ObjectModel;
 using System.ComponentModel;
 using System.Runtime.CompilerServices;
+using System.Security.Principal;
 using System.Windows;
 using System.Windows.Media;
 using System.Windows.Threading;
@@ -295,7 +296,9 @@ public sealed class MainViewModel : INotifyPropertyChanged
             : MetricFormatter.Unavailable;
         FpsApplicationText = _target.FpsApplication is { } app
             ? $"Aplicativo medido: {app}"
-            : "Sem leitura: baixe o PresentMon com scripts\baixar-presentmon.ps1 e abra um jogo.";
+            : IsAdministrator()
+                ? "Sem leitura ainda: abra um jogo ou vídeo e aguarde alguns segundos."
+                : "Sem leitura: feche e abra o DY como administrador para medir o FPS.";
         NetworkSessionText =
             $"Sessão: ↓ {MetricFormatter.Gigabytes(_target.SessionDownloadedGb, decimals: 2)} · " +
             $"↑ {MetricFormatter.Gigabytes(_target.SessionUploadedGb, decimals: 2)}";
@@ -428,6 +431,20 @@ public sealed class MainViewModel : INotifyPropertyChanged
         AlertLevel.Critical => CriticalBrush,
         _ => UnavailableBrush,
     };
+
+    private static bool IsAdministrator()
+    {
+        try
+        {
+            using var identity = WindowsIdentity.GetCurrent();
+            return new WindowsPrincipal(identity)
+                .IsInRole(WindowsBuiltInRole.Administrator);
+        }
+        catch
+        {
+            return false;
+        }
+    }
 
     private static Brush Freeze(Brush brush)
     {

@@ -1,5 +1,10 @@
 # Changelog
 
+## Não lançado — aviso de FPS sem administrador
+- Quando o FPS está sem leitura e o aplicativo não está como
+  administrador, o painel agora diz isso explicitamente em vez de
+  mandar baixar o PresentMon de novo.
+
 ## Não lançado — FPS mais resistente e barra de rolagem
 - O leitor de FPS tenta iniciar o PresentMon de novo a cada poucos
   segundos se ele não estava ao lado do executável ou encerrou, em vez
