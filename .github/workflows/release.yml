@@ -26,25 +26,30 @@ jobs:
           -p:EnableCompressionInSingleFile=true
           -o artifacts/DY-Hardware-Monitor
 
-      - name: Baixar PresentMon oficial
+      - name: Criar LEIA-ME e zip
         shell: pwsh
         run: |
-          New-Item -ItemType Directory -Force artifacts/DY-Hardware-Monitor/tools | Out-Null
-          $release = Invoke-RestMethod https://api.github.com/repos/GameTechDev/PresentMon/releases/latest
-          $asset = $release.assets | Where-Object { $_.name -like "PresentMon-*-x64.exe" } | Select-Object -First 1
-          Invoke-WebRequest $asset.browser_download_url -OutFile artifacts/DY-Hardware-Monitor/tools/PresentMon.exe
-
-      - name: Compactar pacote completo
-        shell: pwsh
-        run: Compress-Archive -Path artifacts/DY-Hardware-Monitor -DestinationPath DY-Hardware-Monitor-completo.zip
+          @"
+          DY Hardware Monitor
+          ===================
+          1. Abra DYHardwareMonitor.exe como administrador.
+          2. Nao precisa instalar nada: e um executavel unico.
+          3. Atalhos: Ctrl+Shift+H mostra/oculta, Ctrl+Shift+L trava o clique.
+          4. O X apenas oculta para a bandeja; sair pelo menu da bandeja.
+          "@ | Set-Content artifacts/DY-Hardware-Monitor/LEIA-ME.txt
+          Compress-Archive -Path artifacts/DY-Hardware-Monitor/DYHardwareMonitor.exe, artifacts/DY-Hardware-Monitor/LEIA-ME.txt -DestinationPath DY-Hardware-Monitor.zip
 
       - uses: actions/upload-artifact@v4
         with:
-          name: DY-Hardware-Monitor-completo
-          path: DY-Hardware-Monitor-completo.zip
+          name: DY-Hardware-Monitor
+          path: |
+            artifacts/DY-Hardware-Monitor/DYHardwareMonitor.exe
+            DY-Hardware-Monitor.zip
 
       - name: Publicar na página de Releases
         if: startsWith(github.ref, 'refs/tags/')
         uses: softprops/action-gh-release@v2
         with:
-          files: DY-Hardware-Monitor-completo.zip
+          files: |
+            artifacts/DY-Hardware-Monitor/DYHardwareMonitor.exe
+            DY-Hardware-Monitor.zip
