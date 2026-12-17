@@ -67,6 +67,12 @@ public partial class MainWindow : Window
             CenterTopOnCurrentMonitor();
         }
 
+        // O painel nunca passa da altura útil da tela: o excedente rola
+        // dentro dele, em vez de empurrar a barra para fora.
+        PanelScroll.MaxHeight = Math.Max(
+            320,
+            SystemParameters.WorkArea.Height - 150);
+
         SetupTrayIcon();
         ApplySettings();
         ApplyClickThrough(_settings.ClickThrough);

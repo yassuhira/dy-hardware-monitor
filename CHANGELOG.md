@@ -1,5 +1,10 @@
 # Changelog
 
+## Não lançado — painel mais compacto
+- Feedback da demo: a visualização completa estava alta demais. Cartões
+  e gráficos mais compactos e altura do painel limitada à tela, com
+  rolagem interna quando necessário.
+
 ## Não lançado — v1.0: FPS, frametime e 1% low
 - Cápsula FPS na barra e cartão no painel com frametime médio, 1% low e
   aplicativo medido, via PresentMon (Intel) lendo eventos ETW do Windows,

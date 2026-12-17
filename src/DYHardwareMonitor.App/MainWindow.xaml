@@ -61,8 +61,8 @@
             <Setter Property="BorderBrush" Value="{StaticResource LineBrush}"/>
             <Setter Property="BorderThickness" Value="1"/>
             <Setter Property="CornerRadius" Value="14"/>
-            <Setter Property="Padding" Value="12"/>
-            <Setter Property="Margin" Value="5"/>
+            <Setter Property="Padding" Value="10"/>
+            <Setter Property="Margin" Value="4"/>
             <Style.Triggers>
                 <Trigger Property="IsMouseOver" Value="True">
                     <Setter Property="Background" Value="#22FFFFFF"/>
@@ -284,16 +284,18 @@
                 BorderBrush="{StaticResource LineBrush}"
                 BorderThickness="1"
                 CornerRadius="18"
-                Padding="14"
-                Margin="40,10,40,0">
+                Padding="12"
+                Margin="40,8,40,0">
             <Border.Effect>
                 <DropShadowEffect BlurRadius="24" ShadowDepth="4" Opacity="0.45"/>
             </Border.Effect>
             <Border.RenderTransform>
                 <TranslateTransform Y="0"/>
             </Border.RenderTransform>
+            <ScrollViewer x:Name="PanelScroll" VerticalScrollBarVisibility="Auto"
+                          HorizontalScrollBarVisibility="Disabled">
             <StackPanel>
-                <StackPanel Orientation="Horizontal" Margin="0,0,0,10">
+                <StackPanel Orientation="Horizontal" Margin="0,0,0,8">
                     <Border Background="#14FFFFFF" BorderBrush="{StaticResource LineBrush}"
                             BorderThickness="1" CornerRadius="11" Padding="4">
                         <StackPanel Orientation="Horizontal">
@@ -326,7 +328,7 @@
                                            Style="{StaticResource CardSub}"/>
                                 <Polyline Points="{Binding SparkCpu}" Stroke="#37D5C4" StrokeThickness="2.5"
                                           Effect="{StaticResource Glow37D5C4}"
-                                          Height="40" Stretch="Fill" Margin="0,6,0,0"/>
+                                          Height="28" Stretch="Fill" Margin="0,6,0,0"/>
                             </StackPanel>
                         </Border>
                         <Border Style="{StaticResource Card}">
@@ -337,7 +339,7 @@
                                            Style="{StaticResource CardSub}"/>
                                 <Polyline Points="{Binding SparkGpu}" Stroke="#7C6CFF" StrokeThickness="2.5"
                                           Effect="{StaticResource Glow7C6CFF}"
-                                          Height="40" Stretch="Fill" Margin="0,6,0,0"/>
+                                          Height="28" Stretch="Fill" Margin="0,6,0,0"/>
                             </StackPanel>
                         </Border>
                         <Border Style="{StaticResource Card}">
@@ -347,7 +349,7 @@
                                 <TextBlock Text="{Binding RamGbText}" Style="{StaticResource CardSub}"/>
                                 <Polyline Points="{Binding SparkRam}" Stroke="#FFB648" StrokeThickness="2.5"
                                           Effect="{StaticResource GlowFFB648}"
-                                          Height="40" Stretch="Fill" Margin="0,6,0,0"/>
+                                          Height="28" Stretch="Fill" Margin="0,6,0,0"/>
                             </StackPanel>
                         </Border>
                         <Border Style="{StaticResource Card}">
@@ -357,7 +359,7 @@
                                 <TextBlock Text="Histórico dos últimos 60 segundos" Style="{StaticResource CardSub}"/>
                                 <Polyline Points="{Binding SparkGpuTemperature}" Stroke="#3DDC97" StrokeThickness="2.5"
                                           Effect="{StaticResource Glow3DDC97}"
-                                          Height="40" Stretch="Fill" Margin="0,6,0,0"/>
+                                          Height="28" Stretch="Fill" Margin="0,6,0,0"/>
                             </StackPanel>
                         </Border>
                     </UniformGrid>
@@ -572,6 +574,7 @@
                 </StackPanel>
 
             </StackPanel>
+            </ScrollViewer>
         </Border>
     </StackPanel>
 </Window>
