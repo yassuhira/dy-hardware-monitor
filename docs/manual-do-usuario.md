@@ -31,6 +31,12 @@ barra.
   armazenamento detectados, com botão para copiar as especificações em
   texto. Nenhum número de série é exibido ou copiado.
 
+## Alertas
+Temperatura de CPU/GPU acima de 85 °C, RAM acima de 90% e armazenamento
+acima de 85% geram alerta no painel, com histórico dos recentes. O mesmo
+alerta não repete em menos de 5 minutos nem oscila quando o valor fica em
+volta do limite.
+
 ## Overlay: travar, ocultar e posição
 - **Cadeado 🔓/🔒:** trava a barra para o clique atravessar até o jogo ou
   aplicativo atrás dela. O cadeado continua clicável para destravar;

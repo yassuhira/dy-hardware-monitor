@@ -71,6 +71,14 @@ public sealed class MainViewModel : INotifyPropertyChanged
 
     public ObservableCollection<StorageVolume> StorageVolumes { get; } = [];
 
+    private readonly AlertTracker _alertTracker = new();
+
+    public ObservableCollection<string> AlertHistory { get; } = [];
+
+    public string AlertsTitle => AlertHistory.Count == 0
+        ? "ALERTAS · NENHUM RECENTE"
+        : "ALERTAS RECENTES";
+
     public bool IsExpanded
     {
         get => _isExpanded;
@@ -316,6 +324,17 @@ public sealed class MainViewModel : INotifyPropertyChanged
 
         ReplaceAll(Processes, processes);
         ReplaceAll(StorageVolumes, storage);
+
+        var now = DateTimeOffset.Now;
+        _alertTracker.Evaluate("Temperatura da CPU", snapshot.CpuTemperatureCelsius, 85, 95, " °C", now);
+        _alertTracker.Evaluate("Temperatura da GPU", snapshot.GpuTemperatureCelsius, 85, 95, " °C", now);
+        _alertTracker.Evaluate("Uso de RAM", snapshot.RamUsagePercent, 90, 97, "%", now);
+        foreach (var volume in storage)
+        {
+            _alertTracker.Evaluate($"Armazenamento {volume.Letter}", volume.UsedPercent, 85, 95, "%", now);
+        }
+
+        ReplaceAll(AlertHistory, _alertTracker.History.Select(a => a.DisplayText).ToList());
 
         OnPropertyChanged(string.Empty);
     }

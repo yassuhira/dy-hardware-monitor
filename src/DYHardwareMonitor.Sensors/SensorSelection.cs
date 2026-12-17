@@ -5,7 +5,8 @@ public sealed record SensorReading(
     string HardwareType,
     string Name,
     string SensorType,
-    double? Value);
+    double? Value,
+    string HardwareName = "");
 
 /// <summary>
 /// Escolhe, entre os sensores expostos pelo hardware, os que representam

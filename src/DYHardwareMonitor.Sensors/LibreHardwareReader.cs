@@ -49,6 +49,7 @@ internal static class LibreHardwareReader
             readings.Add(new SensorReading(
                 HardwareType: hardware.HardwareType.ToString(),
                 Name: sensor.Name,
+                HardwareName: hardware.Name,
                 SensorType: sensor.SensorType.ToString(),
                 Value: sensor.Value));
         }

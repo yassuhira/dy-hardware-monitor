@@ -6,11 +6,9 @@ using DYHardwareMonitor.Core;
 namespace DYHardwareMonitor.Sensors;
 
 /// <summary>
-/// Sensores reais do computador (Sprint 1): uso e temperatura de CPU/GPU e
-/// VRAM via LibreHardwareMonitorLib, RAM via API do Windows.
-///
-/// Processos, armazenamento e peças do PC continuam vindo do provedor de
-/// exemplo, identificados como tal na interface, até a Sprint 3.
+/// Sensores reais do computador: uso e temperatura de CPU/GPU e VRAM via
+/// LibreHardwareMonitorLib, RAM e rede via APIs do Windows, processos,
+/// armazenamento e peças do PC reais (Sprint 3).
 ///
 /// Sem permissão de administrador, alguns sensores de temperatura podem não
 /// ser expostos: nesse caso a métrica fica nula ("N/D" na interface) e o
@@ -18,7 +16,8 @@ namespace DYHardwareMonitor.Sensors;
 /// </summary>
 public sealed class RealSensorProvider : ISensorProvider, IDisposable
 {
-    private readonly MockSensorProvider _examples = new();
+    private readonly WindowsInventory _inventory = new();
+    private PcSpecs? _cachedSpecs;
     private readonly object _gate = new();
     private readonly NetworkSpeedCalculator _networkSpeed = new();
     private double? _pingMs;
@@ -35,7 +34,7 @@ public sealed class RealSensorProvider : ISensorProvider, IDisposable
     public bool IsSimulated => false;
 
     public string StatusNotice => IsAdministrator()
-        ? "Sensores reais · peças e processos ainda são exemplo"
+        ? "Sensores reais"
         : "Sensores reais · execute como administrador se alguma temperatura aparecer como N/D";
 
     public HardwareSnapshot ReadSnapshot()
@@ -74,14 +73,32 @@ public sealed class RealSensorProvider : ISensorProvider, IDisposable
         return _cachedSnapshot;
     }
 
-    // Sprint 3 substitui estes três métodos por dados reais.
     public IReadOnlyList<ProcessUsage> ReadTopProcesses(int count = 5) =>
-        _examples.ReadTopProcesses(count);
+        _inventory.ReadTopProcesses(count);
 
     public IReadOnlyList<StorageVolume> ReadStorageVolumes() =>
-        _examples.ReadStorageVolumes();
+        _inventory.ReadStorageVolumes();
 
-    public PcSpecs ReadPcSpecs() => _examples.ReadPcSpecs();
+    public PcSpecs ReadPcSpecs()
+    {
+        if (_cachedSpecs is not null)
+        {
+            return _cachedSpecs;
+        }
+
+        var readings = ReadAllSensors();
+        var gpuName = readings
+            .Where(r => r.HardwareType.StartsWith("Gpu", StringComparison.OrdinalIgnoreCase)
+                        && !string.IsNullOrWhiteSpace(r.HardwareName))
+            .OrderBy(r => r.HardwareType.Contains("Intel", StringComparison.OrdinalIgnoreCase) ? 1 : 0)
+            .Select(r => r.HardwareName)
+            .FirstOrDefault();
+
+        _cachedSpecs = _inventory.ReadPcSpecs(
+            SensorSelection.VramTotalGb(readings),
+            gpuName);
+        return _cachedSpecs;
+    }
 
     public void Dispose()
     {

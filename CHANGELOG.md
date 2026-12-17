@@ -1,5 +1,17 @@
 # Changelog
 
+## Não lançado — Sprint 3: dados reais completos
+- Processos que mais consomem reais, agrupados por nome, com % de CPU
+  medida entre coletas e memória em GB.
+- Armazenamento real por unidade (usado, livre e %).
+- Tela "Meu PC" com detecção real via WMI: processador com núcleos e
+  threads, placa de vídeo com VRAM e driver, memória com módulos,
+  tipo e velocidade, placa-mãe e resumo de armazenamento. Sem números
+  de série em nenhum lugar.
+- Alertas com histerese, espera de 5 minutos e histórico no painel para
+  temperatura de CPU/GPU, RAM e armazenamento.
+- Nenhum dado de exemplo resta na interface.
+
 ## Não lançado — X oculta para a bandeja
 - Feedback da demo: o X fechava o aplicativo e sumia da bandeja. Agora o
   X apenas oculta a barra, mantendo o aplicativo suspenso na bandeja,
