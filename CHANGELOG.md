@@ -1,5 +1,9 @@
 # Changelog
 
+## Não lançado — executável único
+- A pedido do dono do produto, a publicação agora gera um único
+  DYHardwareMonitor.exe autossuficiente, sem pasta de DLLs ao lado.
+
 ## Não lançado — download em qualquer PC
 - Fluxo de publicação no GitHub Actions: gera o pacote portátil
   win-x64 autossuficiente e, ao criar uma tag de versão, publica o zip

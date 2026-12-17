@@ -3,7 +3,7 @@
 $ErrorActionPreference = "Stop"
 $saida = "artifacts\DY-Hardware-Monitor-portatil"
 dotnet publish src\DYHardwareMonitor.App -c Release -r win-x64 --self-contained true `
-  -p:PublishSingleFile=false -o $saida
+  -p:PublishSingleFile=true -p:IncludeNativeLibrariesForSelfExtract=true -p:EnableCompressionInSingleFile=true -o $saida
 Compress-Archive -Path "$saida\*" -DestinationPath "artifacts\DY-Hardware-Monitor-portatil.zip" -Force
 Write-Host "Pacote gerado em artifacts\DY-Hardware-Monitor-portatil.zip"
-Write-Host "Extraia em qualquer pasta e abra DYHardwareMonitor.exe. Para temperatura de CPU, execute como administrador."
+Write-Host "O resultado e um unico DYHardwareMonitor.exe: copie para onde quiser e abra. Para temperatura de CPU, execute como administrador."
