@@ -245,6 +245,9 @@ public partial class MainWindow : Window
     private const uint VkH = 0x48;
     private const uint VkL = 0x4C;
     private const int WmHotkey = 0x0312;
+    private const int WmNcHitTest = 0x0084;
+    private const int HtClient = 1;
+    private const int HtTransparent = -1;
     private const int GwlExStyle = -20;
     private const long WsExTransparent = 0x00000020;
     private const long WsExLayered = 0x00080000;
@@ -265,6 +268,23 @@ public partial class MainWindow : Window
     private IntPtr WindowMessageHook(
         IntPtr handle, int message, IntPtr wParam, IntPtr lParam, ref bool handled)
     {
+        if (message == WmNcHitTest && _viewModel.IsClickThrough)
+        {
+            // Com a barra travada, tudo atravessa o clique, exceto o
+            // próprio cadeado, que continua clicável para destravar.
+            var screenX = (short)(lParam.ToInt64() & 0xFFFF);
+            var screenY = (short)((lParam.ToInt64() >> 16) & 0xFFFF);
+            var point = PointFromScreen(new Point(screenX, screenY));
+            var lockTopLeft = LockButton.TranslatePoint(new Point(0, 0), this);
+            var overLock = point.X >= lockTopLeft.X
+                           && point.X <= lockTopLeft.X + LockButton.ActualWidth
+                           && point.Y >= lockTopLeft.Y
+                           && point.Y <= lockTopLeft.Y + LockButton.ActualHeight;
+
+            handled = true;
+            return new IntPtr(overLock ? HtClient : HtTransparent);
+        }
+
         if (message == WmHotkey)
         {
             switch (wParam.ToInt32())
@@ -297,12 +317,22 @@ public partial class MainWindow : Window
     }
 
     /// <summary>
-    /// Com o clique atravessa ligado, a janela ignora o mouse e os cliques
-    /// chegam ao jogo ou aplicativo atrás dela. A volta é pelo atalho
-    /// Ctrl+Shift+L ou pelo menu da bandeja, nunca fica preso.
+    /// Com o clique atravessa ligado, os cliques chegam ao jogo ou
+    /// aplicativo atrás da barra. O cadeado continua clicável para
+    /// destravar; Ctrl+Shift+L e o menu da bandeja também funcionam.
+    /// O efeito é feito no teste de clique (WM_NCHITTEST), não no estilo
+    /// da janela, justamente para o cadeado seguir respondendo.
     /// </summary>
     private void ApplyClickThrough(bool enabled)
     {
+        // Travar com o painel aberto deixava a visualização completa
+        // bloqueando a tela sem responder ao clique. Ao travar, recolhe
+        // para a barra: o modo travado é só para acompanhar os números.
+        if (enabled && _viewModel.IsExpanded)
+        {
+            _viewModel.ToggleExpanded();
+        }
+
         _viewModel.IsClickThrough = enabled;
         if (_trayClickThroughItem is not null)
         {
@@ -318,7 +348,7 @@ public partial class MainWindow : Window
         var style = GetWindowLongPtr(handle, GwlExStyle).ToInt64()
                     | WsExLayered
                     | WsExToolWindow;
-        style = enabled ? style | WsExTransparent : style & ~WsExTransparent;
+        style &= ~WsExTransparent;
         SetWindowLongPtr(handle, GwlExStyle, new IntPtr(style));
 
         SaveSettings();

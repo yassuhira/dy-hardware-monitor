@@ -6,8 +6,11 @@ Pré-requisito: `git pull` na pasta do projeto e
 ## Clique atravessa
 - [ ] Clique no cadeado 🔓 da barra: ele vira 🔒 e os cliques passam a
       atravessar a barra (teste clicando num ícone ou janela atrás dela).
-- [ ] Com o clique atravessando, aperte **Ctrl+Shift+L**: o cadeado volta
+- [ ] Com o clique atravessando, clique no próprio cadeado 🔒: ele volta
       a 🔓 e a barra volta a responder ao mouse.
+- [ ] Trave de novo e aperte **Ctrl+Shift+L**: também destrava.
+- [ ] Abra a visualização completa e trave: o painel recolhe para a
+      barra sozinho, sem ficar bloqueando a tela.
 - [ ] Trave de novo e destrave pelo menu do ícone na bandeja do sistema
       (perto do relógio): "Clique atravessa a barra".
 

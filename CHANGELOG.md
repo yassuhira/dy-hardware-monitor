@@ -1,5 +1,12 @@
 # Changelog
 
+## Não lançado — cadeado continua clicável com a barra travada
+- Feedback da demo da Sprint 2: ao apertar o cadeado, a barra ficava
+  bloqueada sem caminho óbvio de volta. Agora o clique atravessa tudo,
+  exceto o próprio cadeado, que destrava com um clique. Travar com a
+  visualização completa aberta também recolhe o painel para a barra,
+  para o painel nunca ficar bloqueando a tela.
+
 ## Não lançado — Sprint 2: comportamento de overlay
 - Clique atravessa a barra pelo cadeado 🔓/🔒, com volta garantida pelo
   atalho Ctrl+Shift+L ou pelo menu da bandeja.

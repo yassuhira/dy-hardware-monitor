@@ -102,7 +102,7 @@ public sealed class MainViewModel : INotifyPropertyChanged
     public string ClickThroughButtonText => IsClickThrough ? "🔒" : "🔓";
 
     public string ClickThroughToolTip => IsClickThrough
-        ? "Clique atravessa a barra (Ctrl+Shift+L para voltar)"
+        ? "Clique atravessa a barra; clique no cadeado para destravar"
         : "Travar: clique atravessa a barra";
 
     public string ExpandButtonText => IsExpanded ? "⤡" : "⛶";

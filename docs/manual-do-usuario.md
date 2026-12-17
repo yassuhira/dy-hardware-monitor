@@ -33,8 +33,8 @@ barra.
 
 ## Overlay: travar, ocultar e posição
 - **Cadeado 🔓/🔒:** trava a barra para o clique atravessar até o jogo ou
-  aplicativo atrás dela. Para destravar, **Ctrl+Shift+L** ou o menu do
-  ícone na bandeja do sistema.
+  aplicativo atrás dela. O cadeado continua clicável para destravar;
+  **Ctrl+Shift+L** e o menu da bandeja também funcionam.
 - **Ctrl+Shift+H:** mostra ou oculta a barra de qualquer aplicativo.
 - **Bandeja do sistema:** clique duplo mostra/oculta; o menu traz as ações
   acima, centralizar no topo do monitor atual e sair.
