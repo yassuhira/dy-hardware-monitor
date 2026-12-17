@@ -527,7 +527,9 @@ public partial class MainWindow : Window
 
         _trayIcon = new System.Windows.Forms.NotifyIcon
         {
-            Icon = System.Drawing.SystemIcons.Application,
+            Icon = System.Drawing.Icon.ExtractAssociatedIcon(
+                       Environment.ProcessPath ?? string.Empty)
+                   ?? System.Drawing.SystemIcons.Application,
             Text = "DY Hardware Monitor",
             ContextMenuStrip = menu,
             Visible = true,

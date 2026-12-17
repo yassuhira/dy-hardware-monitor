@@ -1,5 +1,10 @@
 # Changelog
 
+## Não lançado — ícone do aplicativo
+- Identidade visual própria: DY com linha de pulso em degradê
+  turquesa/violeta sobre vidro escuro, no executável, na janela e na
+  bandeja do sistema.
+
 ## Correção — clock da CPU não aparecia
 - Feedback da demo: o clock da CPU ficou em N/D. A seleção de sensores
   foi ampliada e, sem sensor de clock exposto, o valor vem do Windows

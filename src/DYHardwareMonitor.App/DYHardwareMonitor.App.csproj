@@ -20,8 +20,13 @@
     <SelfContained>false</SelfContained>
     <AssemblyName>DYHardwareMonitor</AssemblyName>
     <Version>0.1.0</Version>
+    <ApplicationIcon>Assets\app.ico</ApplicationIcon>
     <RootNamespace>DYHardwareMonitor.App</RootNamespace>
   </PropertyGroup>
+
+  <ItemGroup>
+    <Resource Include="Assets\app.png" />
+  </ItemGroup>
 
   <ItemGroup>
     <!-- Sem estes usings implícitos do WinForms, que colidem com o WPF
@@ -34,5 +39,14 @@
     <ProjectReference Include="..\DYHardwareMonitor.Core\DYHardwareMonitor.Core.csproj" />
     <ProjectReference Include="..\DYHardwareMonitor.Sensors\DYHardwareMonitor.Sensors.csproj" />
   </ItemGroup>
+
+  <!-- O icone fica no repositorio em base64 (texto) e e gerado aqui,
+       antes de compilar, para o executavel e a janela usarem. -->
+  <Target Name="DecodeAppIcon" BeforeTargets="PrepareForBuild">
+    <Exec Condition="'$(OS)' == 'Windows_NT'"
+          Command="powershell -NoProfile -Command &quot;[IO.File]::WriteAllBytes('Assets\app.ico',[Convert]::FromBase64String([IO.File]::ReadAllText('Assets\app.ico.b64'))); [IO.File]::WriteAllBytes('Assets\app.png',[Convert]::FromBase64String([IO.File]::ReadAllText('Assets\app.png.b64')))&quot;" />
+    <Exec Condition="'$(OS)' != 'Windows_NT'"
+          Command="base64 -d Assets/app.ico.b64 &gt; Assets/app.ico &amp;&amp; base64 -d Assets/app.png.b64 &gt; Assets/app.png" />
+  </Target>
 
 </Project>
