@@ -435,6 +435,14 @@ public partial class MainWindow : Window
         return IntPtr.Zero;
     }
 
+    /// <summary>Mostra a barra de volta, usado pela instância única.</summary>
+    public void ShowFromTray()
+    {
+        Show();
+        Topmost = true;
+        Activate();
+    }
+
     private void ToggleVisibility()
     {
         if (IsVisible)

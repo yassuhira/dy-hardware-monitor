@@ -1,5 +1,9 @@
 # Changelog
 
+## Não lançado — instância única
+- Abrir o aplicativo de novo não cria outra cópia: a segunda tentativa
+  apenas traz a barra existente para a frente.
+
 ## Não lançado — executável único
 - A pedido do dono do produto, a publicação agora gera um único
   DYHardwareMonitor.exe autossuficiente, sem pasta de DLLs ao lado.
