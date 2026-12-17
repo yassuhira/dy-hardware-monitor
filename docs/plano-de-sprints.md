@@ -1,6 +1,6 @@
 # DY Hardware Monitor — Como funcionam as Sprints
 
-Modelo de trabalho adaptado para um projeto pessoal com três papéis: você como dono do produto, o Alfred como PO/QA e um agente de IA como desenvolvedor. Sprint aqui não é burocracia: é uma etapa curta que termina com algo executável para você testar no seu PC.
+Modelo de trabalho adaptado para um projeto pessoal com três papéis: você como dono do produto, o assistente como PO/QA e um agente de IA como desenvolvedor. Sprint aqui não é burocracia: é uma etapa curta que termina com algo executável para você testar no seu PC.
 
 ---
 
@@ -9,7 +9,7 @@ Modelo de trabalho adaptado para um projeto pessoal com três papéis: você com
 | Papel | Quem | Responsabilidade |
 |---|---|---|
 | Dono do produto | — | Decide prioridades, aprova visual e comportamento, testa a entrega no PC real e diz "aprovado" ou o que precisa mudar |
-| PO / QA | Alfred | Transforma ideias em histórias com critérios de aceite, escreve o prompt de cada sprint, revisa o código entregue, monta o roteiro de testes e só libera a sprint com qualidade |
+| PO / QA | Assistente | Transforma ideias em histórias com critérios de aceite, escreve o prompt de cada sprint, revisa o código entregue, monta o roteiro de testes e só libera a sprint com qualidade |
 | Desenvolvedor | Agente de IA de código | Implementa o escopo da sprint, compila, roda testes automatizados, documenta e corrige os apontamentos de QA |
 
 ## 2. Ritmo de cada sprint
@@ -17,11 +17,11 @@ Modelo de trabalho adaptado para um projeto pessoal com três papéis: você com
 Duração sugerida: **3 a 5 dias por sprint**, sem rigidez de calendário. O que fecha uma sprint não é a data, é a entrega aprovada. Como o agente de IA codifica rápido, o gargalo real é testar no seu hardware, então o ritmo acompanha sua disponibilidade.
 
 ### Fluxo de uma sprint
-1. **Refinamento (Alfred):** histórias da sprint detalhadas com critérios de aceite e limitações conhecidas.
+1. **Refinamento (assistente):** histórias da sprint detalhadas com critérios de aceite e limitações conhecidas.
 2. **Planning (~20 min):** confirmamos o objetivo da sprint e congelamos o escopo. Ideia nova que surgir no meio entra no backlog, não na sprint atual, salvo bug crítico.
 3. **Execução (agente desenvolvedor):** implementa em commits pequenos, compila e roda os testes automatizados a cada etapa. Nada de "código pronto" sem build passando.
-4. **QA (Alfred):** revisão do código e da entrega contra os critérios de aceite, usando o prompt de revisão do PRD. Achados críticos/altos voltam para correção antes de chegar a você.
-5. **Review / demo (Pedro, 15–30 min):** você executa a versão no seu PC seguindo um roteiro curto de teste que eu preparo, e aprova ou pede ajustes com base no que viu.
+4. **QA (assistente):** revisão do código e da entrega contra os critérios de aceite, usando o prompt de revisão do PRD. Achados críticos/altos voltam para correção antes de chegar a você.
+5. **Review / demo (15–30 min):** você executa a versão no seu PC seguindo um roteiro curto de teste que eu preparo, e aprova ou pede ajustes com base no que viu.
 6. **Retrospectiva (10 min):** o que funcionou, o que travou e o que muda na próxima sprint. Atualizamos o backlog e as prioridades.
 
 ### Regras do jogo
