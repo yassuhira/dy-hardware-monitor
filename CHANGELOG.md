@@ -1,5 +1,11 @@
 # Changelog
 
+## Correção — aplicativo não abria após a Sprint 4
+- A troca da cor de destaque tentava alterar o pincel congelado do XAML,
+  o que derrubava o aplicativo na abertura. Agora o pincel é substituído
+  via recurso dinâmico, e erros inesperados são registrados em
+  `%AppData%\DYHardwareMonitor\erro.log` com aviso na tela.
+
 ## 0.1.0 — Sprint 4: ajustes e MVP
 - Aba Ajustes com persistência local: velocidade de atualização
   (500/750/1000 ms), opacidade, cor de destaque (turquesa, azul, âmbar),

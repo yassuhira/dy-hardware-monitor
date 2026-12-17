@@ -246,14 +246,14 @@ public partial class MainWindow : Window
             "ambar" => ("#FBBF24", "#F472B6", "Âmbar"),
             _ => ("#37D5C4", "#7C6CFF", "Turquesa"),
         };
-        if (FindResource("AccentGradient") is LinearGradientBrush gradient
-            && gradient.GradientStops.Count >= 2)
-        {
-            gradient.GradientStops[0].Color =
-                (Color)ColorConverter.ConvertFromString(from);
-            gradient.GradientStops[1].Color =
-                (Color)ColorConverter.ConvertFromString(to);
-        }
+        // Substitui o pincel inteiro: o recurso original do XAML é
+        // congelado pelo WPF e alterar suas cores derrubava o aplicativo
+        // ao abrir. Com DynamicResource, a troca reflete na tela.
+        Resources["AccentGradient"] = new LinearGradientBrush(
+            (Color)ColorConverter.ConvertFromString(from),
+            (Color)ColorConverter.ConvertFromString(to),
+            new Point(0, 0),
+            new Point(1, 1));
 
         LogoGlow.Color = (Color)ColorConverter.ConvertFromString(from);
 

@@ -114,7 +114,7 @@
         </Style>
         <Style x:Key="TabButtonSelected" TargetType="Button" BasedOn="{StaticResource TabButton}">
             <Setter Property="Foreground" Value="White"/>
-            <Setter Property="Background" Value="{StaticResource AccentGradient}"/>
+            <Setter Property="Background" Value="{DynamicResource AccentGradient}"/>
             <Setter Property="FontWeight" Value="Bold"/>
         </Style>
 
@@ -180,7 +180,7 @@
                 </Grid.ColumnDefinitions>
 
                 <Border Grid.Column="0" x:Name="LogoBadge" Width="30" Height="30" CornerRadius="9"
-                        Background="{StaticResource AccentGradient}" VerticalAlignment="Center"
+                        Background="{DynamicResource AccentGradient}" VerticalAlignment="Center"
                         ToolTip="DY Hardware Monitor">
                     <Border.Effect>
                         <DropShadowEffect x:Name="LogoGlow" Color="#37D5C4" BlurRadius="14" ShadowDepth="0" Opacity="0.45"/>
@@ -395,7 +395,7 @@
                                             </Grid>
                                             <ProgressBar Value="{Binding UsedPercent, Mode=OneWay}" Maximum="100"
                                                          Height="8" Margin="0,5,0,2"
-                                                         Foreground="{StaticResource AccentGradient}"
+                                                         Foreground="{DynamicResource AccentGradient}"
                                                          Background="#33FFFFFF" BorderThickness="0"/>
                                             <TextBlock Text="{Binding FreeText}" Style="{StaticResource CardSub}" FontSize="11"/>
                                         </StackPanel>
@@ -486,7 +486,7 @@
                                             </Grid>
                                             <ProgressBar Value="{Binding UsedPercent, Mode=OneWay}" Maximum="100"
                                                          Height="8" Margin="0,5,0,2"
-                                                         Foreground="{StaticResource AccentGradient}"
+                                                         Foreground="{DynamicResource AccentGradient}"
                                                          Background="#33FFFFFF" BorderThickness="0"/>
                                             <TextBlock Text="{Binding FreeText}" Style="{StaticResource CardSub}" FontSize="11"/>
                                         </StackPanel>
@@ -498,7 +498,7 @@
 
                     <StackPanel Orientation="Horizontal" Margin="5,8,0,0">
                         <Button Content="Copiar especificações" Style="{StaticResource PillButton}"
-                                Background="{StaticResource AccentGradient}" BorderThickness="0"
+                                Background="{DynamicResource AccentGradient}" BorderThickness="0"
                                 Click="CopySpecsButton_Click"/>
                         <TextBlock Text="{Binding FeedbackText}" Foreground="{StaticResource MutedBrush}"
                                    FontSize="12" VerticalAlignment="Center" Margin="12,0,0,0"/>
