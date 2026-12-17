@@ -2,7 +2,7 @@
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         Title="DY Hardware Monitor"
-        Width="1100"
+        Width="1180"
         SizeToContent="Height"
         WindowStyle="None"
         AllowsTransparency="True"
@@ -195,6 +195,7 @@
                         <ColumnDefinition Width="1.15*"/>
                         <ColumnDefinition Width="1*"/>
                         <ColumnDefinition Width="0.85*"/>
+                        <ColumnDefinition Width="0.8*"/>
                         <ColumnDefinition x:Name="NetworkColumn" Width="1.45*"/>
                     </Grid.ColumnDefinitions>
 
@@ -234,7 +235,14 @@
                         </StackPanel>
                     </Border>
 
-                    <Border x:Name="NetworkCapsule" Grid.Column="4" Style="{StaticResource MetricCapsule}">
+                    <Border Grid.Column="4" Style="{StaticResource MetricCapsule}">
+                        <StackPanel>
+                            <TextBlock Text="FPS" Style="{StaticResource MetricLabel}"/>
+                            <TextBlock Text="{Binding FpsText}" Style="{StaticResource MetricValue}" FontSize="15"/>
+                        </StackPanel>
+                    </Border>
+
+                    <Border x:Name="NetworkCapsule" Grid.Column="5" Style="{StaticResource MetricCapsule}">
                         <StackPanel>
                             <TextBlock Text="REDE" Style="{StaticResource MetricLabel}"/>
                             <TextBlock Text="{Binding NetworkBarText}" Style="{StaticResource MetricValue}" FontSize="14"/>
@@ -354,7 +362,28 @@
                         </Border>
                     </UniformGrid>
 
-                    <Border Style="{StaticResource Card}">
+                                        <Border Style="{StaticResource Card}">
+                        <StackPanel>
+                            <TextBlock Text="FPS · QUADROS POR SEGUNDO" Style="{StaticResource CardTitle}"/>
+                            <UniformGrid Columns="3" Margin="0,6,0,0">
+                                <StackPanel>
+                                    <TextBlock Text="FPS" Style="{StaticResource CardTitle}"/>
+                                    <TextBlock Text="{Binding FpsText}" Style="{StaticResource CardBig}"/>
+                                </StackPanel>
+                                <StackPanel>
+                                    <TextBlock Text="FRAMETIME" Style="{StaticResource CardTitle}"/>
+                                    <TextBlock Text="{Binding FrameTimeText}" Style="{StaticResource CardBig}"/>
+                                </StackPanel>
+                                <StackPanel>
+                                    <TextBlock Text="1% LOW" Style="{StaticResource CardTitle}"/>
+                                    <TextBlock Text="{Binding OnePercentLowText}" Style="{StaticResource CardBig}"/>
+                                </StackPanel>
+                            </UniformGrid>
+                            <TextBlock Text="{Binding FpsApplicationText}" Style="{StaticResource CardSub}" Margin="0,6,0,0"/>
+                        </StackPanel>
+                    </Border>
+
+<Border Style="{StaticResource Card}">
                         <StackPanel>
                             <TextBlock Text="REDE · VELOCIDADE ATUAL" Style="{StaticResource CardTitle}"/>
                             <UniformGrid Columns="3" Margin="0,6,0,0">

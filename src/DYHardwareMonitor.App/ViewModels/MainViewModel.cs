@@ -145,6 +145,11 @@ public sealed class MainViewModel : INotifyPropertyChanged
     public string PingText { get; private set; } = MetricFormatter.Unavailable;
     public string NetworkSessionText { get; private set; } = string.Empty;
     public string NetworkAdapterText { get; private set; } = string.Empty;
+    public string FpsText { get; private set; } = MetricFormatter.Unavailable;
+    public string FrameTimeText { get; private set; } = MetricFormatter.Unavailable;
+    public string OnePercentLowText { get; private set; } = MetricFormatter.Unavailable;
+    public string FpsApplicationText { get; private set; } =
+        "Sem leitura: baixe o PresentMon com scripts\baixar-presentmon.ps1 e abra um jogo.";
 
     public Brush CpuTemperatureBrush { get; private set; } = UnavailableBrush;
     public Brush GpuTemperatureBrush { get; private set; } = UnavailableBrush;
@@ -260,6 +265,16 @@ public sealed class MainViewModel : INotifyPropertyChanged
             ? MetricFormatter.Unavailable
             : $"↓ {FormatMbpsNumber(_dispDownloadMbps)}  ↑ {FormatMbpsNumber(_dispUploadMbps)} Mbps";
         PingText = MetricFormatter.Ping(_target.PingMs);
+        FpsText = _target.Fps is { } fps ? $"{fps:0}" : MetricFormatter.Unavailable;
+        FrameTimeText = _target.FrameTimeMs is { } frameMs
+            ? $"{frameMs.ToString("0.0", System.Globalization.CultureInfo.GetCultureInfo("pt-BR"))} ms"
+            : MetricFormatter.Unavailable;
+        OnePercentLowText = _target.OnePercentLowFps is { } low
+            ? $"{low:0} FPS"
+            : MetricFormatter.Unavailable;
+        FpsApplicationText = _target.FpsApplication is { } app
+            ? $"Aplicativo medido: {app}"
+            : "Sem leitura: baixe o PresentMon com scripts\baixar-presentmon.ps1 e abra um jogo.";
         NetworkSessionText =
             $"Sessão: ↓ {MetricFormatter.Gigabytes(_target.SessionDownloadedGb, decimals: 2)} · " +
             $"↑ {MetricFormatter.Gigabytes(_target.SessionUploadedGb, decimals: 2)}";

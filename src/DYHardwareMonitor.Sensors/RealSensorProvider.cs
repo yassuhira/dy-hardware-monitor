@@ -17,6 +17,7 @@ namespace DYHardwareMonitor.Sensors;
 public sealed class RealSensorProvider : ISensorProvider, IDisposable
 {
     private readonly WindowsInventory _inventory = new();
+    private readonly PresentMonFpsService _fps = new();
     private PcSpecs? _cachedSpecs;
     private readonly object _gate = new();
     private readonly NetworkSpeedCalculator _networkSpeed = new();
@@ -54,6 +55,7 @@ public sealed class RealSensorProvider : ISensorProvider, IDisposable
         var (ramUsedGb, ramTotalGb) = ReadRam();
         var network = ReadNetwork();
         EnsurePingUpdated();
+        var (frameStats, fpsApp) = _fps.Current();
 
         _cachedSnapshot = new HardwareSnapshot(
             Timestamp: DateTimeOffset.Now,
@@ -71,7 +73,11 @@ public sealed class RealSensorProvider : ISensorProvider, IDisposable
             PingMs: _pingMs,
             SessionDownloadedGb: _networkSpeed.SessionDownloadedGb,
             SessionUploadedGb: _networkSpeed.SessionUploadedGb,
-            NetworkAdapterName: network.AdapterName);
+            NetworkAdapterName: network.AdapterName,
+            Fps: frameStats?.Fps,
+            FrameTimeMs: frameStats?.FrameTimeMs,
+            OnePercentLowFps: frameStats?.OnePercentLowFps,
+            FpsApplication: fpsApp);
         _cachedAt = DateTimeOffset.Now;
         return _cachedSnapshot;
     }
@@ -113,6 +119,7 @@ public sealed class RealSensorProvider : ISensorProvider, IDisposable
             }
 
             _disposed = true;
+            _fps.Dispose();
             try
             {
                 LibreHardwareReader.Close(_computer);

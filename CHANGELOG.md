@@ -1,5 +1,12 @@
 # Changelog
 
+## Não lançado — v1.0: FPS, frametime e 1% low
+- Cápsula FPS na barra e cartão no painel com frametime médio, 1% low e
+  aplicativo medido, via PresentMon (Intel) lendo eventos ETW do Windows,
+  sem injeção no jogo.
+- Script `scripts/baixar-presentmon.ps1` baixa o PresentMon oficial para
+  a pasta tools. Sem ele, FPS aparece como N/D com a instrução no painel.
+
 ## Correção — aplicativo não abria após a Sprint 4
 - A troca da cor de destaque tentava alterar o pincel congelado do XAML,
   o que derrubava o aplicativo na abertura. Agora o pincel é substituído

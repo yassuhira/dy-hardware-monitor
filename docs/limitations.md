@@ -13,6 +13,15 @@
   configurável e múltiplos monitores: Sprint 2.
 - Sem tela de configurações nem persistência (Sprint 4).
 
+## FPS e frametime
+- A medição usa o PresentMon oficial da Intel, que lê eventos ETW do
+  Windows. Nada é injetado no jogo.
+- Requer o executável em `tools\PresentMon.exe` (script
+  `scripts/baixar-presentmon.ps1`) e, em geral, executar o DY como
+  administrador. Sem isso, o FPS aparece como `N/D`.
+- O aplicativo medido é o que mais apresenta quadros no momento,
+  ignorando área de trabalho e o próprio DY.
+
 ## Medição da GPU
 - O uso de GPU exibido é o do **motor 3D (D3D 3D)**, o mesmo critério do
   Gerenciador de Tarefas do Windows. Ferramentas como MSI Afterburner

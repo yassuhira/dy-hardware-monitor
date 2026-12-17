@@ -30,7 +30,11 @@ public sealed record HardwareSnapshot(
     double? PingMs = null,
     double SessionDownloadedGb = 0,
     double SessionUploadedGb = 0,
-    string? NetworkAdapterName = null)
+    string? NetworkAdapterName = null,
+    double? Fps = null,
+    double? FrameTimeMs = null,
+    double? OnePercentLowFps = null,
+    string? FpsApplication = null)
 {
     public double? RamUsagePercent =>
         RamUsedGb is { } used && RamTotalGb is { } total && total > 0
