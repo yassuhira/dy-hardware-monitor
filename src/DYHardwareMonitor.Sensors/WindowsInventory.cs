@@ -114,6 +114,19 @@ public sealed class WindowsInventory
         return volumes.OrderBy(v => v.Letter).ToList();
     }
 
+    /// <summary>
+    /// Clock atual da CPU via WMI, usado quando o sensor de hardware não
+    /// expõe clock (comum sem administrador). É o valor que o Windows
+    /// reporta, atualizado a cada consulta.
+    /// </summary>
+    public double? ReadCpuClockMhz()
+    {
+        var processor = QueryFirst(
+            "SELECT CurrentClockSpeed FROM Win32_Processor");
+        var mhz = Number(processor, "CurrentClockSpeed");
+        return mhz is > 0 ? mhz : null;
+    }
+
     public PcSpecs ReadPcSpecs(double? vramTotalGb, string? gpuNameFromSensors)
     {
         var processor = QueryFirst("SELECT Name, NumberOfCores, NumberOfLogicalProcessors, MaxClockSpeed FROM Win32_Processor");

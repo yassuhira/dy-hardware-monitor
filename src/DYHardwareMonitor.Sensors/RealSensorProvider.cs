@@ -19,6 +19,8 @@ public sealed class RealSensorProvider : ISensorProvider, IDisposable
     private readonly WindowsInventory _inventory = new();
     private readonly PresentMonFpsService _fps = new();
     private PcSpecs? _cachedSpecs;
+    private double? _wmiCpuClockMhz;
+    private DateTimeOffset _wmiCpuClockAt = DateTimeOffset.MinValue;
     private readonly object _gate = new();
     private readonly NetworkSpeedCalculator _networkSpeed = new();
     private double? _pingMs;
@@ -78,13 +80,24 @@ public sealed class RealSensorProvider : ISensorProvider, IDisposable
             FrameTimeMs: frameStats?.FrameTimeMs,
             OnePercentLowFps: frameStats?.OnePercentLowFps,
             FpsApplication: fpsApp,
-            CpuClockMhz: SensorSelection.CpuClockMhz(readings),
+            CpuClockMhz: SensorSelection.CpuClockMhz(readings) ?? ReadWmiCpuClock(),
             GpuClockMhz: SensorSelection.GpuClockMhz(readings),
             CpuPowerWatts: SensorSelection.CpuPowerWatts(readings),
             GpuPowerWatts: SensorSelection.GpuPowerWatts(readings),
             FanRpm: SensorSelection.FanRpm(readings));
         _cachedAt = DateTimeOffset.Now;
         return _cachedSnapshot;
+    }
+
+    private double? ReadWmiCpuClock()
+    {
+        if (DateTimeOffset.Now - _wmiCpuClockAt > TimeSpan.FromSeconds(2))
+        {
+            _wmiCpuClockAt = DateTimeOffset.Now;
+            _wmiCpuClockMhz = _inventory.ReadCpuClockMhz();
+        }
+
+        return _wmiCpuClockMhz;
     }
 
     public IReadOnlyList<ProcessUsage> ReadTopProcesses(int count = 5) =>

@@ -1,5 +1,10 @@
 # Changelog
 
+## Correção — clock da CPU não aparecia
+- Feedback da demo: o clock da CPU ficou em N/D. A seleção de sensores
+  foi ampliada e, sem sensor de clock exposto, o valor vem do Windows
+  via WMI (CurrentClockSpeed), atualizado a cada 2 segundos.
+
 ## Não lançado — v1.0: clocks, watts e ventoinhas
 - Cartão no painel com clock médio da CPU em GHz, clock da GPU em MHz,
   consumo de CPU e GPU em watts e maior rotação de ventoinha exposta.

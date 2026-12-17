@@ -74,7 +74,17 @@ public static class SensorSelection
                         && r.Name.StartsWith("CPU Core", StringComparison.OrdinalIgnoreCase))
             .Select(r => r.Value!.Value)
             .ToList();
-        return cores.Count > 0 ? cores.Average() : First(readings, IsCpu, "Clock");
+        if (cores.Count > 0)
+        {
+            return cores.Average();
+        }
+
+        var others = readings
+            .Where(r => IsCpu(r) && r.SensorType == "Clock" && r.Value is > 200
+                        && !r.Name.Contains("Bus", StringComparison.OrdinalIgnoreCase))
+            .Select(r => r.Value!.Value)
+            .ToList();
+        return others.Count > 0 ? others.Average() : null;
     }
 
     public static double? GpuClockMhz(IReadOnlyList<SensorReading> readings) =>
