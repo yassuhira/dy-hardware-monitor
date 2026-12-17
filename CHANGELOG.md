@@ -1,5 +1,10 @@
 # Changelog
 
+## Não lançado — download em qualquer PC
+- Fluxo de publicação no GitHub Actions: gera o pacote portátil
+  win-x64 autossuficiente e, ao criar uma tag de versão, publica o zip
+  na página de Releases do repositório para baixar em qualquer PC.
+
 ## Não lançado — ícone do aplicativo
 - Identidade visual própria: DY com linha de pulso em degradê
   turquesa/violeta sobre vidro escuro, no executável, na janela e na
