@@ -85,7 +85,10 @@ public sealed class MainViewModel : INotifyPropertyChanged
 
     public Visibility PanelVisibility => IsExpanded ? Visibility.Visible : Visibility.Collapsed;
 
-    public string ExpandButtonText => IsExpanded ? "⌃" : "⌄";
+    public string ExpandButtonText => IsExpanded ? "⤡" : "⛶";
+
+    public string ExpandButtonToolTip =>
+        IsExpanded ? "Recolher para a barra" : "Abrir visualização completa";
 
     public Visibility MonitorVisibility => _isMonitorTab ? Visibility.Visible : Visibility.Collapsed;
 
@@ -164,8 +167,10 @@ public sealed class MainViewModel : INotifyPropertyChanged
         _dispGpuTemperature = Smooth(_dispGpuTemperature, _target.GpuTemperatureCelsius);
         _dispVramUsedGb = Smooth(_dispVramUsedGb, _target.VramUsedGb);
         _dispRamUsedGb = Smooth(_dispRamUsedGb, _target.RamUsedGb);
-        _dispDownloadMbps = Smooth(_dispDownloadMbps, _target.DownloadMbps);
-        _dispUploadMbps = Smooth(_dispUploadMbps, _target.UploadMbps);
+        // Rede sem interpolação: velocidade muda em rajadas e suavizar
+        // fazia o número atrasar em relação ao Gerenciador de Tarefas.
+        _dispDownloadMbps = _target.DownloadMbps;
+        _dispUploadMbps = _target.UploadMbps;
 
         FormatDisplayed();
         OnPropertyChanged(string.Empty);
@@ -173,7 +178,7 @@ public sealed class MainViewModel : INotifyPropertyChanged
 
     private static string FormatMbpsNumber(double? value) =>
         value is { } v
-            ? v.ToString(v >= 100 ? "0" : "0.0", System.Globalization.CultureInfo.GetCultureInfo("pt-BR"))
+            ? v.ToString(v >= 100 ? "0" : v >= 1 ? "0.0" : "0.00", System.Globalization.CultureInfo.GetCultureInfo("pt-BR"))
             : MetricFormatter.Unavailable;
 
     private static double? Smooth(double? displayed, double? target)

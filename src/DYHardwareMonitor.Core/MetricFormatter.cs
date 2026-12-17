@@ -30,7 +30,9 @@ public static class MetricFormatter
     }
 
     public static string MegabitsPerSecond(double? value) =>
-        value is { } v ? $"{v.ToString(v >= 100 ? "0" : "0.0", PtBr)} Mbps" : Unavailable;
+        value is { } v
+            ? $"{v.ToString(v >= 100 ? "0" : v >= 1 ? "0.0" : "0.00", PtBr)} Mbps"
+            : Unavailable;
 
     public static string Ping(double? milliseconds) =>
         milliseconds is { } v ? $"{v.ToString("0", PtBr)} ms" : Unavailable;

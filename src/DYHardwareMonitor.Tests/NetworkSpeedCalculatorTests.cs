@@ -74,6 +74,7 @@ public class NetworkSpeedCalculatorTests
     {
         Assert.Equal("85,0 Mbps", MetricFormatter.MegabitsPerSecond(85));
         Assert.Equal("120 Mbps", MetricFormatter.MegabitsPerSecond(120));
+        Assert.Equal("0,04 Mbps", MetricFormatter.MegabitsPerSecond(0.04));
         Assert.Equal("N/D", MetricFormatter.MegabitsPerSecond(null));
         Assert.Equal("12 ms", MetricFormatter.Ping(12.4));
         Assert.Equal("N/D", MetricFormatter.Ping(null));

@@ -1,5 +1,13 @@
 # Changelog
 
+## Não lançado — rede sem atraso e ícone de visualização completa
+- Feedback da demo: a velocidade de rede divergia do Gerenciador de
+  Tarefas porque a interpolação visual atrasava o número em rajadas.
+  Rede agora mostra a medição mais recente, e valores abaixo de 1 Mbps
+  ganham duas casas decimais.
+- O botão que abre a visualização completa trocou a seta pelo ícone de
+  expandir (⛶), com dica explicando a ação.
+
 ## Não lançado — uso de GPU alinhado ao Gerenciador de Tarefas
 - Feedback da demo com GTX 1660 Ti: a barra marcava 30% de GPU contra 15%
   do Gerenciador de Tarefas. Causa: sensor "GPU Core" (utilização geral do

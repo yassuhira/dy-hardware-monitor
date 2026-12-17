@@ -26,6 +26,9 @@
 - Download/upload são medidos na interface ativa com gateway (cabo ou
   Wi-Fi). Com VPN ou vários adaptadores, a medição pode refletir o
   adaptador escolhido; a seleção manual entra nas configurações.
+- A velocidade é a média do intervalo de coleta (750 ms); o Gerenciador
+  de Tarefas usa janela de 1 segundo. Em rajadas curtas, os dois números
+  podem diferir por alguns instantes e convergir em seguida.
 - O ping mede a latência até um resolvedor público (1.1.1.1) a cada
   5 segundos. É a única medição que gera tráfego externo, mínimo; a opção
   de desligar entra nas configurações da Sprint 4. Sem internet, o ping

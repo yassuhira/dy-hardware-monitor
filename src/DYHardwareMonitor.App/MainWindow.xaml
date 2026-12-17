@@ -255,7 +255,7 @@
                 <Button Grid.Column="3" Content="{Binding ExpandButtonText}" Style="{StaticResource PillButton}"
                         Click="ExpandButton_Click" VerticalAlignment="Center"
                         Width="38" Padding="0,5" FontSize="15"
-                        ToolTip="Expandir ou recolher o painel"/>
+                        ToolTip="{Binding ExpandButtonToolTip}"/>
 
                 <Button Grid.Column="4" Content="✕" Style="{StaticResource PillButton}"
                         Click="CloseButton_Click" VerticalAlignment="Center" Margin="7,0,0,0"
