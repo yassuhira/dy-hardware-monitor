@@ -1,0 +1,50 @@
+name: Pacote completo
+
+on:
+  workflow_dispatch:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: "8.0.x"
+
+      - name: Publicar executável único
+        run: >
+          dotnet publish src/DYHardwareMonitor.App -c Release -r win-x64
+          --self-contained true -p:PublishSingleFile=true
+          -p:IncludeNativeLibrariesForSelfExtract=true
+          -p:EnableCompressionInSingleFile=true
+          -o artifacts/DY-Hardware-Monitor
+
+      - name: Baixar PresentMon oficial
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force artifacts/DY-Hardware-Monitor/tools | Out-Null
+          $release = Invoke-RestMethod https://api.github.com/repos/GameTechDev/PresentMon/releases/latest
+          $asset = $release.assets | Where-Object { $_.name -like "PresentMon-*-x64.exe" } | Select-Object -First 1
+          Invoke-WebRequest $asset.browser_download_url -OutFile artifacts/DY-Hardware-Monitor/tools/PresentMon.exe
+
+      - name: Compactar pacote completo
+        shell: pwsh
+        run: Compress-Archive -Path artifacts/DY-Hardware-Monitor -DestinationPath DY-Hardware-Monitor-completo.zip
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: DY-Hardware-Monitor-completo
+          path: DY-Hardware-Monitor-completo.zip
+
+      - name: Publicar na página de Releases
+        if: startsWith(github.ref, 'refs/tags/')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: DY-Hardware-Monitor-completo.zip
