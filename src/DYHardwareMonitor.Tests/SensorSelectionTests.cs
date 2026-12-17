@@ -67,6 +67,20 @@ public class SensorSelectionTests
     }
 
     [Fact]
+    public void GpuUsage_PrefersD3d3dToMatchTaskManager()
+    {
+        // Caso real da demo: GPU Core marcava 30% enquanto o Gerenciador de
+        // Tarefas mostrava 15% no motor 3D da mesma placa.
+        var readings = new[]
+        {
+            new SensorReading("GpuNvidia", "GPU Core", "Load", 30),
+            new SensorReading("GpuNvidia", "D3D 3D", "Load", 15),
+        };
+
+        Assert.Equal(15, SensorSelection.GpuUsagePercent(readings));
+    }
+
+    [Fact]
     public void Vram_ConvertsMegabytesToGigabytes()
     {
         var readings = new[]

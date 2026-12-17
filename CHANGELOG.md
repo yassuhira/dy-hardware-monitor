@@ -1,5 +1,10 @@
 # Changelog
 
+## Não lançado — uso de GPU alinhado ao Gerenciador de Tarefas
+- Feedback da demo com GTX 1660 Ti: a barra marcava 30% de GPU contra 15%
+  do Gerenciador de Tarefas. Causa: sensor "GPU Core" (utilização geral do
+  chip) contra motor 3D do Windows. A seleção agora prefere "D3D 3D".
+
 ## Não lançado — organização da barra (feedback do dono do produto)
 - Barra reorganizada em cápsulas de métricas com respiro entre elas, sem
   nome do aplicativo nem selo competindo com os números; RAM resumida ao

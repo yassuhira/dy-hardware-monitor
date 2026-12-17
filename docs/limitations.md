@@ -13,6 +13,15 @@
   configurável e múltiplos monitores: Sprint 2.
 - Sem tela de configurações nem persistência (Sprint 4).
 
+## Medição da GPU
+- O uso de GPU exibido é o do **motor 3D (D3D 3D)**, o mesmo critério do
+  Gerenciador de Tarefas do Windows. Ferramentas como MSI Afterburner
+  mostram a utilização geral do chip, que costuma marcar mais alto; os dois
+  números estão certos, medem coisas diferentes.
+- A VRAM usada pode diferir um pouco da "memória dedicada" do Gerenciador
+  de Tarefas, porque a biblioteca de sensores soma alocações que o Windows
+  separa entre dedicada e compartilhada.
+
 ## Rede
 - Download/upload são medidos na interface ativa com gateway (cabo ou
   Wi-Fi). Com VPN ou vários adaptadores, a medição pode refletir o

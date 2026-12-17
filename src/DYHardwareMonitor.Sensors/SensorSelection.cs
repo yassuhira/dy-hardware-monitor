@@ -42,7 +42,11 @@ public static class SensorSelection
         ?? First(readings, IsCpu, "Temperature");
 
     public static double? GpuUsagePercent(IReadOnlyList<SensorReading> readings) =>
-        Find(readings, IsGpu, "Load", "GPU Core", "D3D 3D", "GPU Total")
+        // "D3D 3D" primeiro para acompanhar o Gerenciador de Tarefas do
+        // Windows, que mostra o motor 3D. O sensor "GPU Core" da NVIDIA
+        // mede a utilizacao geral do chip e costuma marcar mais alto
+        // (exemplo real: 30% no GPU Core contra 15% no motor 3D).
+        Find(readings, IsGpu, "Load", "D3D 3D", "GPU Core", "GPU Total")
         ?? First(readings, IsGpu, "Load");
 
     public static double? GpuTemperatureCelsius(IReadOnlyList<SensorReading> readings) =>
