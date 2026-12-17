@@ -1,4 +1,4 @@
-# Roteiro de teste manual — Sprint 0 (demo do Pedro)
+# Roteiro de teste manual — Sprint 0 (demo)
 
 Objetivo: validar estrutura e visual no Windows real. Os valores são
 simulados e devem estar identificados pelo selo **SIMULADO**.

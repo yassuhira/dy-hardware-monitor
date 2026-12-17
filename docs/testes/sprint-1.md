@@ -1,4 +1,4 @@
-# Roteiro de teste manual — Sprint 1 (demo do Pedro)
+# Roteiro de teste manual — Sprint 1 (demo)
 
 Objetivo: validar os sensores reais de CPU, GPU, VRAM e RAM no seu PC.
 Processos, armazenamento e peças ainda são exemplo identificado, até a
@@ -6,7 +6,7 @@ Sprint 3.
 
 ## Atualizar e executar
 ```cmd
-cd /d "C:\Users\pedro\OneDrive\Área de Trabalho\dy-hardware-monitor"
+cd /d "C:\caminho\para\dy-hardware-monitor"
 git pull
 dotnet run --project src\DYHardwareMonitor.App
 ```

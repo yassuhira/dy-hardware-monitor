@@ -5,12 +5,22 @@ uso e temperatura de CPU e GPU, VRAM, RAM, velocidade de download/upload e ping,
 armazenamento atual por unidade e as peças do computador, com design
 próprio e leitura em menos de 2 segundos.
 
-> **Status: MVP v0.1 completo (Sprints 0-4).** Barra overlay com sensores
-> reais de CPU/GPU/VRAM/RAM, rede com download/upload/ping, processos,
-> armazenamento e peças reais, alertas, clique atravessa, atalhos globais,
-> bandeja do sistema e aba de ajustes. Pacote portátil pelo script
-> `scripts/publicar-portatil.ps1`.
-> Se alguma temperatura aparecer como `N/D`, execute como administrador.
+> **Download:** baixe a versão mais recente na página de
+> [Releases](https://github.com/yassuhira/dy-hardware-monitor/releases):
+> executável único, sem instalação. Abra como administrador para o FPS
+> e a temperatura da CPU funcionarem.
+
+## O que ele mostra
+
+- CPU e GPU: uso, temperatura, clock e watts.
+- VRAM, RAM e ventoinha.
+- FPS, frametime e 1% low, sem injeção no jogo.
+- Rede: download, upload, ping e total da sessão.
+- Processos que mais consomem, armazenamento por unidade e as peças
+  do computador na tela Meu PC.
+- Alertas de temperatura, memória e armazenamento.
+
+Tudo local: sem conta, sem telemetria e sem enviar dados para fora do PC.
 
 ## Requisitos
 

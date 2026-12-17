@@ -12,5 +12,6 @@ com suas licenças. Atualizar a cada nova dependência.
 - **LibreHardwareMonitorLib 0.9.6** (sensores de hardware, Sprint 1) —
   licença MPL 2.0.
 
-## Planejado (ainda não incluído)
-- **PresentMon** (FPS/frametime, v1.0) — licença MIT.
+## FPS
+- **PresentMon** (Intel, FPS/frametime) — licença MIT. Vai embutido no
+  executável e é extraído para a pasta de dados na primeira abertura.
