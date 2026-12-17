@@ -1,5 +1,10 @@
 # Changelog
 
+## Não lançado — X oculta para a bandeja
+- Feedback da demo: o X fechava o aplicativo e sumia da bandeja. Agora o
+  X apenas oculta a barra, mantendo o aplicativo suspenso na bandeja,
+  com aviso na primeira vez. Fechar de verdade é pelo menu da bandeja.
+
 ## Não lançado — cadeado continua clicável com a barra travada
 - Feedback da demo da Sprint 2: ao apertar o cadeado, a barra ficava
   bloqueada sem caminho óbvio de volta. Agora o clique atravessa tudo,

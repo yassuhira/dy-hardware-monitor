@@ -20,6 +20,9 @@ Pré-requisito: `git pull` na pasta do projeto e
 - [ ] O ícone do DY aparece na bandeja; clique duplo nele mostra/oculta.
 - [ ] Menu da bandeja: mostrar/ocultar, clique atravessa, centralizar no
       topo e sair funcionam.
+- [ ] O X da barra apenas oculta: o ícone continua na bandeja, com aviso
+      na primeira vez, e Ctrl+Shift+H traz a barra de volta. Sair pelo
+      menu da bandeja fecha o aplicativo de verdade.
 
 ## Posição, monitores e DPI
 - [ ] Arraste a barra para outro lugar, feche e abra de novo: ela volta

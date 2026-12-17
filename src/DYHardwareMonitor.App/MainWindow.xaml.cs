@@ -17,6 +17,8 @@ public partial class MainWindow : Window
     private readonly MainViewModel _viewModel;
     private readonly RealSensorProvider _provider;
     private bool _panelAnimating;
+    private bool _exitRequested;
+    private bool _trayHintShown;
     private bool _monitorTabActive = true;
     private OverlaySettings _settings = OverlaySettings.Load();
     private System.Windows.Forms.NotifyIcon? _trayIcon;
@@ -212,7 +214,40 @@ public partial class MainWindow : Window
         _viewModel.FeedbackText = "Especificações copiadas.";
     }
 
-    private void CloseButton_Click(object sender, RoutedEventArgs e) => Close();
+    private void CloseButton_Click(object sender, RoutedEventArgs e) => HideToTray();
+
+    /// <summary>
+    /// O X esconde a barra e mantém o aplicativo na bandeja, como um
+    /// overlay deve se comportar. Fechar de verdade é pelo menu da
+    /// bandeja, em Sair.
+    /// </summary>
+    private void HideToTray()
+    {
+        Hide();
+
+        if (!_trayHintShown && _trayIcon is not null)
+        {
+            _trayHintShown = true;
+            _trayIcon.ShowBalloonTip(
+                4000,
+                "DY Hardware Monitor",
+                "A barra foi ocultada e o aplicativo continua na bandeja. " +
+                "Ctrl+Shift+H mostra de novo; para fechar, menu da bandeja > Sair.",
+                System.Windows.Forms.ToolTipIcon.Info);
+        }
+    }
+
+    protected override void OnClosing(System.ComponentModel.CancelEventArgs e)
+    {
+        if (!_exitRequested)
+        {
+            e.Cancel = true;
+            HideToTray();
+            return;
+        }
+
+        base.OnClosing(e);
+    }
 
     private void ClickThroughButton_Click(object sender, RoutedEventArgs e) =>
         ApplyClickThrough(!_viewModel.IsClickThrough);
@@ -386,7 +421,11 @@ public partial class MainWindow : Window
         menu.Items.Add(new System.Windows.Forms.ToolStripSeparator());
 
         var exitItem = new System.Windows.Forms.ToolStripMenuItem("Sair");
-        exitItem.Click += (_, _) => Dispatcher.Invoke(Close);
+        exitItem.Click += (_, _) => Dispatcher.Invoke(() =>
+        {
+            _exitRequested = true;
+            Close();
+        });
         menu.Items.Add(exitItem);
 
         _trayIcon = new System.Windows.Forms.NotifyIcon

@@ -38,6 +38,8 @@ barra.
 - **Ctrl+Shift+H:** mostra ou oculta a barra de qualquer aplicativo.
 - **Bandeja do sistema:** clique duplo mostra/oculta; o menu traz as ações
   acima, centralizar no topo do monitor atual e sair.
+- **Botão X:** apenas oculta a barra; o aplicativo continua na bandeja.
+  Para fechar de verdade, menu da bandeja > **Sair**.
 - A posição da barra é lembrada entre aberturas, inclusive em outro
   monitor. Em jogo em janela sem bordas a barra fica por cima; em tela
   cheia exclusiva ela pode ficar atrás do jogo.
