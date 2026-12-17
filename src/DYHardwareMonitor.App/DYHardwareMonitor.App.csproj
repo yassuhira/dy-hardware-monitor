@@ -6,6 +6,10 @@
     <Nullable>enable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>
     <UseWPF>true</UseWPF>
+    <!-- WinForms apenas pelo ícone da bandeja do sistema (NotifyIcon). -->
+    <UseWindowsForms>true</UseWindowsForms>
+    <!-- DPI por monitor: tamanho certo ao arrastar entre telas de escalas diferentes. -->
+    <ApplicationHighDpiMode>PerMonitorV2</ApplicationHighDpiMode>
     <!-- Permite compilar o projeto WPF fora do Windows (CI/Linux).
          A execução continua exigindo Windows 10/11. -->
     <EnableWindowsTargeting>true</EnableWindowsTargeting>
@@ -17,6 +21,13 @@
     <AssemblyName>DYHardwareMonitor</AssemblyName>
     <RootNamespace>DYHardwareMonitor.App</RootNamespace>
   </PropertyGroup>
+
+  <ItemGroup>
+    <!-- Sem estes usings implícitos do WinForms, que colidem com o WPF
+         (Brush, Point etc.). O código da bandeja usa nomes completos. -->
+    <Using Remove="System.Drawing" />
+    <Using Remove="System.Windows.Forms" />
+  </ItemGroup>
 
   <ItemGroup>
     <ProjectReference Include="..\DYHardwareMonitor.Core\DYHardwareMonitor.Core.csproj" />

@@ -30,3 +30,14 @@ barra.
 - **Meu PC:** processador, placa de vídeo, memória RAM, placa-mãe e
   armazenamento detectados, com botão para copiar as especificações em
   texto. Nenhum número de série é exibido ou copiado.
+
+## Overlay: travar, ocultar e posição
+- **Cadeado 🔓/🔒:** trava a barra para o clique atravessar até o jogo ou
+  aplicativo atrás dela. Para destravar, **Ctrl+Shift+L** ou o menu do
+  ícone na bandeja do sistema.
+- **Ctrl+Shift+H:** mostra ou oculta a barra de qualquer aplicativo.
+- **Bandeja do sistema:** clique duplo mostra/oculta; o menu traz as ações
+  acima, centralizar no topo do monitor atual e sair.
+- A posição da barra é lembrada entre aberturas, inclusive em outro
+  monitor. Em jogo em janela sem bordas a barra fica por cima; em tela
+  cheia exclusiva ela pode ficar atrás do jogo.

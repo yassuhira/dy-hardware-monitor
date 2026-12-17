@@ -1,5 +1,9 @@
+using System.Runtime.InteropServices;
 using System.Windows;
 using System.Windows.Input;
+using System.Windows.Interop;
+using System.Windows.Threading;
+using Microsoft.Win32;
 using System.Windows.Media;
 using System.Windows.Media.Animation;
 using System.Windows.Media.Effects;
@@ -14,6 +18,13 @@ public partial class MainWindow : Window
     private readonly RealSensorProvider _provider;
     private bool _panelAnimating;
     private bool _monitorTabActive = true;
+    private OverlaySettings _settings = OverlaySettings.Load();
+    private System.Windows.Forms.NotifyIcon? _trayIcon;
+    private System.Windows.Forms.ToolStripMenuItem? _trayClickThroughItem;
+    private readonly DispatcherTimer _savePositionTimer = new()
+    {
+        Interval = TimeSpan.FromMilliseconds(600),
+    };
 
     public MainWindow()
     {
@@ -27,20 +38,56 @@ public partial class MainWindow : Window
         DataContext = _viewModel;
 
         Loaded += OnLoaded;
+        _savePositionTimer.Tick += (_, _) =>
+        {
+            _savePositionTimer.Stop();
+            SaveSettings();
+        };
+        LocationChanged += (_, _) =>
+        {
+            _savePositionTimer.Stop();
+            _savePositionTimer.Start();
+        };
     }
 
     private void OnLoaded(object sender, RoutedEventArgs e)
     {
-        // Posição inicial: topo e centro da área de trabalho do monitor
-        // principal. Posição configurável e múltiplos monitores são da
-        // Sprint 2.
-        var workArea = SystemParameters.WorkArea;
-        Left = workArea.Left + (workArea.Width - ActualWidth) / 2;
-        Top = workArea.Top + 8;
+        // Sprint 2: restaura a posição salva (limitada à área visível de
+        // todos os monitores) ou centraliza no topo do monitor principal.
+        if (_settings.Left is { } savedLeft && _settings.Top is { } savedTop)
+        {
+            Left = savedLeft;
+            Top = savedTop;
+            ClampToVisibleArea();
+        }
+        else
+        {
+            CenterTopOnCurrentMonitor();
+        }
+
+        SetupTrayIcon();
+        ApplyClickThrough(_settings.ClickThrough);
+
+        SystemEvents.PowerModeChanged += OnPowerModeChanged;
+        SystemEvents.DisplaySettingsChanged += OnDisplaySettingsChanged;
 
         _viewModel.Start();
         AnimateEntrance();
         StartAmbientAnimations();
+    }
+
+    protected override void OnSourceInitialized(EventArgs e)
+    {
+        base.OnSourceInitialized(e);
+
+        var handle = new WindowInteropHelper(this).Handle;
+        var source = HwndSource.FromHwnd(handle);
+        source?.AddHook(WindowMessageHook);
+
+        // Atalhos globais: Ctrl+Shift+H mostra/oculta, Ctrl+Shift+L alterna
+        // o clique atravessa. Funcionam mesmo com outro aplicativo em foco.
+        RegisterHotKey(handle, HotkeyToggleVisibility, ModifierControlShift, VkH);
+        RegisterHotKey(handle, HotkeyToggleClickThrough, ModifierControlShift, VkL);
     }
 
     /// <summary>Entrada suave: a barra desliza de cima com fade.</summary>
@@ -80,8 +127,7 @@ public partial class MainWindow : Window
 
     private void BarBorder_MouseLeftButtonDown(object sender, MouseButtonEventArgs e)
     {
-        // Arrastar a barra na Sprint 0. O click-through e o modo de edição
-        // chegam na Sprint 2.
+        // Arrastar a barra move o overlay; a posição é salva ao soltar.
         if (e.ButtonState == MouseButtonState.Pressed)
         {
             DragMove();
@@ -168,10 +214,214 @@ public partial class MainWindow : Window
 
     private void CloseButton_Click(object sender, RoutedEventArgs e) => Close();
 
+    private void ClickThroughButton_Click(object sender, RoutedEventArgs e) =>
+        ApplyClickThrough(!_viewModel.IsClickThrough);
+
     protected override void OnClosed(EventArgs e)
     {
+        SaveSettings();
+        SystemEvents.PowerModeChanged -= OnPowerModeChanged;
+        SystemEvents.DisplaySettingsChanged -= OnDisplaySettingsChanged;
+
+        var handle = new WindowInteropHelper(this).Handle;
+        UnregisterHotKey(handle, HotkeyToggleVisibility);
+        UnregisterHotKey(handle, HotkeyToggleClickThrough);
+
+        if (_trayIcon is not null)
+        {
+            _trayIcon.Visible = false;
+            _trayIcon.Dispose();
+        }
+
         _provider.Dispose();
         base.OnClosed(e);
+    }
+
+    // ---------- Sprint 2: overlay ----------
+
+    private const int HotkeyToggleVisibility = 1;
+    private const int HotkeyToggleClickThrough = 2;
+    private const uint ModifierControlShift = 0x0001 | 0x0004 | 0x4000; // Ctrl+Shift+NoRepeat
+    private const uint VkH = 0x48;
+    private const uint VkL = 0x4C;
+    private const int WmHotkey = 0x0312;
+    private const int GwlExStyle = -20;
+    private const long WsExTransparent = 0x00000020;
+    private const long WsExLayered = 0x00080000;
+    private const long WsExToolWindow = 0x00000080;
+
+    [DllImport("user32.dll")]
+    private static extern bool RegisterHotKey(IntPtr handle, int id, uint modifiers, uint virtualKey);
+
+    [DllImport("user32.dll")]
+    private static extern bool UnregisterHotKey(IntPtr handle, int id);
+
+    [DllImport("user32.dll", EntryPoint = "GetWindowLongPtrW")]
+    private static extern IntPtr GetWindowLongPtr(IntPtr handle, int index);
+
+    [DllImport("user32.dll", EntryPoint = "SetWindowLongPtrW")]
+    private static extern IntPtr SetWindowLongPtr(IntPtr handle, int index, IntPtr newLong);
+
+    private IntPtr WindowMessageHook(
+        IntPtr handle, int message, IntPtr wParam, IntPtr lParam, ref bool handled)
+    {
+        if (message == WmHotkey)
+        {
+            switch (wParam.ToInt32())
+            {
+                case HotkeyToggleVisibility:
+                    ToggleVisibility();
+                    handled = true;
+                    break;
+                case HotkeyToggleClickThrough:
+                    ApplyClickThrough(!_viewModel.IsClickThrough);
+                    handled = true;
+                    break;
+            }
+        }
+
+        return IntPtr.Zero;
+    }
+
+    private void ToggleVisibility()
+    {
+        if (IsVisible)
+        {
+            Hide();
+        }
+        else
+        {
+            Show();
+            Topmost = true;
+        }
+    }
+
+    /// <summary>
+    /// Com o clique atravessa ligado, a janela ignora o mouse e os cliques
+    /// chegam ao jogo ou aplicativo atrás dela. A volta é pelo atalho
+    /// Ctrl+Shift+L ou pelo menu da bandeja, nunca fica preso.
+    /// </summary>
+    private void ApplyClickThrough(bool enabled)
+    {
+        _viewModel.IsClickThrough = enabled;
+        if (_trayClickThroughItem is not null)
+        {
+            _trayClickThroughItem.Checked = enabled;
+        }
+
+        var handle = new WindowInteropHelper(this).Handle;
+        if (handle == IntPtr.Zero)
+        {
+            return;
+        }
+
+        var style = GetWindowLongPtr(handle, GwlExStyle).ToInt64()
+                    | WsExLayered
+                    | WsExToolWindow;
+        style = enabled ? style | WsExTransparent : style & ~WsExTransparent;
+        SetWindowLongPtr(handle, GwlExStyle, new IntPtr(style));
+
+        SaveSettings();
+    }
+
+    private void SetupTrayIcon()
+    {
+        var menu = new System.Windows.Forms.ContextMenuStrip();
+
+        var toggleItem = new System.Windows.Forms.ToolStripMenuItem(
+            "Mostrar / ocultar (Ctrl+Shift+H)");
+        toggleItem.Click += (_, _) => Dispatcher.Invoke(ToggleVisibility);
+        menu.Items.Add(toggleItem);
+
+        _trayClickThroughItem = new System.Windows.Forms.ToolStripMenuItem(
+            "Clique atravessa a barra (Ctrl+Shift+L)")
+        {
+            CheckOnClick = true,
+            Checked = _settings.ClickThrough,
+        };
+        _trayClickThroughItem.Click += (_, _) =>
+            Dispatcher.Invoke(() => ApplyClickThrough(_trayClickThroughItem.Checked));
+        menu.Items.Add(_trayClickThroughItem);
+
+        var centerItem = new System.Windows.Forms.ToolStripMenuItem(
+            "Centralizar no topo deste monitor");
+        centerItem.Click += (_, _) => Dispatcher.Invoke(() =>
+        {
+            Show();
+            CenterTopOnCurrentMonitor();
+            SaveSettings();
+        });
+        menu.Items.Add(centerItem);
+
+        menu.Items.Add(new System.Windows.Forms.ToolStripSeparator());
+
+        var exitItem = new System.Windows.Forms.ToolStripMenuItem("Sair");
+        exitItem.Click += (_, _) => Dispatcher.Invoke(Close);
+        menu.Items.Add(exitItem);
+
+        _trayIcon = new System.Windows.Forms.NotifyIcon
+        {
+            Icon = System.Drawing.SystemIcons.Application,
+            Text = "DY Hardware Monitor",
+            ContextMenuStrip = menu,
+            Visible = true,
+        };
+        _trayIcon.DoubleClick += (_, _) => Dispatcher.Invoke(ToggleVisibility);
+    }
+
+    private void CenterTopOnCurrentMonitor()
+    {
+        var handle = new WindowInteropHelper(this).Handle;
+        var screen = handle != IntPtr.Zero
+            ? System.Windows.Forms.Screen.FromHandle(handle)
+            : System.Windows.Forms.Screen.PrimaryScreen;
+        var workArea = screen?.WorkingArea
+                       ?? new System.Drawing.Rectangle(0, 0, 1920, 1080);
+
+        // WorkingArea vem em pixels; a janela usa unidades independentes
+        // de DPI, então converte pela matriz da tela atual.
+        var source = PresentationSource.FromVisual(this);
+        var transform = source?.CompositionTarget?.TransformFromDevice
+                        ?? Matrix.Identity;
+        var topLeft = transform.Transform(new Point(workArea.Left, workArea.Top));
+        var bottomRight = transform.Transform(
+            new Point(workArea.Right, workArea.Bottom));
+
+        Left = topLeft.X + (bottomRight.X - topLeft.X - ActualWidth) / 2;
+        Top = topLeft.Y + 8;
+    }
+
+    private void ClampToVisibleArea()
+    {
+        var left = SystemParameters.VirtualScreenLeft;
+        var top = SystemParameters.VirtualScreenTop;
+        var right = left + SystemParameters.VirtualScreenWidth;
+        var bottom = top + SystemParameters.VirtualScreenHeight;
+
+        Left = Math.Clamp(Left, left - ActualWidth + 80, right - 80);
+        Top = Math.Clamp(Top, top, bottom - 40);
+    }
+
+    private void OnPowerModeChanged(object sender, PowerModeChangedEventArgs e)
+    {
+        if (e.Mode == PowerModes.Resume)
+        {
+            Dispatcher.Invoke(() =>
+            {
+                ClampToVisibleArea();
+                Topmost = true;
+                _viewModel.RefreshNow();
+            });
+        }
+    }
+
+    private void OnDisplaySettingsChanged(object? sender, EventArgs e) =>
+        Dispatcher.Invoke(ClampToVisibleArea);
+
+    private void SaveSettings()
+    {
+        _settings = new OverlaySettings(Left, Top, _viewModel.IsClickThrough);
+        _settings.Save();
     }
 
     private static void AnimateFadeSlide(

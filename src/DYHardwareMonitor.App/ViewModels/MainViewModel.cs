@@ -42,6 +42,7 @@ public sealed class MainViewModel : INotifyPropertyChanged
     private double? _dispUploadMbps;
 
     private bool _isExpanded = true;
+    private bool _isClickThrough;
     private bool _isMonitorTab = true;
     private string _feedbackText = string.Empty;
 
@@ -85,6 +86,25 @@ public sealed class MainViewModel : INotifyPropertyChanged
 
     public Visibility PanelVisibility => IsExpanded ? Visibility.Visible : Visibility.Collapsed;
 
+    public bool IsClickThrough
+    {
+        get => _isClickThrough;
+        set
+        {
+            if (SetField(ref _isClickThrough, value))
+            {
+                OnPropertyChanged(nameof(ClickThroughButtonText));
+                OnPropertyChanged(nameof(ClickThroughToolTip));
+            }
+        }
+    }
+
+    public string ClickThroughButtonText => IsClickThrough ? "🔒" : "🔓";
+
+    public string ClickThroughToolTip => IsClickThrough
+        ? "Clique atravessa a barra (Ctrl+Shift+L para voltar)"
+        : "Travar: clique atravessa a barra";
+
     public string ExpandButtonText => IsExpanded ? "⤡" : "⛶";
 
     public string ExpandButtonToolTip =>
@@ -124,6 +144,9 @@ public sealed class MainViewModel : INotifyPropertyChanged
     public PointCollection SparkGpuTemperature { get; private set; } = [];
 
     public void Start() => _timer.Start();
+
+    /// <summary>Coleta imediata, usada ao voltar de suspensão.</summary>
+    public void RefreshNow() => _ = UpdateAsync();
 
     public void ToggleExpanded() => IsExpanded = !IsExpanded;
 

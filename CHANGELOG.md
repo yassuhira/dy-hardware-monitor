@@ -1,5 +1,15 @@
 # Changelog
 
+## Não lançado — Sprint 2: comportamento de overlay
+- Clique atravessa a barra pelo cadeado 🔓/🔒, com volta garantida pelo
+  atalho Ctrl+Shift+L ou pelo menu da bandeja.
+- Atalho global Ctrl+Shift+H mostra/oculta a barra de qualquer aplicativo.
+- Ícone na bandeja do sistema com menu completo e clique duplo.
+- Posição da barra salva localmente e restaurada, com limite à área
+  visível; centralizar no topo pelo menu da bandeja.
+- DPI por monitor (PerMonitorV2) e recuperação ao voltar de suspensão ou
+  mudar a configuração de telas.
+
 ## Não lançado — rede sem atraso e ícone de visualização completa
 - Feedback da demo: a velocidade de rede divergia do Gerenciador de
   Tarefas porque a interpolação visual atrasava o número em rajadas.
