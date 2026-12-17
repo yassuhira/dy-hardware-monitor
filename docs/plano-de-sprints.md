@@ -77,7 +77,7 @@ Alternativa: eu gero o código aqui e você baixa, compila e me devolve erros e 
 
 Um quadro simples, no GitHub Projects ou em documento, com as colunas:
 
-`Backlog → Pronto para sprint → Em andamento → Em QA → Em revisão (Pedro) → Concluído`
+`Backlog → Pronto para sprint → Em andamento → Em QA → Em revisão (dono do produto) → Concluído`
 
 Cada cartão é uma história com critérios de aceite. Você sempre sabe o que está sendo feito, o que está esperando seu teste e o que já foi entregue, sem precisar perguntar status.
 

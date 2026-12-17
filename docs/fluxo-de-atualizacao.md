@@ -1,6 +1,6 @@
 # Fluxo de atualização sem acumular pastas
 
-O projeto vive em **uma única pasta** no PC do Pedro. Nenhuma sprint cria
+O projeto vive em **uma única pasta** no PC do dono do produto. Nenhuma sprint cria
 pasta nova: cada entrega atualiza os arquivos dessa mesma pasta.
 
 ## Opção recomendada: GitHub (uma clonagem, atualizações com git pull)
@@ -8,7 +8,7 @@ pasta nova: cada entrega atualiza os arquivos dessa mesma pasta.
 1. Criar um repositório privado `dy-hardware-monitor` no GitHub.
 2. Clonar uma única vez, por exemplo em `C:\Projetos\dy-hardware-monitor`.
 3. Copiar os arquivos da Sprint 0 para dentro dele e fazer o primeiro push.
-4. Autorizar o aplicativo do Muse nesse repositório, para o Alfred
+4. Autorizar o aplicativo do Muse nesse repositório, para o assistente
    conseguir enviar as próximas sprints.
 5. A cada sprint aprovada, atualizar a mesma pasta com:
 
