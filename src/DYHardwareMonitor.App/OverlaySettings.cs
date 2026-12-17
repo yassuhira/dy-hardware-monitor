@@ -7,7 +7,16 @@ namespace DYHardwareMonitor.App;
 /// Preferências do overlay salvas localmente em
 /// %AppData%\DYHardwareMonitor\settings.json. Nada sai do computador.
 /// </summary>
-public sealed record OverlaySettings(double? Left, double? Top, bool ClickThrough)
+public sealed record OverlaySettings(
+    double? Left,
+    double? Top,
+    bool ClickThrough,
+    int IntervalMs = 750,
+    double Opacity = 1.0,
+    string Accent = "turquesa",
+    bool ReducedMotion = false,
+    bool PingEnabled = true,
+    bool ShowNetwork = true)
 {
     private static string SettingsPath => Path.Combine(
         Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData),

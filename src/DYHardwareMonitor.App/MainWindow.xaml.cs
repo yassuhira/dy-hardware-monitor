@@ -19,7 +19,7 @@ public partial class MainWindow : Window
     private bool _panelAnimating;
     private bool _exitRequested;
     private bool _trayHintShown;
-    private bool _monitorTabActive = true;
+    private string _activeTab = "monitor";
     private OverlaySettings _settings = OverlaySettings.Load();
     private System.Windows.Forms.NotifyIcon? _trayIcon;
     private System.Windows.Forms.ToolStripMenuItem? _trayClickThroughItem;
@@ -68,14 +68,26 @@ public partial class MainWindow : Window
         }
 
         SetupTrayIcon();
+        ApplySettings();
         ApplyClickThrough(_settings.ClickThrough);
 
         SystemEvents.PowerModeChanged += OnPowerModeChanged;
         SystemEvents.DisplaySettingsChanged += OnDisplaySettingsChanged;
 
         _viewModel.Start();
-        AnimateEntrance();
-        StartAmbientAnimations();
+        if (_settings.ReducedMotion)
+        {
+            RootPanel.Opacity = 1;
+            if (RootPanel.RenderTransform is TranslateTransform translate)
+            {
+                translate.Y = 0;
+            }
+        }
+        else
+        {
+            AnimateEntrance();
+            StartAmbientAnimations();
+        }
     }
 
     protected override void OnSourceInitialized(EventArgs e)
@@ -179,34 +191,113 @@ public partial class MainWindow : Window
     }
 
     private void MonitorTabButton_Click(object sender, RoutedEventArgs e) =>
-        SwitchTab(monitorTab: true);
+        SwitchTab("monitor");
 
     private void PcTabButton_Click(object sender, RoutedEventArgs e) =>
-        SwitchTab(monitorTab: false);
+        SwitchTab("pc");
 
-    private void SwitchTab(bool monitorTab)
+    private void SettingsTabButton_Click(object sender, RoutedEventArgs e) =>
+        SwitchTab("settings");
+
+    private void SwitchTab(string tab)
     {
-        if (_monitorTabActive == monitorTab)
+        if (_activeTab == tab)
         {
             return;
         }
 
-        _monitorTabActive = monitorTab;
+        _activeTab = tab;
 
-        MonitorTabButton.Style = (Style)FindResource(monitorTab ? "TabButtonSelected" : "TabButton");
-        PcTabButton.Style = (Style)FindResource(monitorTab ? "TabButton" : "TabButtonSelected");
+        MonitorTabButton.Style = (Style)FindResource(tab == "monitor" ? "TabButtonSelected" : "TabButton");
+        PcTabButton.Style = (Style)FindResource(tab == "pc" ? "TabButtonSelected" : "TabButton");
+        SettingsTabButton.Style = (Style)FindResource(tab == "settings" ? "TabButtonSelected" : "TabButton");
 
-        if (monitorTab)
+        var (view, show) = tab switch
         {
-            _viewModel.ShowMonitorTab();
-            AnimateFadeSlide(MonitorView, 0, 1, 8, 0, milliseconds: 260);
-        }
-        else
+            "pc" => ((FrameworkElement)PcView, (Action)_viewModel.ShowPcTab),
+            "settings" => ((FrameworkElement)SettingsView, (Action)_viewModel.ShowSettingsTab),
+            _ => ((FrameworkElement)MonitorView, (Action)_viewModel.ShowMonitorTab),
+        };
+        show();
+        if (!_settings.ReducedMotion)
         {
-            _viewModel.ShowPcTab();
-            AnimateFadeSlide(PcView, 0, 1, 8, 0, milliseconds: 260);
+            AnimateFadeSlide(view, 0, 1, 8, 0, milliseconds: 260);
         }
     }
+
+    // ---------- Sprint 4: ajustes ----------
+
+    private void ApplySettings()
+    {
+        _viewModel.CollectionIntervalMs = _settings.IntervalMs;
+        _provider.PingEnabled = _settings.PingEnabled;
+        BarBorder.Opacity = _settings.Opacity;
+        PanelBorder.Opacity = _settings.Opacity;
+        NetworkCapsule.Visibility = _settings.ShowNetwork
+            ? Visibility.Visible
+            : Visibility.Collapsed;
+        NetworkColumn.Width = _settings.ShowNetwork
+            ? new GridLength(1.45, GridUnitType.Star)
+            : new GridLength(0);
+
+        var (from, to, label) = _settings.Accent switch
+        {
+            "azul" => ("#38BDF8", "#2563EB", "Azul"),
+            "ambar" => ("#FBBF24", "#F472B6", "Âmbar"),
+            _ => ("#37D5C4", "#7C6CFF", "Turquesa"),
+        };
+        if (FindResource("AccentGradient") is LinearGradientBrush gradient
+            && gradient.GradientStops.Count >= 2)
+        {
+            gradient.GradientStops[0].Color =
+                (Color)ColorConverter.ConvertFromString(from);
+            gradient.GradientStops[1].Color =
+                (Color)ColorConverter.ConvertFromString(to);
+        }
+
+        LogoGlow.Color = (Color)ColorConverter.ConvertFromString(from);
+
+        IntervalButton.Content = $"{_settings.IntervalMs} ms";
+        OpacityButton.Content = $"{_settings.Opacity * 100:0}%";
+        AccentButton.Content = label;
+        ShowNetworkButton.Content = _settings.ShowNetwork ? "Sim" : "Não";
+        PingButton.Content = _settings.PingEnabled ? "Sim" : "Não";
+        MotionButton.Content = _settings.ReducedMotion ? "Sim" : "Não";
+    }
+
+    private void UpdateSettings(Func<OverlaySettings, OverlaySettings> change)
+    {
+        _settings = change(_settings);
+        ApplySettings();
+        SaveSettings();
+    }
+
+    private void IntervalButton_Click(object sender, RoutedEventArgs e) =>
+        UpdateSettings(s => s with
+        {
+            IntervalMs = s.IntervalMs switch { 500 => 750, 750 => 1000, _ => 500 },
+        });
+
+    private void OpacityButton_Click(object sender, RoutedEventArgs e) =>
+        UpdateSettings(s => s with
+        {
+            Opacity = s.Opacity >= 1.0 ? 0.85 : s.Opacity >= 0.85 ? 0.7 : 1.0,
+        });
+
+    private void AccentButton_Click(object sender, RoutedEventArgs e) =>
+        UpdateSettings(s => s with
+        {
+            Accent = s.Accent switch { "turquesa" => "azul", "azul" => "ambar", _ => "turquesa" },
+        });
+
+    private void ShowNetworkButton_Click(object sender, RoutedEventArgs e) =>
+        UpdateSettings(s => s with { ShowNetwork = !s.ShowNetwork });
+
+    private void PingButton_Click(object sender, RoutedEventArgs e) =>
+        UpdateSettings(s => s with { PingEnabled = !s.PingEnabled });
+
+    private void MotionButton_Click(object sender, RoutedEventArgs e) =>
+        UpdateSettings(s => s with { ReducedMotion = !s.ReducedMotion });
 
     private void CopySpecsButton_Click(object sender, RoutedEventArgs e)
     {
@@ -489,7 +580,12 @@ public partial class MainWindow : Window
 
     private void SaveSettings()
     {
-        _settings = new OverlaySettings(Left, Top, _viewModel.IsClickThrough);
+        _settings = _settings with
+        {
+            Left = Left,
+            Top = Top,
+            ClickThrough = _viewModel.IsClickThrough,
+        };
         _settings.Save();
     }
 

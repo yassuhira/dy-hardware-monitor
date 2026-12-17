@@ -33,6 +33,9 @@ public sealed class RealSensorProvider : ISensorProvider, IDisposable
 
     public bool IsSimulated => false;
 
+    /// <summary>Desligar o ping elimina o único tráfego externo do app.</summary>
+    public bool PingEnabled { get; set; } = true;
+
     public string StatusNotice => IsAdministrator()
         ? "Sensores reais"
         : "Sensores reais · execute como administrador se alguma temperatura aparecer como N/D";
@@ -185,6 +188,12 @@ public sealed class RealSensorProvider : ISensorProvider, IDisposable
     /// </summary>
     private void EnsurePingUpdated()
     {
+        if (!PingEnabled)
+        {
+            _pingMs = null;
+            return;
+        }
+
         if (DateTimeOffset.Now - _lastPingAt < TimeSpan.FromSeconds(5)
             || Interlocked.Exchange(ref _pingInFlight, 1) == 1)
         {

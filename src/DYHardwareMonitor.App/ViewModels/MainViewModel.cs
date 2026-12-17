@@ -43,7 +43,9 @@ public sealed class MainViewModel : INotifyPropertyChanged
 
     private bool _isExpanded = true;
     private bool _isClickThrough;
-    private bool _isMonitorTab = true;
+    private string _activeTab = "monitor";
+
+    public int CollectionIntervalMs { get; set; } = 750;
     private string _feedbackText = string.Empty;
 
     public MainViewModel(ISensorProvider provider)
@@ -118,9 +120,11 @@ public sealed class MainViewModel : INotifyPropertyChanged
     public string ExpandButtonToolTip =>
         IsExpanded ? "Recolher para a barra" : "Abrir visualização completa";
 
-    public Visibility MonitorVisibility => _isMonitorTab ? Visibility.Visible : Visibility.Collapsed;
+    public Visibility MonitorVisibility => _activeTab == "monitor" ? Visibility.Visible : Visibility.Collapsed;
 
-    public Visibility PcVisibility => _isMonitorTab ? Visibility.Collapsed : Visibility.Visible;
+    public Visibility SettingsVisibility => _activeTab == "settings" ? Visibility.Visible : Visibility.Collapsed;
+
+    public Visibility PcVisibility => _activeTab == "pc" ? Visibility.Visible : Visibility.Collapsed;
 
     public string FeedbackText
     {
@@ -158,25 +162,28 @@ public sealed class MainViewModel : INotifyPropertyChanged
 
     public void ToggleExpanded() => IsExpanded = !IsExpanded;
 
-    public void ShowMonitorTab() => SetTab(isMonitorTab: true);
+    public void ShowMonitorTab() => SetTab("monitor");
 
-    public void ShowPcTab() => SetTab(isMonitorTab: false);
+    public void ShowPcTab() => SetTab("pc");
+
+    public void ShowSettingsTab() => SetTab("settings");
 
     public string BuildSpecsText() =>
         SpecsExporter.Format(Specs, _provider.ReadStorageVolumes());
 
-    private void SetTab(bool isMonitorTab)
+    private void SetTab(string tab)
     {
-        _isMonitorTab = isMonitorTab;
+        _activeTab = tab;
         OnPropertyChanged(nameof(MonitorVisibility));
         OnPropertyChanged(nameof(PcVisibility));
+        OnPropertyChanged(nameof(SettingsVisibility));
     }
 
     private bool _updating;
 
     private void OnTick()
     {
-        if (DateTimeOffset.Now - _lastCollect >= TimeSpan.FromMilliseconds(750))
+        if (DateTimeOffset.Now - _lastCollect >= TimeSpan.FromMilliseconds(CollectionIntervalMs))
         {
             _lastCollect = DateTimeOffset.Now;
             _ = UpdateAsync();

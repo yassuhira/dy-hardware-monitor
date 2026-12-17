@@ -19,6 +19,7 @@
     <RuntimeIdentifier>win-x64</RuntimeIdentifier>
     <SelfContained>false</SelfContained>
     <AssemblyName>DYHardwareMonitor</AssemblyName>
+    <Version>0.1.0</Version>
     <RootNamespace>DYHardwareMonitor.App</RootNamespace>
   </PropertyGroup>
 

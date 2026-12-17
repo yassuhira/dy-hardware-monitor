@@ -195,7 +195,7 @@
                         <ColumnDefinition Width="1.15*"/>
                         <ColumnDefinition Width="1*"/>
                         <ColumnDefinition Width="0.85*"/>
-                        <ColumnDefinition Width="1.45*"/>
+                        <ColumnDefinition x:Name="NetworkColumn" Width="1.45*"/>
                     </Grid.ColumnDefinitions>
 
                     <Border Grid.Column="0" Style="{StaticResource MetricCapsule}">
@@ -234,7 +234,7 @@
                         </StackPanel>
                     </Border>
 
-                    <Border Grid.Column="4" Style="{StaticResource MetricCapsule}">
+                    <Border x:Name="NetworkCapsule" Grid.Column="4" Style="{StaticResource MetricCapsule}">
                         <StackPanel>
                             <TextBlock Text="REDE" Style="{StaticResource MetricLabel}"/>
                             <TextBlock Text="{Binding NetworkBarText}" Style="{StaticResource MetricValue}" FontSize="14"/>
@@ -295,6 +295,9 @@
                             <Button x:Name="PcTabButton" Content="Meu PC"
                                     Style="{StaticResource TabButton}" Margin="4,0,0,0"
                                     Click="PcTabButton_Click"/>
+                            <Button x:Name="SettingsTabButton" Content="Ajustes"
+                                    Style="{StaticResource TabButton}" Margin="4,0,0,0"
+                                    Click="SettingsTabButton_Click"/>
                         </StackPanel>
                     </Border>
                     <TextBlock Text="{Binding StatusNotice}" Foreground="{StaticResource MutedBrush}"
@@ -500,9 +503,45 @@
                         <TextBlock Text="{Binding FeedbackText}" Foreground="{StaticResource MutedBrush}"
                                    FontSize="12" VerticalAlignment="Center" Margin="12,0,0,0"/>
                     </StackPanel>
-                    <TextBlock Text="Peças ainda de exemplo; detecção real na Sprint 3. Nenhum número de série é exibido, copiado ou exportado."
+                    <TextBlock Text="Peças detectadas no seu computador. Nenhum número de série é exibido, copiado ou exportado."
                                Style="{StaticResource CardSub}" Margin="5,8,0,0"/>
                 </StackPanel>
+                <!-- Aba Ajustes -->
+                <StackPanel x:Name="SettingsView" Visibility="{Binding SettingsVisibility}">
+                    <StackPanel.RenderTransform>
+                        <TranslateTransform Y="0"/>
+                    </StackPanel.RenderTransform>
+                    <Border Style="{StaticResource Card}">
+                        <StackPanel>
+                            <TextBlock Text="AJUSTES · SALVOS NESTE COMPUTADOR" Style="{StaticResource CardTitle}"/>
+                            <Grid Margin="0,10,0,0">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/>
+                                </Grid.ColumnDefinitions>
+                                <Grid.RowDefinitions>
+                                    <RowDefinition Height="Auto"/><RowDefinition Height="Auto"/>
+                                    <RowDefinition Height="Auto"/><RowDefinition Height="Auto"/>
+                                    <RowDefinition Height="Auto"/><RowDefinition Height="Auto"/>
+                                </Grid.RowDefinitions>
+                                <TextBlock Grid.Row="0" Text="Velocidade de atualização" Style="{StaticResource CardSub}" VerticalAlignment="Center"/>
+                                <Button x:Name="IntervalButton" Grid.Row="0" Grid.Column="1" Style="{StaticResource PillButton}" Click="IntervalButton_Click" Margin="0,3"/>
+                                <TextBlock Grid.Row="1" Text="Opacidade da barra e do painel" Style="{StaticResource CardSub}" VerticalAlignment="Center"/>
+                                <Button x:Name="OpacityButton" Grid.Row="1" Grid.Column="1" Style="{StaticResource PillButton}" Click="OpacityButton_Click" Margin="0,3"/>
+                                <TextBlock Grid.Row="2" Text="Cor de destaque" Style="{StaticResource CardSub}" VerticalAlignment="Center"/>
+                                <Button x:Name="AccentButton" Grid.Row="2" Grid.Column="1" Style="{StaticResource PillButton}" Click="AccentButton_Click" Margin="0,3"/>
+                                <TextBlock Grid.Row="3" Text="Mostrar rede na barra" Style="{StaticResource CardSub}" VerticalAlignment="Center"/>
+                                <Button x:Name="ShowNetworkButton" Grid.Row="3" Grid.Column="1" Style="{StaticResource PillButton}" Click="ShowNetworkButton_Click" Margin="0,3"/>
+                                <TextBlock Grid.Row="4" Text="Medir ping (único tráfego externo)" Style="{StaticResource CardSub}" VerticalAlignment="Center"/>
+                                <Button x:Name="PingButton" Grid.Row="4" Grid.Column="1" Style="{StaticResource PillButton}" Click="PingButton_Click" Margin="0,3"/>
+                                <TextBlock Grid.Row="5" Text="Reduzir animações" Style="{StaticResource CardSub}" VerticalAlignment="Center"/>
+                                <Button x:Name="MotionButton" Grid.Row="5" Grid.Column="1" Style="{StaticResource PillButton}" Click="MotionButton_Click" Margin="0,3"/>
+                            </Grid>
+                            <TextBlock Text="Atalhos: Ctrl+Shift+H mostra/oculta · Ctrl+Shift+L trava/destrava o clique."
+                                       Style="{StaticResource CardSub}" Margin="0,12,0,0"/>
+                        </StackPanel>
+                    </Border>
+                </StackPanel>
+
             </StackPanel>
         </Border>
     </StackPanel>

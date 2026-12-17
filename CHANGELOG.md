@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.1.0 — Sprint 4: ajustes e MVP
+- Aba Ajustes com persistência local: velocidade de atualização
+  (500/750/1000 ms), opacidade, cor de destaque (turquesa, azul, âmbar),
+  mostrar ou ocultar rede na barra, ligar/desligar o ping e reduzir
+  animações.
+- Script de pacote portátil win-x64 autossuficiente em
+  `scripts/publicar-portatil.ps1`, sem instalação.
+- MVP v0.1 completo: barra overlay, sensores reais, rede, processos,
+  armazenamento, Meu PC, alertas, bandeja e atalhos.
+
 ## Não lançado — Sprint 3: dados reais completos
 - Processos que mais consomem reais, agrupados por nome, com % de CPU
   medida entre coletas e memória em GB.
