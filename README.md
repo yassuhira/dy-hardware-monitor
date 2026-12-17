@@ -5,9 +5,11 @@ uso e temperatura de CPU e GPU, VRAM, RAM, velocidade de download/upload e ping,
 armazenamento atual por unidade e as peças do computador, com design
 próprio e leitura em menos de 2 segundos.
 
-> **Status: Sprint 1 (sensores reais).** Uso e temperatura de CPU/GPU,
-> VRAM e RAM são reais, com selo "SENSORES REAIS". Processos,
-> armazenamento e peças ainda são exemplo identificado, até a Sprint 3.
+> **Status: MVP v0.1 completo (Sprints 0-4).** Barra overlay com sensores
+> reais de CPU/GPU/VRAM/RAM, rede com download/upload/ping, processos,
+> armazenamento e peças reais, alertas, clique atravessa, atalhos globais,
+> bandeja do sistema e aba de ajustes. Pacote portátil pelo script
+> `scripts/publicar-portatil.ps1`.
 > Se alguma temperatura aparecer como `N/D`, execute como administrador.
 
 ## Requisitos
