@@ -73,3 +73,13 @@ docs/                            decisões, limitações, manual e roteiros de t
 
 Depois do MVP: FPS/frametime via PresentMon (v1.0) e detector de gargalo,
 benchmark e modo streamer (v2.0).
+
+## Code signing policy
+
+Free code signing provided by [SignPath.io](https://about.signpath.io), certificate by [SignPath Foundation](https://signpath.org).
+
+- Committers and reviewers: [yassuhira](https://github.com/yassuhira)
+- Approvers: [yassuhira](https://github.com/yassuhira)
+- Privacy policy: This program will not transfer any information to other networked systems unless specifically requested by the user or the person installing or operating it.
+
+Status: an application to the SignPath Foundation program has been submitted. Releases published before approval are unsigned; after approval, Windows executables will be signed through SignPath Foundation before being published on the [Releases](https://github.com/yassuhira/dy-hardware-monitor/releases) page.
